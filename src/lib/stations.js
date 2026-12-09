@@ -66,6 +66,18 @@ export function cdecRequests(stations = STATIONS) {
     }))
 }
 
+/** USGS site numbers and parameter codes for stations whose readings come from USGS. */
+export function usgsRequest(stations = STATIONS) {
+  const sites = new Set()
+  const params = new Set()
+  for (const s of stations) {
+    if (s.source !== 'usgs') continue
+    sites.add(s.usgs)
+    for (const x of s.sensors) params.add(x.param)
+  }
+  return { sites: [...sites].sort(), params: [...params].sort() }
+}
+
 /** Build a CDEC JSONDataServlet URL. Dates are yyyy-mm-dd. */
 export function cdecUrl({ stations, sensors, dur }, start, end) {
   const q = new URLSearchParams({

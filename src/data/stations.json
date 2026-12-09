@@ -1,110 +1,1095 @@
 {
   "checked": "2026-12-09",
-  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first.",
+  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking).",
   "stations": [
     {
-      "id": "SHA", "source": "cdec", "name": "Shasta Dam (Lake Shasta)",
-      "river": "Sacramento River", "basin": "SACRAMENTO RIVER", "county": "SHASTA",
-      "lat": 40.718, "lng": -122.42, "operator": "US Bureau of Reclamation",
-      "role": "reservoir", "order": 10,
-      "sensors": [{ "num": 23, "dur": "H", "kind": "outflow" }, { "num": 76, "dur": "H", "kind": "inflow" }],
+      "id": "SHA",
+      "source": "cdec",
+      "name": "Shasta Dam (Lake Shasta)",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SHASTA",
+      "lat": 40.718,
+      "lng": -122.42,
+      "operator": "US Bureau of Reclamation",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        },
+        {
+          "num": 76,
+          "dur": "H",
+          "kind": "inflow"
+        }
+      ],
       "note": "Releases go into Keswick Reservoir, not straight to the river."
     },
     {
-      "id": "KES", "source": "cdec", "name": "Keswick Dam (Keswick Reservoir)",
-      "river": "Sacramento River", "basin": "SACRAMENTO RIVER", "county": "SHASTA",
-      "lat": 40.612104, "lng": -122.445699, "operator": "US Bureau of Reclamation",
-      "role": "reservoir", "order": 20,
-      "sensors": [{ "num": 23, "dur": "H", "kind": "outflow" }, { "num": 7, "dur": "E", "kind": "scheduled" }],
+      "id": "KES",
+      "source": "cdec",
+      "name": "Keswick Dam (Keswick Reservoir)",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SHASTA",
+      "lat": 40.612104,
+      "lng": -122.445699,
+      "operator": "US Bureau of Reclamation",
+      "role": "reservoir",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        },
+        {
+          "num": 7,
+          "dur": "E",
+          "kind": "scheduled"
+        }
+      ],
       "note": "Release to the Sacramento River. Includes Trinity River water brought in through Spring Creek, so it can exceed Shasta's release (4,128 vs 1,755 cfs on 2026-12-09)."
     },
     {
-      "id": "KWK", "source": "cdec", "usgs": "11370500", "name": "Sacramento River at Keswick",
-      "river": "Sacramento River", "basin": "SACRAMENTO RIVER", "county": "SHASTA",
-      "lat": 40.600983, "lng": -122.444458, "operator": "US Geological Survey/US Bureau of Reclamation",
-      "role": "river", "order": 30,
-      "sensors": [{ "num": 20, "dur": "H", "kind": "flow" }],
+      "id": "KWK",
+      "source": "cdec",
+      "usgs": "11370500",
+      "name": "Sacramento River at Keswick",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SHASTA",
+      "lat": 40.600983,
+      "lng": -122.444458,
+      "operator": "US Geological Survey/US Bureau of Reclamation",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
       "note": "First measured river flow below the dams."
     },
     {
-      "id": "ORO", "source": "cdec", "name": "Oroville Dam (Lake Oroville)",
-      "river": "Feather River", "basin": "FEATHER RIVER", "county": "BUTTE",
-      "lat": 39.54, "lng": -121.493, "operator": "CA Dept of Water Resources/O&M Oroville Field Division",
-      "role": "reservoir", "order": 10,
+      "id": "ORO",
+      "source": "cdec",
+      "name": "Oroville Dam (Lake Oroville)",
+      "river": "Feather River",
+      "basin": "FEATHER RIVER",
+      "county": "BUTTE",
+      "lat": 39.54,
+      "lng": -121.493,
+      "operator": "CA Dept of Water Resources/O&M Oroville Field Division",
+      "role": "reservoir",
+      "order": 10,
       "sensors": [
-        { "num": 85, "dur": "H", "kind": "release" },
-        { "num": 23, "dur": "H", "kind": "outflow" },
-        { "num": 76, "dur": "H", "kind": "inflow" }
+        {
+          "num": 85,
+          "dur": "H",
+          "kind": "release"
+        },
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        },
+        {
+          "num": 76,
+          "dur": "H",
+          "kind": "inflow"
+        }
       ],
       "note": "Sensor 85 (control regulating discharge) appears to be the total release to the Feather River: 1,294 cfs vs 1,215 at Gridley on 2026-12-09. Sensor 23 (3,369 cfs) is larger, likely including water sent to Thermalito for canals and power. [VERIFY with DWR]"
     },
     {
-      "id": "GRL", "source": "cdec", "name": "Feather River near Gridley",
-      "river": "Feather River", "basin": "FEATHER RIVER", "county": "BUTTE",
-      "lat": 39.366577, "lng": -121.647369, "operator": "CA Dept of Water Resources/Operations and Maintenance",
-      "role": "river", "order": 20,
-      "sensors": [{ "num": 20, "dur": "H", "kind": "flow" }],
+      "id": "GRL",
+      "source": "cdec",
+      "name": "Feather River near Gridley",
+      "river": "Feather River",
+      "basin": "FEATHER RIVER",
+      "county": "BUTTE",
+      "lat": 39.366577,
+      "lng": -121.647369,
+      "operator": "CA Dept of Water Resources/Operations and Maintenance",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
       "note": "First measured Feather River flow below the Thermalito Afterbay outlet."
     },
     {
-      "id": "ENG", "source": "cdec", "name": "Englebright Dam (Englebright Reservoir)",
-      "river": "Yuba River", "basin": "YUBA RIVER", "county": "NEVADA",
-      "lat": 39.239, "lng": -121.267, "operator": "US Army Corps of Engineers",
-      "role": "reservoir", "order": 10,
-      "sensors": [{ "num": 7, "dur": "E", "kind": "scheduled" }, { "num": 23, "dur": "H", "kind": "outflow" }],
+      "id": "ENG",
+      "source": "cdec",
+      "name": "Englebright Dam (Englebright Reservoir)",
+      "river": "Yuba River",
+      "basin": "YUBA RIVER",
+      "county": "NEVADA",
+      "lat": 39.239,
+      "lng": -121.267,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 7,
+          "dur": "E",
+          "kind": "scheduled"
+        },
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
       "note": "Hourly outflow (23) returned no rows on 2026-12-08/09; scheduled release (7) was 783 cfs."
     },
     {
-      "id": "YRE", "source": "cdec", "name": "Yuba River below Englebright Dam",
-      "river": "Yuba River", "basin": "YUBA RIVER", "county": "YUBA",
-      "lat": 39.235171, "lng": -121.274126, "operator": "Yuba Water Agency",
-      "role": "river", "order": 20,
-      "sensors": [{ "num": 20, "dur": "H", "kind": "flow" }],
+      "id": "YRE",
+      "source": "cdec",
+      "name": "Yuba River below Englebright Dam",
+      "river": "Yuba River",
+      "basin": "YUBA RIVER",
+      "county": "YUBA",
+      "lat": 39.235171,
+      "lng": -121.274126,
+      "operator": "Yuba Water Agency",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
       "note": "First measured Yuba River flow below the dam (779 cfs on 2026-12-09)."
     },
     {
-      "id": "MRY", "source": "cdec", "usgs": "11421000", "name": "Yuba River near Marysville",
-      "river": "Yuba River", "basin": "YUBA RIVER", "county": "YUBA",
-      "lat": 39.175724, "lng": -121.524963, "operator": "US Geological Survey",
-      "role": "river", "order": 30,
-      "sensors": [{ "num": 20, "dur": "E", "kind": "flow" }],
+      "id": "MRY",
+      "source": "cdec",
+      "usgs": "11421000",
+      "name": "Yuba River near Marysville",
+      "river": "Yuba River",
+      "basin": "YUBA RIVER",
+      "county": "YUBA",
+      "lat": 39.175724,
+      "lng": -121.524963,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
       "note": "Lower Yuba above the Feather confluence. Event data only (15 minute)."
     },
     {
-      "id": "CFW", "source": "cdec", "name": "Camp Far West Dam (Camp Far West Reservoir)",
-      "river": "Bear River", "basin": "BEAR RIVER", "county": "YUBA",
-      "lat": 39.049858, "lng": -121.315941, "operator": "CA Dept of Water Resources/North Central Region Office",
-      "role": "reservoir", "order": 10,
-      "sensors": [{ "num": 7, "dur": "E", "kind": "scheduled" }, { "num": 20, "dur": "H", "kind": "flow" }],
+      "id": "CFW",
+      "source": "cdec",
+      "name": "Camp Far West Dam (Camp Far West Reservoir)",
+      "river": "Bear River",
+      "basin": "BEAR RIVER",
+      "county": "YUBA",
+      "lat": 39.049858,
+      "lng": -121.315941,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 7,
+          "dur": "E",
+          "kind": "scheduled"
+        },
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
       "note": "Flow sensor (20) returned no rows on 2026-12-08/09; last scheduled release 25 cfs (2026-12-03). County as CDEC lists it."
     },
     {
-      "id": "BRW", "source": "cdec", "usgs": "11424000", "name": "Bear River near Wheatland",
-      "river": "Bear River", "basin": "BEAR RIVER", "county": "PLACER",
-      "lat": 38.999928, "lng": -121.40731, "operator": "USGS/DWR",
-      "role": "river", "order": 20,
-      "sensors": [{ "num": 20, "dur": "E", "kind": "flow" }],
+      "id": "BRW",
+      "source": "cdec",
+      "usgs": "11424000",
+      "name": "Bear River near Wheatland",
+      "river": "Bear River",
+      "basin": "BEAR RIVER",
+      "county": "PLACER",
+      "lat": 38.999928,
+      "lng": -121.40731,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
       "note": "First measured Bear River flow below the dam (26 cfs on 2026-12-09). Event data only."
     },
     {
-      "id": "NAT", "source": "cdec", "name": "Nimbus Dam (Lake Natoma)",
-      "river": "American River", "basin": "AMERICAN RIVER", "county": "SACRAMENTO",
-      "lat": 38.636145, "lng": -121.220039, "operator": "US Bureau of Reclamation",
-      "role": "reservoir", "order": 10,
+      "id": "NAT",
+      "source": "cdec",
+      "name": "Nimbus Dam (Lake Natoma)",
+      "river": "American River",
+      "basin": "AMERICAN RIVER",
+      "county": "SACRAMENTO",
+      "lat": 38.636145,
+      "lng": -121.220039,
+      "operator": "US Bureau of Reclamation",
+      "role": "reservoir",
+      "order": 10,
       "sensors": [
-        { "num": 85, "dur": "H", "kind": "release" },
-        { "num": 23, "dur": "H", "kind": "outflow" },
-        { "num": 7, "dur": "E", "kind": "scheduled" }
+        {
+          "num": 85,
+          "dur": "H",
+          "kind": "release"
+        },
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        },
+        {
+          "num": 7,
+          "dur": "E",
+          "kind": "scheduled"
+        }
       ],
       "note": "Release to the lower American River (85: 1,190 cfs, 23: 1,195 cfs on 2026-12-09)."
     },
     {
-      "id": "AFO", "source": "cdec", "usgs": "11446500", "name": "American River at Fair Oaks",
-      "river": "American River", "basin": "AMERICAN RIVER", "county": "SACRAMENTO",
-      "lat": 38.63546, "lng": -121.22773, "operator": "US Geological Survey",
-      "role": "river", "order": 20,
-      "sensors": [{ "num": 20, "dur": "E", "kind": "flow" }],
+      "id": "AFO",
+      "source": "cdec",
+      "usgs": "11446500",
+      "name": "American River at Fair Oaks",
+      "river": "American River",
+      "basin": "AMERICAN RIVER",
+      "county": "SACRAMENTO",
+      "lat": 38.63546,
+      "lng": -121.22773,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
       "note": "First measured American River flow below Nimbus (1,221 cfs on 2026-12-09). Event data only."
+    },
+    {
+      "id": "WHI",
+      "source": "cdec",
+      "name": "Whiskeytown Dam (Whiskeytown Lake)",
+      "river": "Clear Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SHASTA",
+      "lat": 40.598,
+      "lng": -122.537,
+      "operator": "US Bureau of Reclamation",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 85,
+          "dur": "H",
+          "kind": "release"
+        },
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        },
+        {
+          "num": 7,
+          "dur": "E",
+          "kind": "scheduled"
+        }
+      ],
+      "note": "Sensor 85 (299 cfs) matches Clear Creek near Igo (302) on 2026-12-09, so it is treated as the release to Clear Creek. Sensor 23 (550) is larger, likely including water sent to Keswick through the Spring Creek tunnel. [VERIFY]"
+    },
+    {
+      "id": "IGO",
+      "source": "cdec",
+      "name": "Clear Creek near Igo",
+      "river": "Clear Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SHASTA",
+      "lat": 40.513206,
+      "lng": -122.524178,
+      "operator": "US Geological Survey/US Bureau of Reclamation",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "COW",
+      "source": "cdec",
+      "name": "Cow Creek near Millville",
+      "river": "Cow Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SHASTA",
+      "lat": 40.504875,
+      "lng": -122.233055,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "No dam on CDEC; lowest gauge listed."
+    },
+    {
+      "id": "BAT",
+      "source": "cdec",
+      "name": "Battle Creek",
+      "river": "Battle Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 40.398209,
+      "lng": -122.146385,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below Coleman hatchery reach. [VERIFY exact location]"
+    },
+    {
+      "id": "CWA",
+      "source": "cdec",
+      "name": "Cottonwood Creek auxiliary gage",
+      "river": "Cottonwood Creek",
+      "basin": "COTTONWOOD CREEK",
+      "county": "TEHAMA",
+      "lat": 40.387096,
+      "lng": -122.238609,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "The main CDEC station COT returned no data on 2026-12-02 to 12-09."
+    },
+    {
+      "id": "ATC",
+      "source": "cdec",
+      "name": "Antelope Creek near Red Bluff",
+      "river": "Antelope Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 40.202778,
+      "lng": -122.118889,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
+      "note": "Event data only."
+    },
+    {
+      "id": "MLM",
+      "source": "cdec",
+      "name": "Mill Creek near Los Molinos",
+      "river": "Mill Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 40.054604,
+      "lng": -122.024155,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
+      "note": "Event data only."
+    },
+    {
+      "id": "MCH",
+      "source": "cdec",
+      "name": "Mill Creek below Hwy 99",
+      "river": "Mill Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 40.040058,
+      "lng": -122.10463,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "DCV",
+      "source": "cdec",
+      "name": "Deer Creek near Vina",
+      "river": "Deer Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 40.014046,
+      "lng": -121.948318,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Tehama County Deer Creek (not the Yuba tributary of the same name)."
+    },
+    {
+      "id": "DVD",
+      "source": "cdec",
+      "name": "Deer Creek below Stanford Vina Dam",
+      "river": "Deer Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 39.963615,
+      "lng": -122.034363,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below the irrigation diversion."
+    },
+    {
+      "id": "BIC",
+      "source": "cdec",
+      "name": "Big Chico Creek near Chico",
+      "river": "Big Chico Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "BUTTE",
+      "lat": 39.768417,
+      "lng": -121.778603,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "BMA",
+      "source": "cdec",
+      "name": "Big Chico Creek at Manzanita Ave",
+      "river": "Big Chico Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "BUTTE",
+      "lat": 39.75825,
+      "lng": -121.795634,
+      "operator": "Davids Engineering",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
+      "note": "Event data only."
+    },
+    {
+      "id": "BCK",
+      "source": "cdec",
+      "name": "Butte Creek near Chico",
+      "river": "Butte Creek",
+      "basin": "BUTTE CREEK",
+      "county": "BUTTE",
+      "lat": 39.725994,
+      "lng": -121.708862,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "BCD",
+      "source": "cdec",
+      "name": "Butte Creek near Durham",
+      "river": "Butte Creek",
+      "basin": "BUTTE CREEK",
+      "county": "BUTTE",
+      "lat": 39.678013,
+      "lng": -121.777481,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "BLB",
+      "source": "cdec",
+      "name": "Black Butte Dam (Black Butte Lake)",
+      "river": "Stony Creek",
+      "basin": "STONY CREEK",
+      "county": "TEHAMA",
+      "lat": 39.808,
+      "lng": -122.329,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        },
+        {
+          "num": 7,
+          "dur": "E",
+          "kind": "scheduled"
+        }
+      ],
+      "note": "No real-time gauge below the dam was found on CDEC or USGS, so the release is the only flow shown."
+    },
+    {
+      "id": "INV",
+      "source": "cdec",
+      "name": "Indian Valley Dam (Indian Valley Reservoir)",
+      "river": "Cache Creek",
+      "basin": "CACHE CREEK",
+      "county": "LAKE",
+      "lat": 39.083,
+      "lng": -122.533,
+      "operator": "Yolo County Flood Control and Water Consv Dist",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "D",
+          "kind": "outflow"
+        }
+      ],
+      "note": "North Fork Cache Creek. Daily outflow only. Clear Lake also feeds Cache Creek and is not listed yet. [VERIFY]"
+    },
+    {
+      "id": "RUM",
+      "source": "cdec",
+      "name": "Cache Creek at Rumsey Bridge",
+      "river": "Cache Creek",
+      "basin": "CACHE CREEK",
+      "county": "YOLO",
+      "lat": 38.89,
+      "lng": -122.238,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "CCY",
+      "source": "usgs",
+      "usgs": "11452500",
+      "name": "Cache Creek at Yolo",
+      "river": "Cache Creek",
+      "basin": "CACHE CREEK",
+      "county": "YOLO",
+      "lat": 38.726635,
+      "lng": -121.807152,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "Read from USGS: CDEC returned only -9999 placeholders on 2026-12-02 to 12-09 while USGS showed 0 cfs."
+    },
+    {
+      "id": "BER",
+      "source": "cdec",
+      "name": "Monticello Dam (Lake Berryessa)",
+      "river": "Putah Creek",
+      "basin": "PUTAH CREEK",
+      "county": "NAPA",
+      "lat": 38.513,
+      "lng": -122.104,
+      "operator": "US Bureau of Reclamation",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "D",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Daily outflow returned only placeholders on 2026-12-02 to 12-09. [VERIFY]"
+    },
+    {
+      "id": "PUT",
+      "source": "usgs",
+      "usgs": "11454000",
+      "name": "Putah Creek near Winters",
+      "river": "Putah Creek",
+      "basin": "PUTAH CREEK",
+      "county": "YOLO",
+      "lat": 38.515186,
+      "lng": -122.081917,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "Read from USGS: CDEC returned only placeholders while USGS showed 100 cfs on 2026-12-09."
+    },
+    {
+      "id": "PTF",
+      "source": "cdec",
+      "name": "Putah Creek (Solano County Water Agency)",
+      "river": "Putah Creek",
+      "basin": "PUTAH CREEK",
+      "county": "SOLANO",
+      "lat": 38.4921,
+      "lng": -122.00564,
+      "operator": "Solano County Water Agency",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
+      "note": "Event data only. [VERIFY exact location]"
+    },
+    {
+      "id": "MHB",
+      "source": "cdec",
+      "usgs": "11335000",
+      "name": "Cosumnes River at Michigan Bar",
+      "river": "Cosumnes River",
+      "basin": "COSUMNES RIVER",
+      "county": "SACRAMENTO",
+      "lat": 38.500187,
+      "lng": -121.045219,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "No major dam; this is the long-running reference gauge."
+    },
+    {
+      "id": "MCC",
+      "source": "cdec",
+      "name": "Cosumnes River near McConnell",
+      "river": "Cosumnes River",
+      "basin": "COSUMNES RIVER",
+      "county": "SACRAMENTO",
+      "lat": 38.357666,
+      "lng": -121.343735,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "CMN",
+      "source": "cdec",
+      "name": "Camanche Dam (Camanche Reservoir)",
+      "river": "Mokelumne River",
+      "basin": "MOKELUMNE RIVER",
+      "county": "SAN JOAQUIN",
+      "lat": 38.225,
+      "lng": -121.021,
+      "operator": "East Bay Municipal Utility District",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "D",
+          "kind": "outflow"
+        },
+        {
+          "num": 7,
+          "dur": "E",
+          "kind": "scheduled"
+        }
+      ],
+      "note": "Daily outflow only. No real-time gauge below the dam was found on CDEC or USGS."
+    },
+    {
+      "id": "NHG",
+      "source": "cdec",
+      "name": "New Hogan Dam (New Hogan Lake)",
+      "river": "Calaveras River",
+      "basin": "CALAVERAS RIVER",
+      "county": "CALAVERAS",
+      "lat": 38.152,
+      "lng": -120.812,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        },
+        {
+          "num": 7,
+          "dur": "E",
+          "kind": "scheduled"
+        }
+      ]
+    },
+    {
+      "id": "MRS",
+      "source": "cdec",
+      "name": "Mormon Slough at Bellota",
+      "river": "Calaveras River",
+      "basin": "CALAVERAS RIVER",
+      "county": "CALAVERAS",
+      "lat": 38.05,
+      "lng": -121.014167,
+      "operator": "US Army Corps of Engineers",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Calaveras River water routed down Mormon Slough. [VERIFY that this is the right gauge for fish flows]"
+    },
+    {
+      "id": "NML",
+      "source": "cdec",
+      "name": "New Melones Dam (New Melones Lake)",
+      "river": "Stanislaus River",
+      "basin": "STANISLAUS RIVER",
+      "county": "CALAVERAS",
+      "lat": 37.9481,
+      "lng": -120.525,
+      "operator": "US Bureau of Reclamation",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Releases go into Tulloch Reservoir. Sensor 85 read 0 on 2026-12-09."
+    },
+    {
+      "id": "TUL",
+      "source": "cdec",
+      "name": "Tulloch Dam (Tulloch Reservoir)",
+      "river": "Stanislaus River",
+      "basin": "STANISLAUS RIVER",
+      "county": "CALAVERAS",
+      "lat": 37.875,
+      "lng": -120.603,
+      "operator": "US Bureau of Reclamation",
+      "role": "reservoir",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "D",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Daily outflow (245 cfs on 2026-12-08) matches Orange Blossom Bridge (242), so it is treated as the river release. Goodwin Dam below diverts to canals; its sensor 85 read 0. [VERIFY]"
+    },
+    {
+      "id": "OBB",
+      "source": "cdec",
+      "name": "Stanislaus River at Orange Blossom Bridge",
+      "river": "Stanislaus River",
+      "basin": "STANISLAUS RIVER",
+      "county": "STANISLAUS",
+      "lat": 37.969227,
+      "lng": -121.574174,
+      "operator": "CA Dept of Water Resources/South Central Region Office",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "CDEC lists a position near Stockton, but Orange Blossom Bridge is near Oakdale; position copied from CDEC unchanged. [VERIFY]"
+    },
+    {
+      "id": "RIP",
+      "source": "cdec",
+      "name": "Stanislaus River at Ripon",
+      "river": "Stanislaus River",
+      "basin": "STANISLAUS RIVER",
+      "county": "SAN JOAQUIN",
+      "lat": 37.729652,
+      "lng": -121.110497,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 40,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "DNP",
+      "source": "cdec",
+      "name": "Don Pedro Dam (Don Pedro Reservoir)",
+      "river": "Tuolumne River",
+      "basin": "TUOLUMNE RIVER",
+      "county": "TUOLUMNE",
+      "lat": 37.702,
+      "lng": -120.421,
+      "operator": "USGS/USACE",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "D",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Daily outflow only. La Grange Dam below diverts to the TID and MID canals."
+    },
+    {
+      "id": "LGN",
+      "source": "cdec",
+      "name": "Tuolumne River below La Grange Dam",
+      "river": "Tuolumne River",
+      "basin": "TUOLUMNE RIVER",
+      "county": "STANISLAUS",
+      "lat": 37.666321,
+      "lng": -120.442139,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Returned -9997 (a CDEC placeholder) on 2026-12-09, so it shows unavail."
+    },
+    {
+      "id": "MOD",
+      "source": "cdec",
+      "name": "Tuolumne River at Modesto",
+      "river": "Tuolumne River",
+      "basin": "TUOLUMNE RIVER",
+      "county": "STANISLAUS",
+      "lat": 37.626877,
+      "lng": -120.987991,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "EXC",
+      "source": "cdec",
+      "name": "New Exchequer Dam (Lake McClure)",
+      "river": "Merced River",
+      "basin": "MERCED RIVER",
+      "county": "MARIPOSA",
+      "lat": 37.585,
+      "lng": -120.27,
+      "operator": "Merced Irrigation District",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "D",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Daily outflow only. McSwain and Crocker-Huffman dams below; McSwain's scheduled release returned no data."
+    },
+    {
+      "id": "MSN",
+      "source": "cdec",
+      "name": "Merced River near Snelling",
+      "river": "Merced River",
+      "basin": "MERCED RIVER",
+      "county": "MERCED",
+      "lat": 37.502,
+      "lng": -120.451,
+      "operator": "CA Dept of Water Resources/South Central Region Office",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "MST",
+      "source": "cdec",
+      "name": "Merced River near Stevinson",
+      "river": "Merced River",
+      "basin": "MERCED RIVER",
+      "county": "MERCED",
+      "lat": 37.371,
+      "lng": -120.931,
+      "operator": "CA Dept of Water Resources/South Central Region Office",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Near the San Joaquin confluence."
+    },
+    {
+      "id": "VNS",
+      "source": "cdec",
+      "usgs": "11303500",
+      "name": "San Joaquin River near Vernalis",
+      "river": "San Joaquin River",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "SAN JOAQUIN",
+      "lat": 37.676041,
+      "lng": -121.266327,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below the Stanislaus confluence: the San Joaquin's flow into the Delta."
     }
   ]
 }

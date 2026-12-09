@@ -52,6 +52,9 @@ describe('parseCdec', () => {
   it('turns -9998 and -9999 into null (unavail), never a number', () => {
     expect(out.MLW.every((r) => r.v === null)).toBe(true)
   })
+  it('turns -9997 into null too', () => {
+    expect(parseCdec([{ stationId: 'LGN', SENSOR_NUM: 20, date: '2026-12-9 13:00', value: -9997 }]).LGN[0].v).toBeNull()
+  })
   it('labels sensor 1 as stage and 20 as flow', () => {
     expect(out.MLW.map((r) => r.kind).sort()).toEqual(['flow', 'stage'])
   })

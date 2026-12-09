@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { byCounty, byRiver, cdecRequests, cdecUrl, ROLES, STATIONS } from './stations.js'
+import { byCounty, byRiver, cdecRequests, cdecUrl, ROLES, STATIONS, usgsRequest } from './stations.js'
 
 const KINDS = ['flow', 'stage', 'outflow', 'inflow', 'release', 'scheduled']
+const northMost = (list) => Math.max(...list.map((s) => s.lat))
+const isNonIncreasing = (xs) => xs.every((x, i) => i === 0 || x <= xs[i - 1])
 
 describe('stations.json', () => {
   it('has unique IDs', () => {
@@ -21,41 +23,48 @@ describe('stations.json', () => {
     expect(Number.isInteger(s.order)).toBe(true)
     expect(s.sensors.length).toBeGreaterThan(0)
     for (const x of s.sensors) {
-      expect(Number.isInteger(x.num)).toBe(true)
-      expect(['H', 'E', 'D']).toContain(x.dur)
       expect(KINDS).toContain(x.kind)
+      if (s.source === 'cdec') {
+        expect(Number.isInteger(x.num)).toBe(true)
+        expect(['H', 'E', 'D']).toContain(x.dur)
+      } else {
+        expect(x.param).toMatch(/^\d{5}$/)
+      }
     }
+    if (s.source === 'usgs') expect(s.usgs).toBeTruthy()
     if (s.usgs) expect(s.usgs).toMatch(/^\d{8,15}$/)
   })
   it('has no two stations at the same place on the same river', () => {
     const keys = STATIONS.map((s) => `${s.river}#${s.order}`)
     expect(new Set(keys).size).toBe(keys.length)
   })
+  it('keeps the five starting rivers and the San Joaquin side', () => {
+    const rivers = new Set(STATIONS.map((s) => s.river))
+    for (const r of ['Sacramento River', 'Feather River', 'Yuba River', 'Bear River', 'American River', 'Stanislaus River', 'Tuolumne River', 'Merced River', 'San Joaquin River'])
+      expect(rivers.has(r), r).toBe(true)
+  })
 })
 
 describe('byRiver', () => {
   const rivers = byRiver()
   it('orders rivers north to south', () => {
-    expect(rivers.map((r) => r.river)).toEqual([
-      'Sacramento River',
-      'Feather River',
-      'Yuba River',
-      'Bear River',
-      'American River',
-    ])
+    expect(isNonIncreasing(rivers.map((r) => northMost(r.stations)))).toBe(true)
+    expect(rivers[0].river).toBe('Sacramento River')
   })
   it('orders stations downstream and lists counties', () => {
     const sac = rivers.find((r) => r.river === 'Sacramento River')
     expect(sac.stations.map((s) => s.id)).toEqual(['SHA', 'KES', 'KWK'])
     expect(sac.counties).toEqual(['SHASTA'])
     expect(rivers.find((r) => r.river === 'Yuba River').counties).toEqual(['NEVADA', 'YUBA'])
+    expect(rivers.find((r) => r.river === 'Stanislaus River').stations.map((s) => s.id)).toEqual(['NML', 'TUL', 'OBB', 'RIP'])
   })
 })
 
 describe('byCounty', () => {
   const counties = byCounty()
   it('orders counties north to south', () => {
-    expect(counties.map((c) => c.county)).toEqual(['SHASTA', 'BUTTE', 'NEVADA', 'YUBA', 'PLACER', 'SACRAMENTO'])
+    expect(isNonIncreasing(counties.map((c) => northMost(c.rivers.flatMap((r) => r.stations))))).toBe(true)
+    expect(counties[0].county).toBe('SHASTA')
   })
   it('groups each county by river', () => {
     const yuba = counties.find((c) => c.county === 'YUBA')
@@ -68,13 +77,17 @@ describe('byCounty', () => {
   })
 })
 
-describe('cdecRequests and cdecUrl', () => {
-  it('makes one request per duration code', () => {
+describe('requests', () => {
+  it('makes one CDEC request per duration code, CDEC stations only', () => {
     const reqs = cdecRequests()
-    expect(reqs.map((r) => r.dur)).toEqual(['E', 'H'])
-    const h = reqs.find((r) => r.dur === 'H')
-    expect(h.stations).toContain('ORO')
-    expect(h.sensors).toEqual([20, 23, 76, 85])
+    expect(reqs.map((r) => r.dur)).toEqual(['D', 'E', 'H'])
+    const all = reqs.flatMap((r) => r.stations)
+    expect(all).toContain('ORO')
+    expect(all).not.toContain('PUT')
+    expect(reqs.find((r) => r.dur === 'H').sensors).toEqual([20, 23, 76, 85])
+  })
+  it('lists USGS sites for USGS-sourced stations', () => {
+    expect(usgsRequest()).toEqual({ sites: ['11452500', '11454000'], params: ['00060'] })
   })
   it('builds a JSONDataServlet URL', () => {
     const url = cdecUrl({ stations: ['ORO', 'GRL'], sensors: [20, 85], dur: 'H' }, '2026-12-08', '2026-12-09')

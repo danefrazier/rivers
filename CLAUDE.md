@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Early build (2026-12-09): starting stations in `src/data/stations.json` (tracked by river and county), a station list page, and tested parsing for CDEC and USGS readings (`src/lib/readings.js`). No live data yet. Scope: Northern California anadromous waterways that drain to the Delta. Read `SPEC.md` first: it holds the verified facts about CDEC and USGS, the open questions for the owner, and the proposed design. Anything marked **[VERIFY]** there is unchecked. `DOCUMENTATION.md` describes the code; `TODO.md` lists what's next.
+Early build (2026-12-09): 49 starting stations on 24 rivers and streams in `src/data/stations.json` (tracked by river and county), a station list page, and tested parsing for CDEC and USGS readings (`src/lib/readings.js`). No live data yet. Scope: Northern California anadromous waterways that drain to the Delta. Read `SPEC.md` first: it holds the verified facts about CDEC and USGS, the open questions for the owner, and the proposed design. Anything marked **[VERIFY]** there is unchecked. `DOCUMENTATION.md` describes the code; `TODO.md` lists what's next.
 
 ## Commands
 
@@ -12,7 +12,7 @@ React + Vite, Node 26. `npm run dev`, `npm test` (Vitest), `npm run test:all` (t
 
 No sensitive data is kept in this folder (owner confirmed 2026-12-09).
 
-Code lives at https://github.com/danefrazier/rivers.git (`origin`, branch `main`).
+Code lives at https://github.com/danefrazier/rivers.git (`origin`, branch `main`). Hosting: AWS Amplify app `d5guxeme731au`, domain rivers.danefrazier.com; a push to `main` releases.
 
 ## Why it exists
 

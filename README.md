@@ -2,7 +2,7 @@
 
 River, bypass and weir flows in California, focused on the anadromous rivers. Data from DWR's CDEC and from USGS. Sibling of `tides` (https://tides.danefrazier.com).
 
-**Status:** early build. Starting stations are chosen for the Sacramento, Feather, Yuba, Bear and American rivers (lowest dam's release plus the first gauge below it), and the page lists them by river or by county. Live flows are not connected yet. Parsing for CDEC and USGS readings is written and tested. See [SPEC.md](SPEC.md).
+**Status:** early build. 49 starting stations on 24 Northern California anadromous rivers and streams that drain to the Delta (lowest dam's release where there is one, then the gauges below it), listed by river or by county. Live flows are not connected yet. Parsing for CDEC and USGS readings is written and tested. See [SPEC.md](SPEC.md).
 
 ## Run it
 
@@ -24,4 +24,4 @@ npm run test:all   # tests, then a production build
 - [TODO.md](TODO.md): what's next
 - [CLAUDE.md](CLAUDE.md): working rules for Claude Code
 
-Code: https://github.com/danefrazier/rivers
+Code: https://github.com/danefrazier/rivers. Hosting: AWS Amplify app `d5guxeme731au`, releasing from `main` to rivers.danefrazier.com.

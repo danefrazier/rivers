@@ -1,8 +1,8 @@
 // Parsing for CDEC and USGS readings into one shape: { t: epoch ms, v: number | null, kind }.
 // v === null means "unavail": never plot a placeholder as a number.
 
-/** CDEC placeholder values for missing or dry readings. */
-export const CDEC_MISSING = new Set([-9998, -9999])
+/** CDEC placeholder values for missing or dry readings. -9997 seen at LGN (Tuolumne below La Grange) on 2026-12-09. */
+export const CDEC_MISSING = new Set([-9997, -9998, -9999])
 
 /** USGS noDataValue. */
 export const USGS_MISSING = -999999

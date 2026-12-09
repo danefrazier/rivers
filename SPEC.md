@@ -28,9 +28,20 @@ Findings:
 - `MRY`, `BRW` and `AFO` report only event (15 minute) data, not hourly.
 - Counties are as CDEC lists them: Englebright is NEVADA, Camp Far West is YUBA, Bear River near Wheatland is PLACER.
 
-### Other anadromous streams: candidate gauges (owner to choose)
+### Other anadromous streams (owner: add all, including the San Joaquin side, 2026-12-09)
 
-Found in CDEC's flow-station list. None checked beyond the name; the right "first gauge below the dam" for each is **[VERIFY]**.
+All of these are now in `stations.json`; each station's `note` holds what was found. Data were checked on 2026-12-02 to 12-09. Findings:
+
+- **Clear Creek:** Whiskeytown sensor 85 (299 cfs) matches Igo (302); sensor 23 (550) is larger, likely including the Spring Creek tunnel to Keswick **[VERIFY]**.
+- **Stanislaus:** New Melones releases into Tulloch; Tulloch's daily outflow (245) matches Orange Blossom Bridge (242). Goodwin's sensor 85 read 0. CDEC lists Orange Blossom Bridge (`OBB`) at a position near Stockton, which looks wrong **[VERIFY]**.
+- **Tuolumne:** Don Pedro reports only daily outflow; the gauge below La Grange (`LGN`) returned **-9997**, a third CDEC placeholder, now treated as unavail.
+- **Merced, Mokelumne, Cache (Indian Valley), Putah (Berryessa):** dam outflow is daily only; Berryessa returned only placeholders.
+- **Cache Creek at Yolo and Putah Creek near Winters:** CDEC had only placeholders while USGS had real readings (0 and 100 cfs), so those two stations read from USGS.
+- **No real-time gauge below Camanche (Mokelumne) or Black Butte (Stony)** on CDEC or USGS; the dam release is the only flow shown.
+- **San Joaquin near Vernalis (`VNS`)** stands for the San Joaquin's flow into the Delta.
+- Event-only (15 minute, no hourly) stations: `ATC`, `MLM`, `BMA`, `PTF`, plus `MRY`, `BRW`, `AFO` from before.
+
+Original candidate list, kept for reference:
 
 - **Upper Sacramento tributaries (Shasta, Tehama):** Clear Creek `IGO` (below Whiskeytown); Cow Creek `COW`; Battle Creek `BAT`; Cottonwood Creek `COT`, `CWA`; Antelope Creek `ATC`; Mill Creek `MLM`; Deer Creek `DCV`.
 - **Butte and Glenn:** Big Chico Creek `BIC`; Butte Creek `BCK` (near Chico), `BCD` (near Durham); Stony Creek (below Black Butte; `BBG` is the generator) **[VERIFY a river gauge]**.
@@ -40,9 +51,9 @@ Found in CDEC's flow-station list. None checked beyond the name; the right "firs
 
 ## Questions for the owner (answer before building)
 
-1. **Which other streams to add (list above), and what do you want to know from the flow?** For example: is there enough flow for migration or spawning, is a flood starting, are the bypasses taking water. This sets which stations and which numbers matter.
+1. **What do you want to know from the flow?** (Streams settled 2026-12-09: all of the list above.) For example: is there enough flow for migration or spawning, is a flood starting, are the bypasses taking water. This sets which stations and which numbers matter.
 2. **Flow only, or also river stage (height) and water temperature?** Stage and flow are confirmed on CDEC. Water temperature matters to salmon, but a CDEC temperature sensor was **not** found (sensor 25 returned nothing at two stations) **[VERIFY]**.
-3. **Hostname**, for example `rivers.danefrazier.com`.
+3. ~~Hostname~~: rivers.danefrazier.com on Amplify app `d5guxeme731au` (2026-12-09).
 4. **How current must it be?** Hourly is what CDEC publishes for most stations; USGS is every 15 minutes.
 
 ## What was learned in the tides project (carry over)

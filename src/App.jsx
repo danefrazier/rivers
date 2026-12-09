@@ -42,7 +42,10 @@ function StationTable({ stations, showCounty, showRiver }) {
             {showRiver && <td>{s.river}</td>}
             {showCounty && <td>{titleCase(s.county)}</td>}
             <td>{s.role}</td>
-            <td>{s.sensors.map((x) => SENSOR_LABEL[x.kind] ?? x.kind).join(', ')}</td>
+            <td>
+              {s.sensors.map((x) => SENSOR_LABEL[x.kind] ?? x.kind).join(', ')}
+              {s.source === 'usgs' && <div className="small text-body-secondary">from USGS {s.usgs}</div>}
+            </td>
             <td className="small">{s.operator}</td>
           </tr>
         ))}
@@ -58,7 +61,8 @@ export default function App() {
     <main className="container py-4">
       <h1 className="h3">California Rivers</h1>
       <p className="text-body-secondary">
-        Starting stations for Northern California anadromous rivers that drain to the Delta, from DWR (CDEC) and USGS.
+        Starting stations for Northern California anadromous rivers and streams that drain to the Delta, from DWR (CDEC) and
+        USGS: the lowest dam's release where there is one, then the gauges below it.
         Station list only: live flows are not connected yet.
       </p>
 
