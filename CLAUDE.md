@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Status
+
+Early build (2026-12-09): starting stations in `src/data/stations.json` (tracked by river and county), a station list page, and tested parsing for CDEC and USGS readings (`src/lib/readings.js`). No live data yet. Scope: Northern California anadromous waterways that drain to the Delta. Read `SPEC.md` first: it holds the verified facts about CDEC and USGS, the open questions for the owner, and the proposed design. Anything marked **[VERIFY]** there is unchecked. `DOCUMENTATION.md` describes the code; `TODO.md` lists what's next.
+
+## Commands
+
+React + Vite, Node 26. `npm run dev`, `npm test` (Vitest), `npm run test:all` (tests then build).
+
+No sensitive data is kept in this folder (owner confirmed 2026-12-09).
+
+Code lives at https://github.com/danefrazier/rivers.git (`origin`, branch `main`).
+
+## Why it exists
+
+Split out of `~/projects/tides` on 2026-12-09. Tides keeps tides, waves and water level at the big gauges. This project covers rivers, bypasses and weirs, mainly the anadromous rivers, using DWR's CDEC and USGS.
+
+## The constraint that shapes it
+
+CDEC (DWR) sends no CORS header, so a browser cannot read it directly. A small AWS backend is needed (preferably a scheduled job that writes JSON to S3 behind CloudFront). USGS, NOAA and Open-Meteo can be called from the browser. Never build an open proxy.
+
+## Conventions (from tides)
+
+- Before committing a major change: update every document, run all tests, then ask the owner "Commit and push?" and wait.
+- A push to `main` is a release on AWS Amplify (once set up).
+- Missing data shows as "unavail" and charts drop to a marked floor; never hide it and never plot CDEC's `-9998` or `-9999` placeholders as numbers.
+- Label honestly: say what is measured, forecast, modelled or estimated.

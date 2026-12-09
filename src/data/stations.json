@@ -1,0 +1,110 @@
+{
+  "checked": "2026-12-09",
+  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first.",
+  "stations": [
+    {
+      "id": "SHA", "source": "cdec", "name": "Shasta Dam (Lake Shasta)",
+      "river": "Sacramento River", "basin": "SACRAMENTO RIVER", "county": "SHASTA",
+      "lat": 40.718, "lng": -122.42, "operator": "US Bureau of Reclamation",
+      "role": "reservoir", "order": 10,
+      "sensors": [{ "num": 23, "dur": "H", "kind": "outflow" }, { "num": 76, "dur": "H", "kind": "inflow" }],
+      "note": "Releases go into Keswick Reservoir, not straight to the river."
+    },
+    {
+      "id": "KES", "source": "cdec", "name": "Keswick Dam (Keswick Reservoir)",
+      "river": "Sacramento River", "basin": "SACRAMENTO RIVER", "county": "SHASTA",
+      "lat": 40.612104, "lng": -122.445699, "operator": "US Bureau of Reclamation",
+      "role": "reservoir", "order": 20,
+      "sensors": [{ "num": 23, "dur": "H", "kind": "outflow" }, { "num": 7, "dur": "E", "kind": "scheduled" }],
+      "note": "Release to the Sacramento River. Includes Trinity River water brought in through Spring Creek, so it can exceed Shasta's release (4,128 vs 1,755 cfs on 2026-12-09)."
+    },
+    {
+      "id": "KWK", "source": "cdec", "usgs": "11370500", "name": "Sacramento River at Keswick",
+      "river": "Sacramento River", "basin": "SACRAMENTO RIVER", "county": "SHASTA",
+      "lat": 40.600983, "lng": -122.444458, "operator": "US Geological Survey/US Bureau of Reclamation",
+      "role": "river", "order": 30,
+      "sensors": [{ "num": 20, "dur": "H", "kind": "flow" }],
+      "note": "First measured river flow below the dams."
+    },
+    {
+      "id": "ORO", "source": "cdec", "name": "Oroville Dam (Lake Oroville)",
+      "river": "Feather River", "basin": "FEATHER RIVER", "county": "BUTTE",
+      "lat": 39.54, "lng": -121.493, "operator": "CA Dept of Water Resources/O&M Oroville Field Division",
+      "role": "reservoir", "order": 10,
+      "sensors": [
+        { "num": 85, "dur": "H", "kind": "release" },
+        { "num": 23, "dur": "H", "kind": "outflow" },
+        { "num": 76, "dur": "H", "kind": "inflow" }
+      ],
+      "note": "Sensor 85 (control regulating discharge) appears to be the total release to the Feather River: 1,294 cfs vs 1,215 at Gridley on 2026-12-09. Sensor 23 (3,369 cfs) is larger, likely including water sent to Thermalito for canals and power. [VERIFY with DWR]"
+    },
+    {
+      "id": "GRL", "source": "cdec", "name": "Feather River near Gridley",
+      "river": "Feather River", "basin": "FEATHER RIVER", "county": "BUTTE",
+      "lat": 39.366577, "lng": -121.647369, "operator": "CA Dept of Water Resources/Operations and Maintenance",
+      "role": "river", "order": 20,
+      "sensors": [{ "num": 20, "dur": "H", "kind": "flow" }],
+      "note": "First measured Feather River flow below the Thermalito Afterbay outlet."
+    },
+    {
+      "id": "ENG", "source": "cdec", "name": "Englebright Dam (Englebright Reservoir)",
+      "river": "Yuba River", "basin": "YUBA RIVER", "county": "NEVADA",
+      "lat": 39.239, "lng": -121.267, "operator": "US Army Corps of Engineers",
+      "role": "reservoir", "order": 10,
+      "sensors": [{ "num": 7, "dur": "E", "kind": "scheduled" }, { "num": 23, "dur": "H", "kind": "outflow" }],
+      "note": "Hourly outflow (23) returned no rows on 2026-12-08/09; scheduled release (7) was 783 cfs."
+    },
+    {
+      "id": "YRE", "source": "cdec", "name": "Yuba River below Englebright Dam",
+      "river": "Yuba River", "basin": "YUBA RIVER", "county": "YUBA",
+      "lat": 39.235171, "lng": -121.274126, "operator": "Yuba Water Agency",
+      "role": "river", "order": 20,
+      "sensors": [{ "num": 20, "dur": "H", "kind": "flow" }],
+      "note": "First measured Yuba River flow below the dam (779 cfs on 2026-12-09)."
+    },
+    {
+      "id": "MRY", "source": "cdec", "usgs": "11421000", "name": "Yuba River near Marysville",
+      "river": "Yuba River", "basin": "YUBA RIVER", "county": "YUBA",
+      "lat": 39.175724, "lng": -121.524963, "operator": "US Geological Survey",
+      "role": "river", "order": 30,
+      "sensors": [{ "num": 20, "dur": "E", "kind": "flow" }],
+      "note": "Lower Yuba above the Feather confluence. Event data only (15 minute)."
+    },
+    {
+      "id": "CFW", "source": "cdec", "name": "Camp Far West Dam (Camp Far West Reservoir)",
+      "river": "Bear River", "basin": "BEAR RIVER", "county": "YUBA",
+      "lat": 39.049858, "lng": -121.315941, "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "reservoir", "order": 10,
+      "sensors": [{ "num": 7, "dur": "E", "kind": "scheduled" }, { "num": 20, "dur": "H", "kind": "flow" }],
+      "note": "Flow sensor (20) returned no rows on 2026-12-08/09; last scheduled release 25 cfs (2026-12-03). County as CDEC lists it."
+    },
+    {
+      "id": "BRW", "source": "cdec", "usgs": "11424000", "name": "Bear River near Wheatland",
+      "river": "Bear River", "basin": "BEAR RIVER", "county": "PLACER",
+      "lat": 38.999928, "lng": -121.40731, "operator": "USGS/DWR",
+      "role": "river", "order": 20,
+      "sensors": [{ "num": 20, "dur": "E", "kind": "flow" }],
+      "note": "First measured Bear River flow below the dam (26 cfs on 2026-12-09). Event data only."
+    },
+    {
+      "id": "NAT", "source": "cdec", "name": "Nimbus Dam (Lake Natoma)",
+      "river": "American River", "basin": "AMERICAN RIVER", "county": "SACRAMENTO",
+      "lat": 38.636145, "lng": -121.220039, "operator": "US Bureau of Reclamation",
+      "role": "reservoir", "order": 10,
+      "sensors": [
+        { "num": 85, "dur": "H", "kind": "release" },
+        { "num": 23, "dur": "H", "kind": "outflow" },
+        { "num": 7, "dur": "E", "kind": "scheduled" }
+      ],
+      "note": "Release to the lower American River (85: 1,190 cfs, 23: 1,195 cfs on 2026-12-09)."
+    },
+    {
+      "id": "AFO", "source": "cdec", "usgs": "11446500", "name": "American River at Fair Oaks",
+      "river": "American River", "basin": "AMERICAN RIVER", "county": "SACRAMENTO",
+      "lat": 38.63546, "lng": -121.22773, "operator": "US Geological Survey",
+      "role": "river", "order": 20,
+      "sensors": [{ "num": 20, "dur": "E", "kind": "flow" }],
+      "note": "First measured American River flow below Nimbus (1,221 cfs on 2026-12-09). Event data only."
+    }
+  ]
+}

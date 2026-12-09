@@ -1,0 +1,79 @@
+// Station list helpers: grouping by river and by county, and the CDEC requests a fetch job needs.
+import data from '../data/stations.json'
+
+export const STATIONS = data.stations
+
+export const ROLES = ['reservoir', 'river', 'weir', 'bypass', 'diversion', 'fish gate']
+
+/** Northernmost latitude of a group, used to order groups north to south. */
+const northMost = (list) => Math.max(...list.map((s) => s.lat))
+
+function groupBy(stations, key) {
+  const map = new Map()
+  for (const s of stations) {
+    if (!map.has(s[key])) map.set(s[key], [])
+    map.get(s[key]).push(s)
+  }
+  return map
+}
+
+/**
+ * Rivers ordered north to south (by their northernmost station), each with its stations in downstream order.
+ * Returns [{ river, counties, stations }].
+ */
+export function byRiver(stations = STATIONS) {
+  return [...groupBy(stations, 'river')]
+    .map(([river, list]) => {
+      const sorted = [...list].sort((a, b) => a.order - b.order)
+      return { river, counties: [...new Set(sorted.map((s) => s.county))], stations: sorted }
+    })
+    .sort((a, b) => northMost(b.stations) - northMost(a.stations))
+}
+
+/**
+ * Counties ordered north to south, each with its stations grouped by river.
+ * Returns [{ county, rivers: [{ river, stations }] }].
+ */
+export function byCounty(stations = STATIONS) {
+  return [...groupBy(stations, 'county')]
+    .sort((a, b) => northMost(b[1]) - northMost(a[1]))
+    .map(([county, list]) => ({
+      county,
+      rivers: byRiver(list).map(({ river, stations: s }) => ({ river, stations: s })),
+    }))
+}
+
+/**
+ * CDEC requests needed to fetch every listed sensor, one per duration code.
+ * Returns [{ dur, stations: [...ids], sensors: [...nums] }], sorted for stable output.
+ */
+export function cdecRequests(stations = STATIONS) {
+  const byDur = new Map()
+  for (const s of stations) {
+    if (s.source !== 'cdec') continue
+    for (const { num, dur } of s.sensors) {
+      if (!byDur.has(dur)) byDur.set(dur, { ids: new Set(), nums: new Set() })
+      byDur.get(dur).ids.add(s.id)
+      byDur.get(dur).nums.add(num)
+    }
+  }
+  return [...byDur]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([dur, { ids, nums }]) => ({
+      dur,
+      stations: [...ids].sort(),
+      sensors: [...nums].sort((a, b) => a - b),
+    }))
+}
+
+/** Build a CDEC JSONDataServlet URL. Dates are yyyy-mm-dd. */
+export function cdecUrl({ stations, sensors, dur }, start, end) {
+  const q = new URLSearchParams({
+    Stations: stations.join(','),
+    SensorNums: sensors.join(','),
+    dur_code: dur,
+    Start: start,
+    End: end,
+  })
+  return `https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?${q}`
+}

@@ -1,0 +1,150 @@
+# Rivers: spec
+
+Status: **early build**: starting stations chosen, station list page, tested parsing. No live data yet. Started 2026-12-09. No sensitive data in this folder (owner confirmed).
+
+A web app for river, bypass and weir flows in California, with a focus on the anadromous rivers (fish that migrate from the sea to spawn). It is a sibling of `~/projects/tides` (live at https://tides.danefrazier.com). Tides keeps the big gauges and the tide, wave and water level views; this project takes rivers, bypasses and weirs. Facts below were checked against the live services on 2026-12-09 unless marked **[VERIFY]**.
+
+## Owner's direction (2026-12-09)
+
+- **Scope:** Northern California waterways that end up in the Delta, anadromous rivers and streams first.
+- **Track every station by river or stream, and by county.** CDEC's "river basin" is too broad (Clear, Battle, Mill and Deer creeks are all filed under SACRAMENTO RIVER), so each station carries its own `river` field.
+- **Start with the release from the lowest dam on each river:** Shasta for the Sacramento (Shasta County), Oroville for total release to the Feather, Englebright for the Yuba, Camp Far West for the Bear, Nimbus for the American.
+
+### Starting stations (checked on CDEC 2026-12-09, in `src/data/stations.json`)
+
+| River | Dam station | Release sensor | First river gauge below | Values on 2026-12-09 |
+|---|---|---|---|---|
+| Sacramento | `SHA` Shasta, then `KES` Keswick | 23 outflow (hourly) | `KWK` Sacramento R at Keswick (USGS 11370500) | SHA 1,755; KES 4,128; KWK 3,196 cfs |
+| Feather | `ORO` Oroville | 85 control regulating discharge (hourly) | `GRL` Feather R near Gridley | ORO 85: 1,294; ORO 23: 3,369; GRL 1,215 cfs |
+| Yuba | `ENG` Englebright | 7 scheduled release (event); 23 returned no rows | `YRE` Yuba R below Englebright; `MRY` near Marysville | ENG sched 783; YRE 779; MRY 581 cfs |
+| Bear | `CFW` Camp Far West | 7 scheduled release (event); 20 returned no rows | `BRW` Bear R near Wheatland (USGS 11424000) | CFW sched 25 (12-03); BRW 26 cfs |
+| American | `NAT` Nimbus | 85 and 23 (hourly) | `AFO` American R at Fair Oaks (USGS 11446500) | NAT 1,190; AFO 1,221 cfs |
+
+Findings:
+
+- **Shasta's release does not go straight to the river.** It enters Keswick Reservoir, which also takes Trinity River water through Spring Creek. Keswick's release is the Sacramento River's starting flow, so both stations are listed.
+- **Oroville has two release numbers.** Sensor 85 is close to Gridley's flow; sensor 23 is about 2.6 times larger, probably including water sent to Thermalito for canals and power. Sensor 85 is treated as the total release to the Feather **[VERIFY with DWR]**.
+- Englebright and Camp Far West have no hourly release on CDEC right now, so the measured flow comes from the gauge just below each dam.
+- `MRY`, `BRW` and `AFO` report only event (15 minute) data, not hourly.
+- Counties are as CDEC lists them: Englebright is NEVADA, Camp Far West is YUBA, Bear River near Wheatland is PLACER.
+
+### Other anadromous streams: candidate gauges (owner to choose)
+
+Found in CDEC's flow-station list. None checked beyond the name; the right "first gauge below the dam" for each is **[VERIFY]**.
+
+- **Upper Sacramento tributaries (Shasta, Tehama):** Clear Creek `IGO` (below Whiskeytown); Cow Creek `COW`; Battle Creek `BAT`; Cottonwood Creek `COT`, `CWA`; Antelope Creek `ATC`; Mill Creek `MLM`; Deer Creek `DCV`.
+- **Butte and Glenn:** Big Chico Creek `BIC`; Butte Creek `BCK` (near Chico), `BCD` (near Durham); Stony Creek (below Black Butte; `BBG` is the generator) **[VERIFY a river gauge]**.
+- **Yolo and Solano:** Cache Creek `RUM`, `CCY`; Putah Creek `PUT` (near Winters), `PTF`.
+- **Sacramento County and south:** Cosumnes `MHB` (Michigan Bar), `MCC`; Mokelumne below Camanche (not found under flow sensor 20, look for a reservoir release) **[VERIFY]**; Calaveras `MRS` (Mormon Slough at Bellota).
+- **San Joaquin tributaries** (they reach the Delta, but are they "Northern California" for this app?): Stanislaus `OBB`, `RIP`; Tuolumne; Merced; San Joaquin near Vernalis (USGS 11303500).
+
+## Questions for the owner (answer before building)
+
+1. **Which other streams to add (list above), and what do you want to know from the flow?** For example: is there enough flow for migration or spawning, is a flood starting, are the bypasses taking water. This sets which stations and which numbers matter.
+2. **Flow only, or also river stage (height) and water temperature?** Stage and flow are confirmed on CDEC. Water temperature matters to salmon, but a CDEC temperature sensor was **not** found (sensor 25 returned nothing at two stations) **[VERIFY]**.
+3. **Hostname**, for example `rivers.danefrazier.com`.
+4. **How current must it be?** Hourly is what CDEC publishes for most stations; USGS is every 15 minutes.
+
+## What was learned in the tides project (carry over)
+
+- NOAA tides, USGS and Open-Meteo can be called straight from a browser (they send CORS headers). **CDEC (DWR) cannot** (no CORS header, checked twice). Open data on `data.cnra.ca.gov` does allow browsers, but the datasets found there (precipitation, snow) were not river flow **[VERIFY whether DWR publishes streamflow there]**.
+- Tides' station county was worked out from Census boundaries because NOAA has no county field. **CDEC records the county and river basin for every station**, so none of that is needed here.
+- The owner's convention for missing data: show **unavail** in tables and drop charts to a floor (zero), clearly marked, instead of hiding it.
+- Conventions that worked: update every document before each commit, run all tests, then ask "Commit and push?"; a push to `main` is a release on Amplify; headers and a Content-Security-Policy in `customHttp.yml`; honest labels ("model", "estimated", "not buoy readings"); a one-time retry when a government service times out.
+- USGS answers slowly (5 to 17 seconds for a few sites); NOAA's gateway sometimes returns an HTML 504.
+
+## Data sources
+
+### CDEC: California Data Exchange Center (DWR)
+
+The main source. Most Sacramento Valley weirs and bypasses are DWR's, and so is most Delta and valley flow.
+
+- **Data:** `https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=<IDs, comma separated>&SensorNums=<numbers>&dur_code=<H|E|D>&Start=<yyyy-mm-dd>&End=<yyyy-mm-dd>`. Returns rows with `stationId`, `SENSOR_NUM`, `sensorType`, `date`, `value`, `units`.
+- **Sensors confirmed:** `1` river stage (feet), `20` flow (cfs).
+- **Duration codes:** `H` hourly, `E` event (the Fremont fish gate answers only to `E`), `D` daily.
+- **Missing or dry values:** CDEC returns the placeholders `-9998` and `-9999` (all weirs read this on 2026-12-09, consistent with no spill, unconfirmed). Never chart them as numbers.
+- **Station list:** the station search page returns an HTML table with ID, name, river basin, county, longitude, latitude, elevation and operator. On 2026-12-09 a search for flow sensor 20 returned 537 stations in 69 river basins. Reading it means scraping HTML, which is fragile; treat the list as unofficial and re-check each station on its own CDEC page **[VERIFY a documented list exists]**.
+  `https://cdec.water.ca.gov/dynamicapp/staSearch?sta=&sensor_chk=on&sensor=20&collect=NONE+SELECTED&dur=&active=&lon1=&lon2=&lat1=&lat2=&elev1=-5&elev2=99000&nearby=&basin=NONE+SELECTED&hydro=NONE+SELECTED&county=NONE+SELECTED&agency_num=160&display=sta`
+- **Who operates the stations (537 flow stations):** USGS about 150 (alone or joint), DWR regional and operations offices about 130, US Bureau of Reclamation about 50, Pacific Gas & Electric 32, US Army Corps of Engineers 19, then irrigation districts, power agencies and some counties (Sutter, Sacramento, San Joaquin, Yuba, Yuba Water Agency). **Only one station has a reclamation district as operator (RD 1606).** The station named for RD 1500 ("Sutter Bypass at RD 1500 Pump") is operated by DWR. So the owner's guess holds: reclamation and levee districts do not publish their own flow; it comes through DWR.
+- **Sacramento Valley weirs and bypasses on CDEC:**
+
+| ID | Station | Notes |
+|---|---|---|
+| `MLW` | Sacramento River at Moulton Weir | stage and flow; -9999 on 2026-12-09 |
+| `CLW` | Sacramento River at Colusa Weir | same |
+| `TIS` | Sacramento River at Tisdale Weir | same |
+| `FRE` | Sacramento River at Fremont Weir | same |
+| `FWB` | Fremont Weir Big Notch fish passage gate | flow, event duration only; relevant to anadromous fish |
+| `YBY` | Yolo Bypass near Woodland | about 33 cfs on 2026-12-09 |
+| `LIS` | Yolo Bypass at Lisbon | stage only |
+| `SBP` | Sutter Bypass at RD 1500 Pump | returned nothing for stage or flow in 3 days; sensors unknown **[VERIFY]** |
+| `VON`, `FPT` | Sacramento River at Verona, at Freeport | flow, about 9,500 and 13,500 cfs on 2026-12-09 |
+| `CBD` | Colusa Basin Drain | about 500 cfs |
+
+  The Sacramento Weir (West Sacramento) was **not** found **[VERIFY under another name or operator]**.
+- **No CORS.** A browser on another site cannot read any of this. See Architecture.
+
+### USGS
+
+- `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=<ids>&parameterCd=00060&period=P3D` (flow); parameter `00065` is gage height. **Sends CORS headers**, so the browser can call it. Readings every 15 minutes. A missing value is `-999999`. Sites with no recent readings are left out of the answer.
+- Real-time sites in the Sacramento Valley found so far: Sacramento River at Colusa `11389500`, below Wilkins Slough `11390500`, at Verona `11425500`, at Freeport `11447650`; Yolo Bypass near Woodland `11453000`; Cache Creek at Yolo `11452500`; Cosumnes at Michigan Bar `11335000`; San Joaquin near Vernalis `11303500`; South Mokelumne at New Hope Bridge `11336680` (listed but no readings on 2026-12-09).
+- USGS has **no** real-time gauges on the weirs or the Sutter and Tisdale bypasses.
+- Delta channels are tidal, so flow swings both ways with the tide; use averages (tides project shows 24 hour averages).
+
+### Not yet looked at
+
+- NOAA's California Nevada River Forecast Center publishes river forecasts and flood stages **[VERIFY coverage, format, browser access]**. Forecasts and flood stage lines would make the app far more useful than current flow alone.
+- Water temperature and fish counts (for the anadromous angle) **[VERIFY sources]**.
+
+## Architecture (proposal)
+
+- Static React + Vite front end, like tides (Bootstrap 5.3.9 CSS only, SVG charts, Vitest, Playwright tests, Amplify hosting from `main`).
+- A **small AWS backend is needed because of CDEC's missing CORS header.** Preferred design: a **scheduled function** fetches the selected CDEC stations every hour or so and writes JSON files to S3 behind CloudFront; the browser reads those static files. This avoids a live proxy, keeps load on DWR low (one fetch for all visitors), allows a short history, and has nothing for an attacker to steer. Alternative: a function behind a URL that proxies CDEC live.
+- **If a live proxy is used it must not be an open proxy:** fixed upstream host, an allow-list of station IDs and sensor numbers, caching, rate limiting, and CORS only for the app's own hostname.
+- Station metadata (ID, name, basin, county, position, operator) is built by a script from the CDEC station table and committed as JSON, like tides' `stations.json`, with hand corrections in a list.
+- USGS can be called straight from the browser, as in tides, or folded into the same scheduled job so the app reads one source. One source is simpler for "unavail" handling.
+- Content-Security-Policy in `customHttp.yml` listing only the hosts used.
+
+## Features (proposed, trim after the owner's answers)
+
+1. **County picker, north to south**, listing the river stations in each county (the same idea as tides). CDEC's county field drives it.
+2. **River view:** stations grouped by river basin in a sensible upstream-to-downstream order, each with latest flow, change over 24 hours, and a small chart.
+3. **Bypass and weir system view:** Moulton, Colusa, Tisdale, Fremont (and its Big Notch fish gate), Sutter and Yolo bypasses, with Verona and Freeport for the river itself, so a flood's path is visible: river rising, weirs spilling, bypasses carrying water. The owner notes that bypasses rejoin waterways and ease pressure on levees.
+4. **Date range and charts:** same controls as tides, with a hover line and a table beside each chart.
+5. **unavail handling** as in tides.
+6. **Flood watch notes** from the tides project (see below).
+7. Later: river forecasts and flood stage from NOAA, temperature, and a link from tides' Delta cards to the matching river.
+
+### Flood-watch notes carried from tides
+
+The owner will note differences during a flood or large rain event, when the Yolo, Sacramento, Colusa, Tisdale and Sutter bypasses are passing water. On 2026-12-09 rivers were low and there was no rain, so tides' cards have only been seen at baseline. Things to look for: does the Yolo Bypass rise well above its 33 cfs; does Freeport jump or level off while the bypasses carry the excess; does tides' "here minus San Francisco" rise at West Sacramento, Sacramento and Port Chicago, and how long after the peak flow. A month of normal flows (2026-11-09 to 12-09, Sacramento River 7,000 to 19,000 cfs) showed Port Chicago and Martinez tracking San Francisco within about 0.05 ft, so the ocean, not the river, explained most of their difference.
+
+## Data model (draft)
+
+Station (as built in `src/data/stations.json`): `id`, `source` (`cdec` or `usgs`), optional `usgs` site number, `name`, `river` (the river or stream itself), `basin` (CDEC's), `county`, `lat`, `lng`, `operator`, `role` (reservoir, river, weir, bypass, diversion, fish gate), `order` (downstream position within the river), `sensors` (`num`, `dur`, `kind`: flow, stage, outflow, inflow, release, scheduled), `note`.
+Reading: `t` (epoch ms), `v` (number or `null` for unavail), `kind`, and `sensor` for CDEC.
+Times are Pacific for display; store epoch milliseconds. CDEC dates have no zone. On 2026-12-09 CDEC's 12:45 reading at Fair Oaks (`AFO`) matched USGS's 12:45 -08:00, so CDEC uses Pacific time in winter. Whether summer dates are daylight time or standard time is still **[VERIFY]**; CDEC's August event data was too sparse to compare.
+
+## Tests and documents (same rules as tides)
+
+- Unit tests for parsing (placeholders, missing, event vs hourly), grouping, time handling.
+- Browser tests with CDEC and USGS faked; a live check that the real services still behave as assumed.
+- Documents kept current before every commit: README, DOCUMENTATION, TESTING (with a hands-on checklist from a user's view), SECURITY, TODO, CLAUDE.md. Then ask "Commit and push?".
+- Security notes: what each outside service sees (IP address and what is asked for), terms of use for each data source **[VERIFY CDEC and DWR terms]**, no secrets in the repository.
+
+## Out of scope for now
+
+- Reclamation or levee district data: they do not appear to publish their own flows (see above).
+- Predicting flows beyond what an agency forecasts.
+- Anything that needs accounts or storage of personal data.
+
+## Related folders
+
+`~/projects/tides` (the sibling and source of the conventions). `maps_Feather_River_locs_onX` and `maps_Sac_River_locs_OnX` are existing river location files; not read for this spec **[VERIFY whether useful]**.
+
+## Next steps
+
+1. Owner picks the other streams and answers the remaining questions at the top.
+2. Confirm Oroville sensor 85 with DWR; find the Sacramento Weir and decide what to do about the Sutter Bypass station.
+3. Decide scheduled job vs. live proxy, then check DWR and CDEC terms of use.
+4. Scaffold the project, with tests and documents from the first commit.
