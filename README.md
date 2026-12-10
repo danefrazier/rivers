@@ -1,8 +1,8 @@
 # California Rivers
 
-River, bypass and weir flows in California, focused on the anadromous rivers. Data from DWR's CDEC and from USGS. Sibling of `tides` (https://tides.danefrazier.com).
+River levels and flows in Northern California, focused on the anadromous rivers that drain to the Delta. Data from DWR's CDEC, USGS and NOAA's National Water Prediction Service. Sibling of `tides` (https://tides.danefrazier.com).
 
-**Status:** early build. 49 starting stations on 24 Northern California anadromous rivers and streams that drain to the Delta (lowest dam's release where there is one, then the gauges below it), listed by river or by county. Live flows are not connected yet. Parsing for CDEC and USGS readings is written and tested. See [SPEC.md](SPEC.md).
+**Status:** early build. Pick a county and a waterway and the page shows the river level at each station (with NWS flood stages and forecast where NOAA has them), then charts measured flow at every station on it, upstream to downstream, with tributaries where they join and the river below the confluence (for example the Feather from Oroville to the Sacramento at Verona). Choosing a county narrows the waterway list and the level cards to that county. 57 stations on 24 Northern California anadromous rivers and streams that drain to the Delta. Data come from CDEC, USGS and NOAA's National Water Prediction Service (levels, flood stages, forecasts; readable from the browser, so it works on the deployed site too). **On localhost** the dev server forwards CDEC requests; **on the deployed site** CDEC stations show USGS readings where the station has a USGS gauge, otherwise unavail, until the data service is built. See [SPEC.md](SPEC.md).
 
 ## Run it
 

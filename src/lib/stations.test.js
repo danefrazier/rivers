@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { byCounty, byRiver, cdecRequests, cdecUrl, ROLES, STATIONS, usgsRequest } from './stations.js'
+import { COLOR_SLOTS } from './waterway.js'
 
 const KINDS = ['flow', 'stage', 'outflow', 'inflow', 'release', 'scheduled']
 const northMost = (list) => Math.max(...list.map((s) => s.lat))
@@ -21,7 +22,8 @@ describe('stations.json', () => {
     expect(s.lng).toBeLessThan(-114)
     expect(ROLES).toContain(s.role)
     expect(Number.isInteger(s.order)).toBe(true)
-    expect(s.sensors.length).toBeGreaterThan(0)
+    // A level-only station has no flow sensors but must have a level source.
+    if (s.sensors.length === 0) expect(s.stage, 'level-only station needs stage').toBeTruthy()
     for (const x of s.sensors) {
       expect(KINDS).toContain(x.kind)
       if (s.source === 'cdec') {
@@ -33,6 +35,7 @@ describe('stations.json', () => {
     }
     if (s.source === 'usgs') expect(s.usgs).toBeTruthy()
     if (s.usgs) expect(s.usgs).toMatch(/^\d{8,15}$/)
+    if (s.color) expect(COLOR_SLOTS).toContain(s.color)
   })
   it('has no two stations at the same place on the same river', () => {
     const keys = STATIONS.map((s) => `${s.river}#${s.order}`)
@@ -53,8 +56,8 @@ describe('byRiver', () => {
   })
   it('orders stations downstream and lists counties', () => {
     const sac = rivers.find((r) => r.river === 'Sacramento River')
-    expect(sac.stations.map((s) => s.id)).toEqual(['SHA', 'KES', 'KWK'])
-    expect(sac.counties).toEqual(['SHASTA'])
+    expect(sac.stations.map((s) => s.id)).toEqual(['SHA', 'KES', 'KWK', 'COL', 'WLK', 'VON', 'FPT'])
+    expect(sac.counties).toEqual(['SHASTA', 'COLUSA', 'SUTTER', 'SACRAMENTO'])
     expect(rivers.find((r) => r.river === 'Yuba River').counties).toEqual(['NEVADA', 'YUBA'])
     expect(rivers.find((r) => r.river === 'Stanislaus River').stations.map((s) => s.id)).toEqual(['NML', 'TUL', 'OBB', 'RIP'])
   })

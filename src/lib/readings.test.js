@@ -68,6 +68,10 @@ describe('parseCdec', () => {
     ]).ORO
     expect(oro.map((r) => `${r.sensor}:${r.kind}`)).toEqual(['85:release', '23:outflow', '76:inflow', '7:scheduled', '15:sensor15'])
   })
+  it('dates a daily value by its own day, not the next day CDEC recorded it', () => {
+    const [r] = parseCdec([{ stationId: 'CMN', SENSOR_NUM: 23, durCode: 'D', date: '2026-12-7 00:00', obsDate: '2026-12-8 00:00', value: 365 }]).CMN
+    expect(r.t).toBe(Date.parse('2026-12-07T08:00:00Z'))
+  })
   it('tolerates empty or bad input', () => {
     expect(parseCdec(null)).toEqual({})
     expect(parseCdec([{ stationId: 'X', date: 'garbage', value: 1 }])).toEqual({})

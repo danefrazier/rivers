@@ -17,19 +17,31 @@ npm run test:all   # unit tests, then production build
 
 `src/lib/stations.test.js` checks `stations.json` (unique IDs, every field present and sane, positions inside California, known roles, sensors and duration codes, no two stations at the same place on one river) USGS-sourced stations have a site number and parameter codes; the grouping: rivers and counties north to south (checked as a rule, not a fixed list), stations downstream, each station listed exactly once, one CDEC request per duration code with USGS-sourced stations left out, the USGS site list, and the URL format.
 
+`src/lib/waterway.test.js` covers which lines each chart shows (the Feather: Oroville, Gridley, Yuba joins, Boyd's Landing, Bear joins, Verona), the 9-line cap and no shared colors, Colusa keeping its pinned orange while others take free slots, end labels staying 12px apart above the floor, every inflow and join pointing at a real station, source choice with and without CDEC, the date window, summaries ignoring unavail, loading with `fetch` faked (right sensor kept, placeholders dropped, one failed source not hiding the other), round axis ticks, and how lines split into drawn runs and unavail floor runs (gaps, empty start or end, daily values covering their day). `readings.test.js` also checks that daily CDEC values are dated by their own day.
+
+`src/lib/stage.test.js` checks level sources (Colusa and Boyd's Landing on NOAA, Oroville on CDEC elevation, valid NOAA IDs), the choice NOAA, then CDEC, then unavail with a reason, NOAA parsing (sorting, -999 as unavail, feet only, flood stages with unset ones left out, distance below flood stage), loading with `fetch` faked (forecast only after the last reading and only when the range reaches now, CDEC elevation, one NOAA failure not affecting other stations), and the panel scale (round ticks, flood lines only when the river is near them).
+
 Not yet written (see TODO.md): browser tests with CDEC and USGS faked, and a live check that the real services still answer as assumed.
 
 ## Hands-on checklist
 
 Run `npm run dev` and open the page.
 
-- [ ] Page loads with the title "California Rivers" and says live flows are not connected yet.
-- [ ] "By river" (default) starts with the Sacramento and runs north to south, ending with the Merced; each river shows its counties and lists stations dam first, then downstream.
-- [ ] "By county" starts with Shasta and runs north to south; Yuba County lists the Yuba River stations, then Camp Far West on the Bear.
-- [ ] Cache Creek at Yolo and Putah Creek near Winters say "from USGS" with a site number.
-- [ ] Each station ID opens its CDEC station page in a new tab.
-- [ ] Notes under each station are readable (Keswick's Trinity water, Oroville's two release numbers).
+- [ ] Opens on the Feather River, last 3 days. The chart shows Oroville, Gridley, the Yuba (dashed), Boyd's Landing, the Bear (dashed) and Verona (dotted, far above the rest). The note explains Verona carries the Sacramento too.
+- [ ] Select "VON" in the legend: its line hides, the scale drops to about 3,000 and the Feather lines separate; select it again to bring it back in the same color.
+- [ ] River level appears above the flow chart: one small chart per station, each with its own scale. Feather: Boyd's Landing (FSB) about 27 ft and "… ft below action stage (57 ft)"; Gridley about 71.7 ft; Oroville shows reservoir elevation about 737 ft (localhost only).
+- [ ] With the range ending today, NOAA stations show the NWS forecast dashed in a shaded area after a "now" line; a range in the past shows no forecast.
+- [ ] Feather level cards, in order: ORO, GRL, FLO (Live Oak, with an amber ⚠ note that its readings look unreliable), YWP (Yuba City), MRY, FSB, BRW, NIC (Nicolaus), VON. FLO, YWP and NIC are not on the flow chart (level only) and keep the same colors as elsewhere. Gaps in a level card say "unavail".
+- [ ] County "Colusa", Sacramento River: the level section says "Colusa County" and "Showing 1 of 9 stations", with only the Colusa card (about 40.3 ft, about 22.7 ft below action stage 63 ft). The flow chart still has all 9 lines. Back to "All counties": all 9 cards.
+- [ ] The station buttons above the level charts hide and show each one.
+- [ ] Hover a level chart: the time and value, "NWS forecast" over the shaded part.
+- [ ] Hover the flow chart: a line follows the pointer and a box lists each station's value at that time, or "unavail".
+- [ ] County "San Joaquin": the Waterway list shows only Mokelumne, Stanislaus and San Joaquin. Mokelumne: Camanche's daily release draws as steps (Dec 7 365, Dec 8 330 on 2026-12-09), and days CDEC has not posted show as unavail on the floor.
+- [ ] Today: x axis shows hours up to now. 30 days: days, and loading takes longer.
+- [ ] A From date after To shows a warning instead of a chart.
+- [ ] Sacramento River, 3 days: 9 lines, all different colors, Colusa (COL) in orange, Freeport in wine, each with its ID at the right edge and no overlapping labels. Freeport swings with the tide; the note says only the Feather and American are drawn as tributaries.
+- [ ] Table: one row per line, upstream to downstream, with latest (and when), low, average, high and source; the chosen county's rows are highlighted; IDs open CDEC's station page.
 - [ ] No errors in the browser console.
-- [ ] `npm run build && npm run preview` serves the same page.
+- [ ] `npm run build && npm run preview` (no CDEC forwarder): a yellow note says CDEC needs the data service; stations with a USGS gauge still chart flow; NOAA level charts still work; the rest say unavail with that reason.
 
 Grow this list with each feature, written from a user's point of view.

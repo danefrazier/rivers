@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-09",
-  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking).",
+  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart.",
   "stations": [
     {
       "id": "SHA",
@@ -26,7 +26,14 @@
           "kind": "inflow"
         }
       ],
-      "note": "Releases go into Keswick Reservoir, not straight to the river."
+      "note": "Releases go into Keswick Reservoir, not straight to the river.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "KES",
@@ -52,7 +59,14 @@
           "kind": "scheduled"
         }
       ],
-      "note": "Release to the Sacramento River. Includes Trinity River water brought in through Spring Creek, so it can exceed Shasta's release (4,128 vs 1,755 cfs on 2026-12-09)."
+      "note": "Release to the Sacramento River. Includes Trinity River water brought in through Spring Creek, so it can exceed Shasta's release (4,128 vs 1,755 cfs on 2026-12-09).",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "KWK",
@@ -74,7 +88,15 @@
           "kind": "flow"
         }
       ],
-      "note": "First measured river flow below the dams."
+      "note": "First measured river flow below the dams.",
+      "stage": {
+        "nws": "KESC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "ORO",
@@ -105,7 +127,14 @@
           "kind": "inflow"
         }
       ],
-      "note": "Sensor 85 (control regulating discharge) appears to be the total release to the Feather River: 1,294 cfs vs 1,215 at Gridley on 2026-12-09. Sensor 23 (3,369 cfs) is larger, likely including water sent to Thermalito for canals and power. [VERIFY with DWR]"
+      "note": "Sensor 85 (control regulating discharge) is the total release to the Feather River: it equals CDEC's THA \"Total release, Feather River below Thermalito\" (1,293 cfs on 2026-12-09). Sensor 23 (reservoir outflow, about 2,300 to 3,400 cfs) is larger because it includes water routed through Thermalito for canals and power.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "GRL",
@@ -126,7 +155,15 @@
           "kind": "flow"
         }
       ],
-      "note": "First measured Feather River flow below the Thermalito Afterbay outlet."
+      "note": "First measured Feather River flow below the Thermalito Afterbay outlet.",
+      "stage": {
+        "nws": "GRIC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "ENG",
@@ -152,7 +189,14 @@
           "kind": "outflow"
         }
       ],
-      "note": "Hourly outflow (23) returned no rows on 2026-12-08/09; scheduled release (7) was 783 cfs."
+      "note": "Hourly outflow (23) returned no rows on 2026-12-08/09; scheduled release (7) was 783 cfs.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "YRE",
@@ -173,7 +217,14 @@
           "kind": "flow"
         }
       ],
-      "note": "First measured Yuba River flow below the dam (779 cfs on 2026-12-09)."
+      "note": "First measured Yuba River flow below the dam (779 cfs on 2026-12-09).",
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "MRY",
@@ -195,7 +246,15 @@
           "kind": "flow"
         }
       ],
-      "note": "Lower Yuba above the Feather confluence. Event data only (15 minute)."
+      "note": "Lower Yuba above the Feather confluence. Event data only (15 minute).",
+      "stage": {
+        "nws": "MRYC1",
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "CFW",
@@ -221,7 +280,14 @@
           "kind": "flow"
         }
       ],
-      "note": "Flow sensor (20) returned no rows on 2026-12-08/09; last scheduled release 25 cfs (2026-12-03). County as CDEC lists it."
+      "note": "Flow sensor (20) returned no rows on 2026-12-08/09; last scheduled release 25 cfs (2026-12-03). County as CDEC lists it.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "BRW",
@@ -243,7 +309,15 @@
           "kind": "flow"
         }
       ],
-      "note": "First measured Bear River flow below the dam (26 cfs on 2026-12-09). Event data only."
+      "note": "First measured Bear River flow below the dam (26 cfs on 2026-12-09). Event data only.",
+      "stage": {
+        "nws": "BRWC1",
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "NAT",
@@ -274,7 +348,14 @@
           "kind": "scheduled"
         }
       ],
-      "note": "Release to the lower American River (85: 1,190 cfs, 23: 1,195 cfs on 2026-12-09)."
+      "note": "Release to the lower American River (85: 1,190 cfs, 23: 1,195 cfs on 2026-12-09).",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "AFO",
@@ -296,7 +377,14 @@
           "kind": "flow"
         }
       ],
-      "note": "First measured American River flow below Nimbus (1,221 cfs on 2026-12-09). Event data only."
+      "note": "First measured American River flow below Nimbus (1,221 cfs on 2026-12-09). Event data only.",
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "WHI",
@@ -327,7 +415,14 @@
           "kind": "scheduled"
         }
       ],
-      "note": "Sensor 85 (299 cfs) matches Clear Creek near Igo (302) on 2026-12-09, so it is treated as the release to Clear Creek. Sensor 23 (550) is larger, likely including water sent to Keswick through the Spring Creek tunnel. [VERIFY]"
+      "note": "Sensor 85 (299 cfs) matches Clear Creek near Igo (302) on 2026-12-09, so it is treated as the release to Clear Creek. Sensor 23 (550) is larger, likely including water sent to Keswick through the Spring Creek tunnel. [VERIFY]",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "IGO",
@@ -347,7 +442,15 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "RDGC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "COW",
@@ -368,7 +471,15 @@
           "kind": "flow"
         }
       ],
-      "note": "No dam on CDEC; lowest gauge listed."
+      "note": "No dam on CDEC; lowest gauge listed.",
+      "stage": {
+        "nws": "CWCC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "BAT",
@@ -389,7 +500,15 @@
           "kind": "flow"
         }
       ],
-      "note": "Below Coleman hatchery reach. [VERIFY exact location]"
+      "note": "Below Coleman hatchery reach. [VERIFY exact location]",
+      "stage": {
+        "nws": "COTC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "CWA",
@@ -410,7 +529,15 @@
           "kind": "flow"
         }
       ],
-      "note": "The main CDEC station COT returned no data on 2026-12-02 to 12-09."
+      "note": "The main CDEC station COT returned no data on 2026-12-02 to 12-09.",
+      "stage": {
+        "nws": "CWAC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "ATC",
@@ -431,7 +558,14 @@
           "kind": "flow"
         }
       ],
-      "note": "Event data only."
+      "note": "Event data only.",
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "MLM",
@@ -452,7 +586,15 @@
           "kind": "flow"
         }
       ],
-      "note": "Event data only."
+      "note": "Event data only.",
+      "stage": {
+        "nws": "MLMC1",
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "MCH",
@@ -472,7 +614,14 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "DCV",
@@ -493,7 +642,15 @@
           "kind": "flow"
         }
       ],
-      "note": "Tehama County Deer Creek (not the Yuba tributary of the same name)."
+      "note": "Tehama County Deer Creek (not the Yuba tributary of the same name).",
+      "stage": {
+        "nws": "DCVC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "DVD",
@@ -514,7 +671,14 @@
           "kind": "flow"
         }
       ],
-      "note": "Below the irrigation diversion."
+      "note": "Below the irrigation diversion.",
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "BIC",
@@ -534,7 +698,15 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "HKCC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "BMA",
@@ -555,7 +727,14 @@
           "kind": "flow"
         }
       ],
-      "note": "Event data only."
+      "note": "Event data only.",
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "BCK",
@@ -575,7 +754,15 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "BKCC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "BCD",
@@ -595,7 +782,15 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "DRMC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "BLB",
@@ -621,7 +816,14 @@
           "kind": "scheduled"
         }
       ],
-      "note": "No real-time gauge below the dam was found on CDEC or USGS, so the release is the only flow shown."
+      "note": "No real-time gauge below the dam was found on CDEC or USGS, so the release is the only flow shown.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "INV",
@@ -662,7 +864,15 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "RMSC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "CCY",
@@ -683,7 +893,15 @@
           "kind": "flow"
         }
       ],
-      "note": "Read from USGS: CDEC returned only -9999 placeholders on 2026-12-02 to 12-09 while USGS showed 0 cfs."
+      "note": "Read from USGS: CDEC returned only -9999 placeholders on 2026-12-02 to 12-09 while USGS showed 0 cfs.",
+      "stage": {
+        "nws": "YLOC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "BER",
@@ -704,7 +922,14 @@
           "kind": "outflow"
         }
       ],
-      "note": "Daily outflow returned only placeholders on 2026-12-02 to 12-09. [VERIFY]"
+      "note": "Daily outflow returned only placeholders on 2026-12-02 to 12-09. [VERIFY]",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "PUT",
@@ -768,7 +993,15 @@
           "kind": "flow"
         }
       ],
-      "note": "No major dam; this is the long-running reference gauge."
+      "note": "No major dam; this is the long-running reference gauge.",
+      "stage": {
+        "nws": "MHBC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "MCC",
@@ -788,7 +1021,15 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "MCNC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "CMN",
@@ -839,7 +1080,14 @@
           "dur": "E",
           "kind": "scheduled"
         }
-      ]
+      ],
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "MRS",
@@ -860,7 +1108,15 @@
           "kind": "flow"
         }
       ],
-      "note": "Calaveras River water routed down Mormon Slough. [VERIFY that this is the right gauge for fish flows]"
+      "note": "Calaveras River water routed down Mormon Slough. [VERIFY that this is the right gauge for fish flows]",
+      "stage": {
+        "nws": "MSGC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "NML",
@@ -881,7 +1137,14 @@
           "kind": "outflow"
         }
       ],
-      "note": "Releases go into Tulloch Reservoir. Sensor 85 read 0 on 2026-12-09."
+      "note": "Releases go into Tulloch Reservoir. Sensor 85 read 0 on 2026-12-09.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "TUL",
@@ -911,8 +1174,8 @@
       "river": "Stanislaus River",
       "basin": "STANISLAUS RIVER",
       "county": "STANISLAUS",
-      "lat": 37.969227,
-      "lng": -121.574174,
+      "lat": 37.788238,
+      "lng": -120.762503,
       "operator": "CA Dept of Water Resources/South Central Region Office",
       "role": "river",
       "order": 30,
@@ -923,7 +1186,15 @@
           "kind": "flow"
         }
       ],
-      "note": "CDEC lists a position near Stockton, but Orange Blossom Bridge is near Oakdale; position copied from CDEC unchanged. [VERIFY]"
+      "note": "Position from NOAA (gauge OBBC1): CDEC lists one near Stockton, which is wrong. Stage readings match CDEC's (1.98 ft on 2026-12-09).",
+      "stage": {
+        "nws": "OBBC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "RIP",
@@ -943,7 +1214,15 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "RIPC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "DNP",
@@ -964,7 +1243,14 @@
           "kind": "outflow"
         }
       ],
-      "note": "Daily outflow only. La Grange Dam below diverts to the TID and MID canals."
+      "note": "Daily outflow only. La Grange Dam below diverts to the TID and MID canals.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "LGN",
@@ -985,7 +1271,14 @@
           "kind": "flow"
         }
       ],
-      "note": "Returned -9997 (a CDEC placeholder) on 2026-12-09, so it shows unavail."
+      "note": "Returned -9997 (a CDEC placeholder) on 2026-12-09, so it shows unavail.",
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "MOD",
@@ -1005,7 +1298,15 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "MDSC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "EXC",
@@ -1026,7 +1327,14 @@
           "kind": "outflow"
         }
       ],
-      "note": "Daily outflow only. McSwain and Crocker-Huffman dams below; McSwain's scheduled release returned no data."
+      "note": "Daily outflow only. McSwain and Crocker-Huffman dams below; McSwain's scheduled release returned no data.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "H",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "MSN",
@@ -1046,7 +1354,14 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "MST",
@@ -1067,7 +1382,15 @@
           "kind": "flow"
         }
       ],
-      "note": "Near the San Joaquin confluence."
+      "note": "Near the San Joaquin confluence.",
+      "stage": {
+        "nws": "STVC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
     },
     {
       "id": "VNS",
@@ -1089,7 +1412,306 @@
           "kind": "flow"
         }
       ],
-      "note": "Below the Stanislaus confluence: the San Joaquin's flow into the Delta."
+      "note": "Below the Stanislaus confluence: the San Joaquin's flow into the Delta.",
+      "stage": {
+        "nws": "VNSC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "COL",
+      "source": "cdec",
+      "usgs": "11389500",
+      "name": "Sacramento River at Colusa",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "COLUSA",
+      "lat": 39.214058,
+      "lng": -122.000252,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 50,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "color": "orange",
+      "note": "Key gauge (owner). Below the Moulton and Colusa weirs, so it shows what stays in the river when they spill; 4,652 cfs on 2026-12-09. Pinned to orange on charts.",
+      "stage": {
+        "nws": "CLUC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "WLK",
+      "source": "cdec",
+      "usgs": "11390500",
+      "name": "Sacramento River below Wilkins Slough",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 39.009895,
+      "lng": -121.824692,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 60,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Above the Feather confluence.",
+      "stage": {
+        "nws": "WLKC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "VON",
+      "source": "cdec",
+      "usgs": "11425500",
+      "name": "Sacramento River at Verona",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 38.774155,
+      "lng": -121.598068,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 70,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Just below the Feather River confluence; the Sutter Bypass and Sacramento Slough also enter near here.",
+      "stage": {
+        "nws": "VONC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "FPT",
+      "source": "cdec",
+      "usgs": "11447650",
+      "name": "Sacramento River at Freeport",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SACRAMENTO",
+      "lat": 38.456112,
+      "lng": -121.5003,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 80,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below the American River. Tidal: flow swings through the day, so compare daily averages.",
+      "stage": {
+        "nws": "FPOC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "FSB",
+      "source": "cdec",
+      "name": "Feather River at Boyd's Landing",
+      "river": "Feather River",
+      "basin": "FEATHER RIVER",
+      "county": "SUTTER",
+      "lat": 39.045498,
+      "lng": -121.610435,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below the Yuba confluence, above the Bear (1,677 cfs on 2026-12-09).",
+      "stage": {
+        "nws": "FBLC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "FLO",
+      "source": "cdec",
+      "name": "Feather River at Live Oak",
+      "river": "Feather River",
+      "basin": "FEATHER RIVER",
+      "county": "SUTTER",
+      "lat": 39.248,
+      "lng": -121.636,
+      "operator": "Sutter County",
+      "role": "river",
+      "order": 22,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only. The only gauge between Gridley and Yuba City. Readings look unreliable: on 2026-12-09 they jumped between about 49 and 62 ft within 15 minutes while Gridley held steady, then stopped (placeholders from 5 PM). Not on NOAA. Treat with caution. [VERIFY with Sutter County]"
+    },
+    {
+      "id": "YWP",
+      "source": "cdec",
+      "name": "Feather River at Yuba City Water Treatment Plant",
+      "river": "Feather River",
+      "basin": "FEATHER RIVER",
+      "county": "SUTTER",
+      "lat": 39.161648,
+      "lng": -121.612419,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "river",
+      "order": 24,
+      "sensors": [],
+      "stage": {
+        "nws": "YWPC1",
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only, above the Yuba confluence (35.98 ft on 2026-12-09)."
+    },
+    {
+      "id": "NIC",
+      "source": "cdec",
+      "name": "Feather River near Nicolaus",
+      "river": "Feather River",
+      "basin": "FEATHER RIVER",
+      "county": "SUTTER",
+      "lat": 38.889835,
+      "lng": -121.604759,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "river",
+      "order": 40,
+      "sensors": [],
+      "stage": {
+        "nws": "NCOC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only, below the Bear River confluence (17.54 ft on 2026-12-09)."
     }
-  ]
+  ],
+  "rivers": {
+    "Sacramento River": {
+      "inflows": [
+        {
+          "river": "Feather River",
+          "station": "FSB",
+          "after": "WLK"
+        },
+        {
+          "river": "American River",
+          "station": "AFO",
+          "after": "VON"
+        }
+      ],
+      "note": "Many creeks, sloughs, bypasses and drains also join the Sacramento; only the Feather and American are drawn here."
+    },
+    "Feather River": {
+      "inflows": [
+        {
+          "river": "Yuba River",
+          "station": "MRY",
+          "after": "YWP"
+        },
+        {
+          "river": "Bear River",
+          "station": "BRW",
+          "after": "FSB"
+        }
+      ],
+      "joins": {
+        "river": "Sacramento River",
+        "station": "VON"
+      },
+      "note": "Verona is below the confluence, so it carries the Sacramento as well as the Feather. Honcut Creek, the Sutter Bypass, Sacramento Slough and other drains add water that is not drawn here."
+    },
+    "Yuba River": {
+      "joins": {
+        "river": "Feather River",
+        "station": "FSB"
+      }
+    },
+    "Bear River": {
+      "joins": {
+        "river": "Feather River",
+        "station": "VON",
+        "label": "Sacramento River at Verona (below the Feather confluence)"
+      }
+    },
+    "American River": {
+      "joins": {
+        "river": "Sacramento River",
+        "station": "FPT"
+      }
+    },
+    "Stanislaus River": {
+      "joins": {
+        "river": "San Joaquin River",
+        "station": "VNS"
+      }
+    },
+    "Tuolumne River": {
+      "joins": {
+        "river": "San Joaquin River",
+        "station": "VNS"
+      }
+    },
+    "Merced River": {
+      "joins": {
+        "river": "San Joaquin River",
+        "station": "VNS"
+      }
+    }
+  }
 }

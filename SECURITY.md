@@ -10,14 +10,19 @@
 
 | Service | Called from | What it sees |
 |---|---|---|
-| USGS (`waterservices.usgs.gov`) | the visitor's browser (planned) | the visitor's IP address and which sites and dates were asked for |
-| CDEC (`cdec.water.ca.gov`) | the scheduled AWS job only (planned) | the AWS job's IP address and the allow-listed stations; never visitors |
+| USGS (`waterservices.usgs.gov`) | the visitor's browser | the visitor's IP address and which sites and dates were asked for |
+| NOAA National Water Prediction Service (`api.water.noaa.gov`) | the visitor's browser | the visitor's IP address and which gauges were asked for |
+| CDEC (`cdec.water.ca.gov`) | the scheduled AWS job only (planned); during development, the developer's own Vite dev server | the job's (or developer's) IP address and the stations asked for; never visitors |
 
 Terms of use for CDEC/DWR and USGS: **[VERIFY]** before release.
 
 ## Headers
 
-`customHttp.yml` sets a Content-Security-Policy (`connect-src` is `'self'` and USGS only), HSTS, `nosniff` and a referrer policy. Add the app's CloudFront host to `connect-src` when the backend exists, and nothing broader.
+`customHttp.yml` sets a Content-Security-Policy (`connect-src` is `'self'`, USGS and `api.water.noaa.gov`), HSTS, `nosniff` and a referrer policy. Add the app's CloudFront host to `connect-src` when the backend exists, and nothing broader.
+
+## Localhost CDEC forwarder
+
+`vite.config.js` forwards `/cdec` on the **dev server only** (bound to `localhost`) to `https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet`. Host and path are fixed and only the query string passes, so it cannot be steered to another site. It does not exist in the built site; `vite preview` and Amplify have no proxy.
 
 ## Backend rules
 

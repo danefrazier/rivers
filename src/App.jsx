@@ -1,97 +1,235 @@
-// Station list by river or by county. No live data yet (see TODO.md).
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import FlowChart from './components/FlowChart.jsx'
+import FlowTable from './components/FlowTable.jsx'
+import StagePanels from './components/StagePanels.jsx'
+import { loadStages } from './lib/stage.js'
 import { byCounty, byRiver } from './lib/stations.js'
+import { addDays, daysInRange, today } from './lib/time.js'
+import { assignColors, loadWaterway, RIVERS, waterwayLines } from './lib/waterway.js'
 
-const SENSOR_LABEL = {
-  flow: 'flow',
-  stage: 'stage',
-  outflow: 'reservoir outflow',
-  inflow: 'reservoir inflow',
-  release: 'release to river',
-  scheduled: 'scheduled release',
-}
+const DEFAULT_RIVER = 'Feather River'
+const MAX_DAYS = 31
+const PRESETS = [
+  ['Today', 1],
+  ['3 days', 3],
+  ['7 days', 7],
+  ['30 days', 30],
+]
+// On localhost the Vite dev server forwards /cdec to CDEC (see vite.config.js).
+// The deployed site has no CDEC access until the data service exists.
+const CDEC_BASE = import.meta.env.VITE_CDEC_BASE || (import.meta.env.DEV ? '/cdec' : '')
 
 const titleCase = (s) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
-
-function StationTable({ stations, showCounty, showRiver }) {
-  return (
-    <table className="table table-sm align-middle mb-4">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Station</th>
-          {showRiver && <th>River</th>}
-          {showCounty && <th>County</th>}
-          <th>Type</th>
-          <th>Measures</th>
-          <th>Operator</th>
-        </tr>
-      </thead>
-      <tbody>
-        {stations.map((s) => (
-          <tr key={s.id}>
-            <td>
-              <a href={`https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=${s.id}`} target="_blank" rel="noreferrer">
-                {s.id}
-              </a>
-            </td>
-            <td>
-              {s.name}
-              {s.note && <div className="small text-body-secondary">{s.note}</div>}
-            </td>
-            {showRiver && <td>{s.river}</td>}
-            {showCounty && <td>{titleCase(s.county)}</td>}
-            <td>{s.role}</td>
-            <td>
-              {s.sensors.map((x) => SENSOR_LABEL[x.kind] ?? x.kind).join(', ')}
-              {s.source === 'usgs' && <div className="small text-body-secondary">from USGS {s.usgs}</div>}
-            </td>
-            <td className="small">{s.operator}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  )
-}
+const RIVER_LIST = byRiver()
+const COUNTY_LIST = byCounty()
 
 export default function App() {
-  const [view, setView] = useState('river')
+  const [county, setCounty] = useState('')
+  const [river, setRiver] = useState(DEFAULT_RIVER)
+  const [end, setEnd] = useState(() => today())
+  const [start, setStart] = useState(() => addDays(today(), -2))
+  const [result, setResult] = useState({})
+  const [stages, setStages] = useState({})
+
+  const rivers = useMemo(
+    () => (county ? COUNTY_LIST.find((c) => c.county === county).rivers.map((r) => r.river) : RIVER_LIST.map((r) => r.river)),
+    [county],
+  )
+  const lines = useMemo(() => {
+    const list = waterwayLines(river)
+    const colors = assignColors(list)
+    return list.map((l, i) => ({ ...l, color: colors[i] }))
+  }, [river])
+  // Level-only stations (no flow sensor) appear in the level cards but not on the flow chart.
+  const flowLines = useMemo(() => lines.filter((l) => l.station.sensors.length > 0), [lines])
+  const days = start && end ? daysInRange(start, end) : 0
+  const rangeError =
+    days < 1 ? 'Choose an end date on or after the start date.'
+    : days > MAX_DAYS ? `Choose a range of ${MAX_DAYS} days or fewer.`
+    : start > today() ? 'Flows are measured, so the range must start today or earlier.'
+    : null
+  const key = `${river} ${start} ${end}`
+
+  useEffect(() => {
+    if (rangeError) return
+    const controller = new AbortController()
+    loadWaterway(
+      flowLines.map((l) => l.station),
+      start,
+      end,
+      { cdecBase: CDEC_BASE, signal: controller.signal },
+    ).then(
+      (data) => setResult({ key, data }),
+      (error) => !controller.signal.aborted && setResult({ key, error: error.message }),
+    )
+    return () => controller.abort()
+  }, [key, flowLines, start, end, rangeError])
+
+  // Level cards: with a county chosen, only that county's stations, to keep the page readable.
+  const levelLines = useMemo(() => (county ? lines.filter((l) => l.station.county === county) : lines), [lines, county])
+  const stageKey = `${key} ${county}`
+
+  // Levels load separately (NOAA answers one gauge at a time), so the flow chart never waits on them.
+  useEffect(() => {
+    if (rangeError) return
+    const controller = new AbortController()
+    const now = Date.now()
+    loadStages(
+      levelLines.map((l) => l.station),
+      start,
+      end,
+      { cdecBase: CDEC_BASE, signal: controller.signal, now },
+    ).then(
+      (data) => setStages({ key: stageKey, data, now }),
+      (error) => !controller.signal.aborted && setStages({ key: stageKey, error: error.message }),
+    )
+    return () => controller.abort()
+  }, [stageKey, levelLines, start, end, rangeError])
+
+  // Never show another waterway's or range's numbers while the next ones load.
+  const current = !rangeError && result.key === key ? result : {}
+  const stageNow = !rangeError && stages.key === stageKey ? stages : {}
+  const stageLines = stageNow.data ? levelLines.map((l, i) => ({ ...l, ...stageNow.data[i], id: l.station.id })) : []
+  const chartLines = current.data
+    ? flowLines.map((l, i) => ({ ...l, ...current.data.series[i], id: l.station.id }))
+    : []
+
+  const pickCounty = (c) => {
+    setCounty(c)
+    if (!c) return
+    const list = COUNTY_LIST.find((x) => x.county === c).rivers.map((r) => r.river)
+    if (!list.includes(river)) setRiver(list[0])
+  }
+  const setRange = (n) => {
+    const last = today()
+    setEnd(last)
+    setStart(addDays(last, -(n - 1)))
+  }
+  const info = RIVERS[river]
 
   return (
-    <main className="container py-4">
-      <h1 className="h3">California Rivers</h1>
-      <p className="text-body-secondary">
-        Starting stations for Northern California anadromous rivers and streams that drain to the Delta, from DWR (CDEC) and
-        USGS: the lowest dam's release where there is one, then the gauges below it.
-        Station list only: live flows are not connected yet.
-      </p>
+    <>
+      <nav className="navbar bg-primary mb-3" data-bs-theme="dark">
+        <div className="container-xxl justify-content-start align-items-baseline column-gap-3">
+          <h1 className="navbar-brand fs-4 fw-semibold m-0">California Rivers</h1>
+          <span className="navbar-text">Measured flows on Northern California anadromous waterways that drain to the Delta</span>
+        </div>
+      </nav>
 
-      <div className="btn-group mb-3" role="group" aria-label="Group stations by">
-        <button type="button" className={`btn btn-outline-primary${view === 'river' ? ' active' : ''}`} aria-pressed={view === 'river'} onClick={() => setView('river')}>
-          By river
-        </button>
-        <button type="button" className={`btn btn-outline-primary${view === 'county' ? ' active' : ''}`} aria-pressed={view === 'county'} onClick={() => setView('county')}>
-          By county
-        </button>
+      <div className="container-xxl">
+        <div className="row g-3">
+          <aside className="col-md-4 col-lg-3">
+            <div className="card card-body mb-3">
+              <label className="form-label small mb-1" htmlFor="county">County</label>
+              <select id="county" className="form-select mb-3" value={county} onChange={(e) => pickCounty(e.target.value)}>
+                <option value="">All counties</option>
+                {COUNTY_LIST.map((c) => (
+                  <option key={c.county} value={c.county}>
+                    {titleCase(c.county)}
+                  </option>
+                ))}
+              </select>
+
+              <label className="form-label small mb-1" htmlFor="river">Waterway</label>
+              <select id="river" className="form-select" value={river} onChange={(e) => setRiver(e.target.value)}>
+                {rivers.map((r) => (
+                  <option key={r} value={r}>
+                    {r}
+                  </option>
+                ))}
+              </select>
+              <div className="form-text">
+                {county ? `Waterways with a station in ${titleCase(county)} County, north to south.` : 'North to south.'}
+              </div>
+            </div>
+          </aside>
+
+          <main className="col-md-8 col-lg-9">
+            <div className="card mb-3">
+              <div className="card-body">
+                <h2 className="h5 mb-1">{river}</h2>
+                <p className="text-body-secondary mb-3">
+                  Counties: {RIVER_LIST.find((r) => r.river === river).counties.map(titleCase).join(', ')}
+                  {info?.joins && <> · joins the {info.joins.river}</>}
+                </p>
+
+                <div className="row g-2 align-items-end">
+                  <div className="col-6 col-sm-auto">
+                    <label className="form-label small mb-1" htmlFor="from">From</label>
+                    <input id="from" className="form-control" type="date" value={start} max={end} onChange={(e) => setStart(e.target.value)} />
+                  </div>
+                  <div className="col-6 col-sm-auto">
+                    <label className="form-label small mb-1" htmlFor="to">To</label>
+                    <input id="to" className="form-control" type="date" value={end} min={start} max={today()} onChange={(e) => setEnd(e.target.value)} />
+                  </div>
+                  <div className="col-12 col-sm-auto">
+                    <div className="btn-group w-100" role="group" aria-label="Range length">
+                      {PRESETS.map(([label, n]) => (
+                        <button
+                          key={n}
+                          type="button"
+                          className={`btn btn-outline-primary ${days === n && end === today() ? 'active' : ''}`}
+                          aria-pressed={days === n && end === today()}
+                          onClick={() => setRange(n)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {info?.note && <div className="alert alert-light small">{info.note}</div>}
+            {!CDEC_BASE && (
+              <div className="alert alert-warning small">
+                CDEC readings need the data service, which is not built yet. Stations with a USGS gauge show USGS
+                readings; the rest show unavail.
+              </div>
+            )}
+            {rangeError && <div className="alert alert-warning">{rangeError}</div>}
+            {current.error && <div className="alert alert-danger" role="alert">{current.error}</div>}
+            {!rangeError && !current.data && !current.error && (
+              <div className="text-body-secondary mb-3" role="status">
+                <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />
+                Loading flows… (USGS can take 5 to 20 seconds)
+              </div>
+            )}
+
+            {stageNow.error && <div className="alert alert-danger" role="alert">{stageNow.error}</div>}
+            {!rangeError && !stageNow.data && !stageNow.error && (
+              <div className="text-body-secondary mb-3" role="status">
+                <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />
+                Loading river levels…
+              </div>
+            )}
+            {stageNow.data && current.data && (
+              <StagePanels
+                key={`${river} ${county}`}
+                lines={stageLines}
+                from={current.data.from}
+                to={current.data.to}
+                now={stageNow.now}
+                scope={county ? { county: titleCase(county), total: lines.length } : null}
+              />
+            )}
+
+            {current.data && (
+              <>
+                <FlowChart key={river} from={current.data.from} to={current.data.to} lines={chartLines} />
+                <FlowTable lines={chartLines} county={county} />
+              </>
+            )}
+
+            <footer className="small text-body-secondary mb-4">
+              Measured readings from DWR’s CDEC, USGS and NOAA’s National Water Prediction Service; recent values are
+              provisional and may be revised. Forecasts and flood stages are the National Weather Service’s. Reservoir
+              releases are as reported by the operator. Times are Pacific. Not for navigation or flood decisions.
+            </footer>
+          </main>
+        </div>
       </div>
-
-      {view === 'river' &&
-        byRiver().map((r) => (
-          <section key={r.river}>
-            <h2 className="h5">
-              {r.river} <span className="text-body-secondary small">({r.counties.map(titleCase).join(', ')})</span>
-            </h2>
-            <StationTable stations={r.stations} showCounty />
-          </section>
-        ))}
-
-      {view === 'county' &&
-        byCounty().map((c) => (
-          <section key={c.county}>
-            <h2 className="h5">{titleCase(c.county)} County</h2>
-            <StationTable stations={c.rivers.flatMap((r) => r.stations)} showRiver />
-          </section>
-        ))}
-    </main>
+    </>
   )
 }

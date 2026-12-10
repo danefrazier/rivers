@@ -62,7 +62,9 @@ function cleanValue(raw, isMissing) {
 export function parseCdec(rows) {
   const out = {}
   for (const r of Array.isArray(rows) ? rows : []) {
-    const t = cdecDateToEpoch(r.obsDate ?? r.date)
+    // `date` is the time the value applies to. For daily values `obsDate` is the next day (when it was
+    // recorded), so it must not be used; for hourly and event values the two are equal.
+    const t = cdecDateToEpoch(r.date ?? r.obsDate)
     if (t === null || !r.stationId) continue
     const kind = CDEC_KIND[r.SENSOR_NUM] ?? `sensor${r.SENSOR_NUM}`
     const v = cleanValue(r.value, (x) => CDEC_MISSING.has(x))

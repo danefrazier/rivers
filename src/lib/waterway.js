@@ -1,0 +1,197 @@
+// What a waterway's chart shows, and loading its readings from CDEC and USGS.
+import data from '../data/stations.json'
+import { parseCdec, parseUsgs } from './readings.js'
+import { STATIONS } from './stations.js'
+import { addDays, startOfDay } from './time.js'
+
+const BY_ID = new Map(STATIONS.map((s) => [s.id, s]))
+export const RIVERS = data.rivers ?? {}
+
+/**
+ * The stations drawn for a waterway, in downstream order:
+ * its own stations, tributaries where they join (after the named station),
+ * and the station below where it joins the next river.
+ * Returns [{ station, part: 'main' | 'inflow' | 'joins', label }].
+ */
+export function waterwayLines(river, stations = STATIONS, rivers = RIVERS) {
+  const info = rivers[river] ?? {}
+  const own = stations.filter((s) => s.river === river).sort((a, b) => a.order - b.order)
+  const lines = []
+  for (const s of own) {
+    lines.push({ station: s, part: 'main', label: s.name })
+    for (const inflow of info.inflows ?? []) {
+      if (inflow.after !== s.id) continue
+      const t = BY_ID.get(inflow.station)
+      if (t) lines.push({ station: t, part: 'inflow', label: `${inflow.river} joins: ${t.name}` })
+    }
+  }
+  if (info.joins) {
+    const t = BY_ID.get(info.joins.station)
+    if (t && !own.includes(t)) lines.push({ station: t, part: 'joins', label: info.joins.label ?? `Joins the ${info.joins.river}: ${t.name}` })
+  }
+  return lines
+}
+
+/** Chart palette slots, in the fixed order unpinned stations receive them. CSS: --s1 … --s9. */
+export const COLOR_SLOTS = ['blue', 'orange', 'aqua', 'yellow', 'magenta', 'green', 'violet', 'red', 'wine']
+export const MAX_LINES = COLOR_SLOTS.length
+
+/**
+ * A color for each chart line: a station's pinned `color` if it has one, otherwise the next free slot in order.
+ * Colors follow the station, so hiding a line never repaints the others.
+ * Returns CSS color values in the order of `lines`.
+ */
+export function assignColors(lines) {
+  const pinned = new Set(lines.map((l) => l.station.color).filter(Boolean))
+  const free = COLOR_SLOTS.filter((c) => !pinned.has(c))
+  let next = 0
+  return lines.map((l) => {
+    const name = l.station.color ?? free[next++] ?? null
+    const i = COLOR_SLOTS.indexOf(name)
+    return i === -1 ? 'var(--bs-secondary-color)' : `var(--s${i + 1})`
+  })
+}
+
+/** The sensor a chart line plots: the first one listed for the station. */
+export const primarySensor = (s) => s.sensors[0]
+
+/**
+ * Decide where each station's readings come from.
+ * CDEC needs a base URL (the local dev proxy); without one, a station with a USGS number reads USGS,
+ * and anything else is unavail with a reason.
+ */
+export function planSources(stations, cdecBase) {
+  return stations.map((s) => {
+    const sensor = primarySensor(s)
+    if (s.source === 'usgs') return { id: s.id, via: 'usgs', site: s.usgs, param: sensor.param, kind: sensor.kind }
+    if (cdecBase) return { id: s.id, via: 'cdec', num: sensor.num, dur: sensor.dur, kind: sensor.kind }
+    if (s.usgs && sensor.kind === 'flow') return { id: s.id, via: 'usgs', site: s.usgs, param: '00060', kind: 'flow' }
+    return { id: s.id, via: null, kind: sensor.kind, reason: 'CDEC data needs the data service, which is not built yet' }
+  })
+}
+
+/** Time window for a date range (inclusive Pacific dates), never past `now`. */
+export function rangeWindow(start, end, now = Date.now()) {
+  const from = startOfDay(start)
+  const to = Math.min(startOfDay(addDays(end, 1)), now)
+  return { from, to }
+}
+
+function cdecUrlFor(base, plans, start, end) {
+  const q = new URLSearchParams({
+    Stations: [...new Set(plans.map((p) => p.id))].join(','),
+    SensorNums: [...new Set(plans.map((p) => p.num))].join(','),
+    dur_code: plans[0].dur,
+    Start: start,
+    // CDEC's End date stops at midnight, so ask for one more day and trim.
+    End: addDays(end, 1),
+  })
+  return `${base}?${q}`
+}
+
+function usgsUrlFor(plans, from, to) {
+  const q = new URLSearchParams({
+    format: 'json',
+    sites: [...new Set(plans.map((p) => p.site))].join(','),
+    parameterCd: [...new Set(plans.map((p) => p.param))].join(','),
+    startDT: new Date(from).toISOString(),
+    endDT: new Date(to).toISOString(),
+  })
+  return `https://waterservices.usgs.gov/nwis/iv/?${q}`
+}
+
+async function getJson(url, signal, who) {
+  let res
+  try {
+    res = await fetch(url, { signal })
+  } catch (e) {
+    signal?.throwIfAborted()
+    throw new Error(`${who} could not be reached`)
+  }
+  if (!res.ok) throw new Error(`${who} answered HTTP ${res.status}`)
+  try {
+    return await res.json()
+  } catch {
+    signal?.throwIfAborted()
+    throw new Error(`${who} sent something other than data`)
+  }
+}
+
+/**
+ * Load one waterway's readings for a date range.
+ * Returns { from, to, series: [{ id, via, kind, dur, points: [{t, v}], error? }] } in the order of `stations`.
+ * One source failing marks its stations unavail; the others still load.
+ */
+export async function loadWaterway(stations, start, end, { cdecBase, signal, now } = {}) {
+  const { from, to } = rangeWindow(start, end, now)
+  const plans = planSources(stations, cdecBase)
+  const results = new Map(plans.map((p) => [p.id, { points: [], error: p.reason ?? null }]))
+  const jobs = []
+
+  const cdecGroups = new Map()
+  for (const p of plans.filter((x) => x.via === 'cdec')) {
+    if (!cdecGroups.has(p.dur)) cdecGroups.set(p.dur, [])
+    cdecGroups.get(p.dur).push(p)
+  }
+  for (const group of cdecGroups.values()) {
+    jobs.push(
+      getJson(cdecUrlFor(cdecBase, group, start, end), signal, 'CDEC').then(
+        (rows) => {
+          const parsed = parseCdec(rows)
+          for (const p of group) {
+            const pts = (parsed[p.id] ?? []).filter((r) => r.sensor === p.num)
+            results.set(p.id, { points: pts.map(({ t, v }) => ({ t, v })), error: null })
+          }
+        },
+        (e) => {
+          signal?.throwIfAborted()
+          for (const p of group) results.set(p.id, { points: [], error: e.message })
+        },
+      ),
+    )
+  }
+
+  const usgs = plans.filter((x) => x.via === 'usgs')
+  if (usgs.length) {
+    jobs.push(
+      getJson(usgsUrlFor(usgs, from, to), signal, 'USGS').then(
+        (body) => {
+          const parsed = parseUsgs(body)
+          for (const p of usgs) {
+            const pts = (parsed[p.site] ?? []).filter((r) => r.kind === p.kind)
+            results.set(p.id, { points: pts.map(({ t, v }) => ({ t, v })), error: null })
+          }
+        },
+        (e) => {
+          signal?.throwIfAborted()
+          for (const p of usgs) results.set(p.id, { points: [], error: e.message })
+        },
+      ),
+    )
+  }
+
+  await Promise.all(jobs)
+  return {
+    from,
+    to,
+    series: plans.map((p) => {
+      const r = results.get(p.id)
+      const points = r.points.filter((x) => x.t >= from && x.t <= to)
+      return { id: p.id, via: p.via, kind: p.kind, dur: p.dur ?? null, points, error: r.error }
+    }),
+  }
+}
+
+/** Latest, low, high and average of the readings that have values; null when none do. */
+export function summarize(points) {
+  const good = points.filter((p) => p.v !== null)
+  if (!good.length) return null
+  const vs = good.map((p) => p.v)
+  return {
+    latest: good.at(-1),
+    min: Math.min(...vs),
+    max: Math.max(...vs),
+    avg: vs.reduce((a, b) => a + b, 0) / vs.length,
+    missing: points.length - good.length,
+  }
+}

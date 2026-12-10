@@ -1,0 +1,70 @@
+/* Bootstrap 5.3.9 handles layout and controls; this covers the chart and tables.
+   Series colors: validated categorical palette (light and dark steps). Stations may pin a color by name in
+   stations.json; the rest take the remaining slots in fixed order (see assignColors in waterway.js). */
+:root {
+  color-scheme: light dark;
+  --s1: light-dark(#257de0, #338ced);
+  --s2: light-dark(#f47230, #e76624);
+  --s3: light-dark(#00b894, #00a888);
+  --s4: light-dark(#f2a600, #d28e05);
+  --s5: light-dark(#ee7fac, #e24d8b);
+  --s6: light-dark(#008a17, #0aac23);
+  --s7: light-dark(#6a4ce2, #9887ef);
+  --s8: light-dark(#ec4647, #eb6263);
+  /* Ninth slot, wine: checked against all eight above in both modes (2026-12-09). No tenth color passed. */
+  --s9: light-dark(#882255, #a8306e);
+}
+:root[data-bs-theme='dark'] { color-scheme: dark; }
+:root[data-bs-theme='light'] { color-scheme: light; }
+
+.navbar .navbar-text { padding: 0; }
+
+@media (min-width: 768px) {
+  aside { position: sticky; top: 12px; align-self: flex-start; }
+}
+
+.chart figcaption { font-size: 0.85rem; }
+.chart svg { display: block; touch-action: pan-y; }
+.chart svg text {
+  fill: var(--bs-secondary-color);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--bs-body-bg);
+  stroke-width: 3px;
+}
+.grid { stroke: var(--bs-border-color-translucent); }
+.axis { stroke: var(--bs-border-color); }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.line.inflow { stroke-dasharray: 6 3; }
+.line.joins { stroke-dasharray: 1 4; stroke-width: 3; }
+.floor { fill: none; stroke-width: 3; stroke-dasharray: 2 5; opacity: 0.8; }
+.floor-label { font-style: italic; }
+.dot { stroke: var(--bs-body-bg); stroke-width: 2; }
+.chart-tip {
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  min-width: 220px;
+  padding: 4px 8px;
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  font-size: 0.8rem;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.chart-tip td { padding: 0 4px; }
+.swatch { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.swatch.inflow { border-top-style: dashed; }
+.swatch.joins { border-top-style: dotted; }
+.legend { font-size: 0.85rem; }
+.line.forecast { stroke-dasharray: 5 4; opacity: 0.9; }
+.forecast-shade { fill: var(--bs-secondary-bg); }
+.flood { stroke-width: 1.5; stroke-dasharray: 8 4; }
+.flood-action { stroke: #f2a600; }
+.flood-minor { stroke: #f47230; }
+.flood-moderate, .flood-major { stroke: #d03b3c; }
+.chart svg text.flood-label { font-size: 10px; }
+.chart svg text.end-label { fill: var(--bs-body-color); font-weight: 600; }
+.flow-table { font-variant-numeric: tabular-nums; }
