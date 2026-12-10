@@ -5,41 +5,35 @@
       "Sid": "UseCdkBootstrapRoles",
       "Effect": "Allow",
       "Action": "sts:AssumeRole",
-      "Resource": "arn:aws:iam::092724598738:role/cdk-hnb659fds-*-092724598738-us-west-2"
+      "Resource": "arn:aws:iam::117409109361:role/cdk-hnb659fds-*-117409109361-us-west-2"
     },
     {
       "Sid": "ReadStackOutputs",
       "Effect": "Allow",
-      "Action": ["cloudformation:DescribeStacks", "cloudformation:DescribeStackEvents"],
-      "Resource": "arn:aws:cloudformation:us-west-2:092724598738:stack/RiversData/*"
+      "Action": [
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackEvents"
+      ],
+      "Resource": "arn:aws:cloudformation:us-west-2:117409109361:stack/RiversData/*"
     },
     {
       "Sid": "RunJobOnce",
       "Effect": "Allow",
-      "Action": ["lambda:InvokeFunction", "lambda:GetFunction"],
-      "Resource": "arn:aws:lambda:us-west-2:092724598738:function:RiversData-*"
+      "Action": [
+        "lambda:InvokeFunction",
+        "lambda:GetFunction"
+      ],
+      "Resource": "arn:aws:lambda:us-west-2:117409109361:function:RiversData-*"
     },
     {
       "Sid": "ReadJobLogs",
       "Effect": "Allow",
-      "Action": ["logs:FilterLogEvents", "logs:GetLogEvents", "logs:DescribeLogStreams"],
-      "Resource": "arn:aws:logs:us-west-2:092724598738:log-group:RiversData-*"
-    },
-    {
-      "Sid": "AmplifyRiversApp",
-      "Effect": "Allow",
       "Action": [
-        "amplify:GetApp",
-        "amplify:GetBranch",
-        "amplify:ListJobs",
-        "amplify:GetJob",
-        "amplify:ListDomainAssociations",
-        "amplify:UpdateBranch"
+        "logs:FilterLogEvents",
+        "logs:GetLogEvents",
+        "logs:DescribeLogStreams"
       ],
-      "Resource": [
-        "arn:aws:amplify:us-west-2:092724598738:apps/d5guxeme731au",
-        "arn:aws:amplify:us-west-2:092724598738:apps/d5guxeme731au/*"
-      ]
+      "Resource": "arn:aws:logs:us-west-2:117409109361:log-group:RiversData-*"
     }
   ]
 }

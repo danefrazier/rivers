@@ -27,13 +27,14 @@ Expected cost: about $1 a month or less at low traffic (Lambda and EventBridge w
 
 ## AWS permissions (`iam/`)
 
-Written for account `092724598738`, region `us-west-2` and CDK's default bootstrap qualifier `hnb659fds`; change those three if the stack goes elsewhere. Neither file was checked by IAM Access Analyzer (the current user may not call it): run `aws accessanalyzer validate-policy --policy-type IDENTITY_POLICY --policy-document file://iam/<file>.json` as an administrator before applying.
+Written for the **`rivers-data` account `117409109361`** (its own account in the owner's AWS Organization, created 2026-12-09; plan in `~/projects/aws-accounts/PLAN.md`), region `us-west-2` and CDK's default bootstrap qualifier `hnb659fds`; change those three if the stack goes elsewhere. Neither file was checked by IAM Access Analyzer (the current user may not call it): run `aws accessanalyzer validate-policy --policy-type IDENTITY_POLICY --policy-document file://iam/<file>.json` as an administrator before applying.
 
-- **`iam/rivers-deployer.json`**: the IAM user (or SSO permission set) that runs this project. It can only assume CDK's bootstrap roles (for `cdk diff` and `cdk deploy`), read the `RiversData` stack's outputs, invoke the job and read its logs, and read the Amplify app's builds and set a branch variable (`UpdateBranch`, for `VITE_DATA_SERVICE`; drop it to do that in the console). Amplify builds themselves run under Amplify's own service role.
+- **`iam/rivers-deployer.json`**: the IAM user (or SSO permission set) that runs this project. It can only assume CDK's bootstrap roles (for `cdk diff` and `cdk deploy`), read the `RiversData` stack's outputs, invoke the job and read its logs. Used as an IAM Identity Center permission set (`RiversDeployer`) on rivers-data.
+- **`iam/rivers-site-amplify.json`**: the site itself stays in account `092724598738` (Amplify app `d5guxeme731au`), so setting `VITE_DATA_SERVICE` (`amplify:UpdateBranch`) and reading builds is a separate policy for that account (or done as an administrator there, or in the console). Amplify builds themselves run under Amplify's own service role. The site only reads the public CloudFront address, so the two accounts need nothing else from each other.
 - **`iam/rivers-cfn-exec.json`**: what CloudFormation may do when deploying this stack, derived from the synthesized template (bucket and bucket policy, auto-delete helper, CloudFront distribution, origin access control, cache and response-headers policies, two Lambda functions and their roles, log group, hourly rule). The default bootstrap gives CloudFormation **AdministratorAccess** instead, so anyone who can deploy could create anything. To use the scoped policy, an administrator creates it as a managed policy named `rivers-cfn-exec` and re-bootstraps once:
 
   ```sh
-  npx cdk bootstrap aws://092724598738/us-west-2 --cloudformation-execution-policies arn:aws:iam::092724598738:policy/rivers-cfn-exec
+  npx cdk bootstrap aws://117409109361/us-west-2 --cloudformation-execution-policies arn:aws:iam::117409109361:policy/rivers-cfn-exec
   ```
 
   This replaces the execution policy for **every** CDK app in that account and region. Do not do it in an account where other CDK stacks (for example CDFW work) deploy; use a separate account for rivers instead, where a fresh bootstrap with this policy is clean.
@@ -61,6 +62,6 @@ npx cdk deploy                         # deploy (needs AWS credentials; the owne
 
 ## Open before deploying
 
-- Which AWS account: the CLI's default credentials are the IAM user `cdfw-led-deploy`; confirm that is the right account for this personal project.
-- That user is not allowed `cloudformation:DescribeStacks`, so CDK cannot deploy with it as is.
+- **Blocked (2026-12-09):** the first deploy failed because AWS requires new accounts to be verified before they can create CloudFront distributions; the owner opens a support case. The stack rolled back with nothing left; `cdk deploy` again once AWS confirms.
+- Account decided: `rivers-data` (`117409109361`). Deploy with an IAM Identity Center profile for it (`--profile rivers-data-admin` for the one-time bootstrap, then the `RiversDeployer` permission set), never with the old `cdfw-led-deploy` default credentials.
 - CDEC/DWR terms of use: read https://www.water.ca.gov/Conditions-of-Use (automated reading was refused).

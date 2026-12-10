@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmplifyRiversApp",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplify:GetBranch",
+        "amplify:ListJobs",
+        "amplify:GetJob",
+        "amplify:ListDomainAssociations",
+        "amplify:UpdateBranch"
+      ],
+      "Resource": [
+        "arn:aws:amplify:us-west-2:092724598738:apps/d5guxeme731au",
+        "arn:aws:amplify:us-west-2:092724598738:apps/d5guxeme731au/*"
+      ]
+    }
+  ]
+}

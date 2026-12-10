@@ -29,7 +29,11 @@
 
 ## Waiting on the owner
 
-- [ ] **Data service deploy** (planned for its own `rivers-data` account: `~/projects/aws-accounts/PLAN.md`, Phase 4): confirm the AWS account (the CLI's default user is `cdfw-led-deploy`; this is a personal project) and give the deploying user CloudFormation rights. Then: `cdk diff`, owner approves, `cdk deploy`, set `VITE_DATA_SERVICE`, add the URL to `customHttp.yml`. Steps in `service/README.md`. Least-privilege policies for the new IAM user and for CloudFormation are in `service/iam/` (validate with IAM Access Analyzer before applying)
+- [ ] **Data service deploy, blocked on AWS (next: 2026-12-10).** Everything is set up in the `rivers-data` account `117409109361` (CDK bootstrapped with the scoped `rivers-cfn-exec` policy; `RiversDeployer` permission set; CLI profile `rivers`; `cdk diff` approved by the owner). The first `cdk deploy` (2026-12-09) failed at CloudFront: "Your account must be verified before you can add new CloudFront resources" (request ID e3ae5e21-07c1-4b72-8c2f-36ae2e446689); stack rolled back cleanly (`ROLLBACK_COMPLETE`, nothing left). To do:
+  1. Owner opens an AWS Support case (Account and billing, free) from rivers-data asking to verify it for CloudFront (text in `~/projects/aws-accounts/PLAN.md`, Phase 4)
+  2. Once verified: `cd service && AWS_PROFILE=rivers npx cdk deploy` (CDK clears the rolled-back stack itself)
+  3. Invoke the job once; set `VITE_DATA_SERVICE` on the Amplify branch (account `…738`, profile `sites-admin`); add the URL to `customHttp.yml`; `npm run test:live`; ask the owner before committing
+  4. Remove the `admin` assignment from rivers-data (owner's least-privilege decision), leaving `RiversDeployer` and `ViewOnly`
 - [ ] Read DWR's Conditions of Use for CDEC data: https://www.water.ca.gov/Conditions-of-Use
 - [ ] USGS API key (sign up at https://api.waterdata.usgs.gov/signup) if the keyless limit is hit; then move USGS fetching into the data service so the key is not in the browser
 - [ ] What to learn from the flow (migration or spawning flows, flood watch, bypasses)
