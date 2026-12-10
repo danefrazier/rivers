@@ -28,13 +28,13 @@ export function rangeTicks(lo, hi) {
  * The y range for one panel: the readings and forecast, padded, plus any flood stage close enough to matter
  * (within half the readings' span above the top), so a rising river shows how near flood stage it is.
  */
-export function panelDomain(values, flood) {
+export function panelDomain(values, flood, always = []) {
   if (!values.length) return { ticks: [0, 1], lo: 0, hi: 1, shown: [] }
   let lo = Math.min(...values)
   let hi = Math.max(...values)
   const span = Math.max(hi - lo, 0.5)
   const shown = Object.entries(flood)
-    .filter(([, v]) => v >= lo - span && v <= hi + span * 0.5)
+    .filter(([k, v]) => always.includes(k) || (v >= lo - span && v <= hi + span * 0.5))
     .map(([k, v]) => ({ k, v }))
   for (const { v } of shown) {
     lo = Math.min(lo, v)
@@ -51,7 +51,10 @@ function Panel({ line, from, to, now }) {
   const { points, flood = {}, kind } = line
   const forecast = (line.forecast ?? []).filter((p) => p.t <= to)
   const values = [...points, ...forecast].filter((p) => p.v !== null).map((p) => p.v)
-  const { ticks, lo, hi, shown } = panelDomain(values, flood)
+  // At a weir, NWS's action stage is the weir crest: always draw it and name it so.
+  const isWeir = line.station.role === 'weir'
+  const floodName = (k) => (isWeir && k === 'action' ? 'weir crest (spills above)' : FLOOD_NAME[k])
+  const { ticks, lo, hi, shown } = panelDomain(values, flood, isWeir ? ['action'] : [])
   const inner = Math.max(80, width - M.left - M.right)
   const x = (t) => M.left + ((t - from) / (to - from)) * inner
   const y = (v) => M.top + ((hi - v) / (hi - lo)) * (HEIGHT - M.top - M.bottom)
@@ -90,13 +93,13 @@ function Panel({ line, from, to, now }) {
             {latest && ` · ${formatDay(latest.t)}, ${formatTime(latest.t)}`}
             {flag &&
               (flag.below > 0 ? (
-                <> · {flag.below.toFixed(1)} ft below {FLOOD_NAME[flag.level]} ({flag.stage} ft)</>
+                <> · {flag.below.toFixed(1)} ft below {floodName(flag.level)} ({flag.stage} ft)</>
               ) : (
-                <span className="badge text-bg-warning ms-1">⚠ At or above {FLOOD_NAME[flag.level]} ({flag.stage} ft)</span>
+                <span className="badge text-bg-warning ms-1">⚠ At or above {floodName(flag.level)} ({flag.stage} ft)</span>
               ))}
             {!latest && line.error && ` · ${line.error}`}
           </div>
-          {line.station.sensors.length === 0 && line.station.note && (
+          {(line.station.sensors.length === 0 || line.station.role === 'weir') && line.station.note && (
             <div className={`small ${/unreliable|caution/i.test(line.station.note) ? 'text-warning-emphasis' : 'text-body-secondary'}`}>
               {/unreliable|caution/i.test(line.station.note) && '⚠ '}
               {line.station.note}
@@ -130,7 +133,7 @@ function Panel({ line, from, to, now }) {
                 <g key={k}>
                   <line className={`flood flood-${k}`} x1={M.left} x2={M.left + inner} y1={y(v)} y2={y(v)} />
                   <text className="flood-label" x={M.left + 4} y={y(v) - 3}>
-                    {FLOOD_NAME[k]} {v} ft
+                    {floodName(k)} {v} ft
                   </text>
                 </g>
               ))}
@@ -175,7 +178,7 @@ function Panel({ line, from, to, now }) {
  * One small level chart per station, upstream to downstream, on a shared timeline. Each has its own scale,
  * because every gauge measures from its own datum.
  */
-export default function StagePanels({ lines, from, to, now, scope }) {
+export default function StagePanels({ lines, from, to, now, scope, noLevel = [] }) {
   const [hidden, setHidden] = useState(() => new Set())
   const toggle = (id) =>
     setHidden((h) => {
@@ -219,7 +222,12 @@ export default function StagePanels({ lines, from, to, now, scope }) {
           </button>
         ))}
       </div>
-      {lines.length === 0 && <p className="small mb-0">No stations on this waterway in this county.</p>}
+      {lines.length === 0 && noLevel.length === 0 && <p className="small mb-0">No stations on this waterway in this county.</p>}
+      {noLevel.length > 0 && (
+        <p className="small text-body-secondary mb-2">
+          No level gauge: {noLevel.map((s) => `${s.id} ${s.name}`).join('; ')}.
+        </p>
+      )}
       <div className="row row-cols-1 row-cols-xl-2 g-2">
         {lines
           .filter((l) => !hidden.has(l.id))

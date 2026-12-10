@@ -2019,6 +2019,205 @@
       },
       "note": "Level only, river side of the Colusa Basin Drain outfall gates. Shown on the Colusa Basin Drain chart only, to keep the Sacramento chart within 9 lines.",
       "linkOnly": true
+    },
+    {
+      "id": "MLW",
+      "source": "cdec",
+      "name": "Sacramento River at Moulton Weir",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "COLUSA",
+      "lat": 39.338211,
+      "lng": -122.022629,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "weir",
+      "order": 45,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "spill"
+        }
+      ],
+      "stage": {
+        "nws": "CLSC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "linkOnly": true,
+      "note": "Weir crest 76.2 ft, which NWS uses as its action stage: above it the weir spills east into the Butte Basin. 74 ft on 2026-12-09. Spill flow (sensor 20) reads placeholders when not spilling (unconfirmed meaning), shown as unavail."
+    },
+    {
+      "id": "CLW",
+      "source": "cdec",
+      "name": "Sacramento River at Colusa Weir",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "COLUSA",
+      "lat": 39.23682,
+      "lng": -121.994759,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "weir",
+      "order": 48,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "spill"
+        }
+      ],
+      "stage": {
+        "nws": "CLAC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "linkOnly": true,
+      "note": "Weir crest 60.9 ft (NWS action stage): above it the weir spills east into the Butte Basin. Level has read exactly 59.5 ft for 30 days (2026-11-10 to 12-09) on both NOAA and CDEC, which looks like the gauge's lowest reading: the river is below it. Spill flow reads placeholders when not spilling, shown as unavail."
+    },
+    {
+      "id": "TIS",
+      "source": "cdec",
+      "name": "Sacramento River at Tisdale Weir",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 39.02644,
+      "lng": -121.822083,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "weir",
+      "order": 58,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "spill"
+        }
+      ],
+      "stage": {
+        "nws": "TISC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "linkOnly": true,
+      "note": "Weir crest 44.1 ft (NWS action stage): above it the weir spills through the Tisdale Bypass into the Sutter Bypass. 42.98 ft on 2026-12-09. CDEC's level here has gaps, so level comes from NOAA. Spill flow reads placeholders when not spilling, shown as unavail."
+    },
+    {
+      "id": "FRE",
+      "source": "cdec",
+      "name": "Sacramento River at Fremont Weir",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "YOLO",
+      "lat": 38.759258,
+      "lng": -121.667274,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "weir",
+      "order": 68,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "spill"
+        }
+      ],
+      "stage": {
+        "nws": "FMWC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "linkOnly": true,
+      "note": "Weir crest 32.0 ft (NWS action stage): above it the river spills west into the Yolo Bypass. 13.57 ft on 2026-12-09, about 18 ft below the crest. Spill flow reads placeholders when not spilling (unconfirmed meaning), shown as unavail."
+    },
+    {
+      "id": "FWB",
+      "source": "cdec",
+      "name": "Fremont Weir Big Notch fish passage gate",
+      "river": "Yolo Bypass",
+      "basin": "SACRAMENTO RIVER",
+      "county": "YOLO",
+      "lat": 38.764862,
+      "lng": -121.636328,
+      "operator": "CA Dept of Water Resources/Operations and Maintenance",
+      "role": "fish gate",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
+      "note": "A gated notch in the Fremont Weir that lets Sacramento River water and fish into the bypass below the crest. 0 cfs (closed) on 2026-12-09. Flow only, 15-minute (event) data."
+    },
+    {
+      "id": "YBY",
+      "source": "cdec",
+      "name": "Yolo Bypass near Woodland",
+      "river": "Yolo Bypass",
+      "basin": "SACRAMENTO RIVER",
+      "county": "YOLO",
+      "lat": 38.677681,
+      "lng": -121.644127,
+      "operator": "USBR/USGS",
+      "role": "bypass",
+      "order": 20,
+      "usgs": "11453000",
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Below where the Ridge Cut and Cache Creek enter (35 cfs, 10.08 ft on 2026-12-09)."
+    },
+    {
+      "id": "LIS",
+      "source": "cdec",
+      "name": "Yolo Bypass at Lisbon",
+      "river": "Yolo Bypass",
+      "basin": "SACRAMENTO RIVER",
+      "county": "YOLO",
+      "lat": 38.474781,
+      "lng": -121.588226,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "bypass",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "nws": "LSBC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Lower bypass, below Putah Creek. Tidal: flow runs both ways and goes negative (−43 cfs on 2026-12-09), so compare daily averages."
     }
   ],
   "rivers": {
@@ -2122,6 +2321,18 @@
           "river": "Butte Creek",
           "station": "BTG",
           "after": null
+        },
+        {
+          "river": "Sacramento River",
+          "station": "MLW",
+          "after": null,
+          "label": "Moulton Weir spills to the Butte Basin: Sacramento River at Moulton Weir"
+        },
+        {
+          "river": "Sacramento River",
+          "station": "CLW",
+          "after": null,
+          "label": "Colusa Weir spills to the Butte Basin: Sacramento River at Colusa Weir"
         }
       ],
       "joins": [
@@ -2135,7 +2346,7 @@
           "station": "MPS"
         }
       ],
-      "note": "Butte Slough has two ways out: the outfall gates to the Sacramento River, and the Sutter Bypass."
+      "note": "Butte Slough has two ways out: the outfall gates to the Sacramento River, and the Sutter Bypass. In floods the Moulton and Colusa weirs spill Sacramento River water east into the Butte Basin, which drains this way; their cards say how far the river is below each weir's crest."
     },
     "Sutter Bypass": {
       "inflows": [
@@ -2143,6 +2354,12 @@
           "river": "Butte Slough",
           "station": "BSL",
           "after": null
+        },
+        {
+          "river": "Sacramento River",
+          "station": "TIS",
+          "after": "SB3",
+          "label": "Tisdale Weir spills through the Tisdale Bypass: Sacramento River at Tisdale Weir"
         }
       ],
       "joins": [
@@ -2160,9 +2377,58 @@
           "river": "Sacramento River",
           "station": "KNL",
           "label": "Through the outfall gates: Sacramento River at Knights Landing"
+        },
+        {
+          "river": "Yolo Bypass",
+          "station": "YBY",
+          "label": "Through the Ridge Cut: Yolo Bypass near Woodland"
         }
       ],
       "note": "The drain collects irrigation return water and runoff from the west side of the valley. At Knights Landing it leaves through the outfall gates to the Sacramento, or through the Knights Landing Ridge Cut toward the Yolo Bypass. Not on NOAA or USGS, so the deployed site needs the data service for these stations."
+    },
+    "Yolo Bypass": {
+      "inflows": [
+        {
+          "river": "Sacramento River",
+          "station": "FRE",
+          "after": null,
+          "label": "Fremont Weir spills into the bypass: Sacramento River at Fremont Weir"
+        },
+        {
+          "river": "Colusa Basin Drain",
+          "station": "RCS",
+          "after": "FWB",
+          "label": "Knights Landing Ridge Cut joins: Ridge Cut Slough at Knights Landing"
+        },
+        {
+          "river": "Cache Creek",
+          "station": "CCY",
+          "after": "FWB"
+        },
+        {
+          "river": "Putah Creek",
+          "station": "PTF",
+          "after": "YBY"
+        }
+      ],
+      "note": "The bypass takes Sacramento River flood water over the Fremont Weir (and the Big Notch gate below its crest), plus the Colusa Basin Drain through the Knights Landing Ridge Cut, Cache Creek and Putah Creek. It drains to the Delta through Cache Slough near Rio Vista, which is not drawn here. Lisbon is tidal."
+    },
+    "Cache Creek": {
+      "joins": [
+        {
+          "river": "Yolo Bypass",
+          "station": "YBY"
+        }
+      ]
+    },
+    "Putah Creek": {
+      "joins": [
+        {
+          "river": "Yolo Bypass",
+          "station": "LIS",
+          "label": "Joins the Yolo Bypass (below Woodland): Yolo Bypass at Lisbon"
+        }
+      ]
     }
   }
 }

@@ -66,7 +66,10 @@ export default function App() {
   }, [key, flowLines, start, end, rangeError])
 
   // Level cards: with a county chosen, only that county's stations, to keep the page readable.
-  const levelLines = useMemo(() => (county ? lines.filter((l) => l.station.county === county) : lines), [lines, county])
+  const inCounty = useMemo(() => (county ? lines.filter((l) => l.station.county === county) : lines), [lines, county])
+  // Stations with no level gauge get no card, only a one-line mention.
+  const levelLines = useMemo(() => inCounty.filter((l) => l.station.stage), [inCounty])
+  const noLevel = useMemo(() => inCounty.filter((l) => !l.station.stage).map((l) => l.station), [inCounty])
   const stageKey = `${key} ${county}`
 
   // Levels load separately (NOAA answers one gauge at a time), so the flow chart never waits on them.
@@ -212,6 +215,7 @@ export default function App() {
                 to={current.data.to}
                 now={stageNow.now}
                 scope={county ? { county: titleCase(county), total: lines.length } : null}
+                noLevel={noLevel}
               />
             )}
 

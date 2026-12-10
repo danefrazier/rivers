@@ -25,8 +25,8 @@ describe('waterwayLines', () => {
   it('follows Butte Creek through Butte Slough (two exits) and the Sutter Bypass', () => {
     const show = (r) => waterwayLines(r).map((l) => `${l.part}:${l.station.id}`)
     expect(show('Butte Creek')).toEqual(['main:BCK', 'main:BCD', 'main:BDH', 'main:BNB', 'main:BTG', 'joins:BSL'])
-    expect(show('Butte Slough')).toEqual(['inflow:BTG', 'main:BSL', 'main:BSO', 'joins:SBS', 'joins:MPS'])
-    expect(show('Sutter Bypass')).toEqual(['inflow:BSL', 'main:MPS', 'main:SB3', 'main:SB2', 'main:SB1', 'main:WSL', 'joins:VON'])
+    expect(show('Butte Slough')).toEqual(['inflow:BTG', 'inflow:MLW', 'inflow:CLW', 'main:BSL', 'main:BSO', 'joins:SBS', 'joins:MPS'])
+    expect(show('Sutter Bypass')).toEqual(['inflow:BSL', 'main:MPS', 'main:SB3', 'inflow:TIS', 'main:SB2', 'main:SB1', 'main:WSL', 'joins:VON'])
     expect(waterwayLines('Butte Slough').find((l) => l.station.id === 'SBS').label).toMatch(/outfall gates/)
   })
   it('follows the Colusa Basin Drain to Knights Landing', () => {
@@ -36,8 +36,31 @@ describe('waterwayLines', () => {
       'main:KLG',
       'main:RCS',
       'joins:KNL',
+      'joins:YBY',
     ])
     expect(waterwayLines('Sacramento River').some((l) => l.station.id === 'KNL')).toBe(false)
+  })
+  it('weirs are link-only and say their crest', () => {
+    for (const id of ['MLW', 'CLW', 'TIS']) {
+      const s = STATIONS.find((x) => x.id === id)
+      expect(s).toMatchObject({ role: 'weir', river: 'Sacramento River', linkOnly: true })
+      expect(s.note).toMatch(/crest/)
+    }
+    expect(waterwayLines('Sacramento River')).toHaveLength(9)
+  })
+  it('draws the Yolo Bypass from the Fremont Weir to Lisbon, with what feeds it', () => {
+    expect(waterwayLines('Yolo Bypass').map((l) => `${l.part}:${l.station.id}`)).toEqual([
+      'inflow:FRE',
+      'main:FWB',
+      'inflow:RCS',
+      'inflow:CCY',
+      'main:YBY',
+      'inflow:PTF',
+      'main:LIS',
+    ])
+    expect(waterwayLines('Cache Creek').at(-1)).toMatchObject({ part: 'joins', station: { id: 'YBY' } })
+    expect(waterwayLines('Putah Creek').at(-1)).toMatchObject({ part: 'joins', station: { id: 'LIS' } })
+    expect(STATIONS.find((s) => s.id === 'FRE')).toMatchObject({ role: 'weir', linkOnly: true })
   })
   it('works for a river with no join information', () => {
     expect(waterwayLines('Cow Creek').map((l) => l.part)).toEqual(['main'])

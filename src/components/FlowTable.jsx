@@ -10,6 +10,7 @@ const WHAT = {
   outflow: 'reservoir outflow',
   inflow: 'reservoir inflow',
   scheduled: 'scheduled release',
+  spill: 'weir spill',
   stage: 'stage',
 }
 

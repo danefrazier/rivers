@@ -125,4 +125,7 @@ describe('panel scale', async () => {
     expect(d.shown.map((s) => s.k)).toEqual(['action'])
     expect(d.hi).toBeGreaterThanOrEqual(63)
   })
+  it('always shows a weir crest when asked, however far away', () => {
+    expect(panelDomain([42.9, 43], { action: 44.1, minor: 51.6 }, ['action']).shown.map((s) => s.k)).toEqual(['action'])
+  })
 })

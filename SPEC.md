@@ -80,6 +80,14 @@ Owner: Butte Creek / Butte Slough should have more stations, including the outfa
 
 Owner asked whether Reclamation District 108 keeps stations between Grimes and Knights Landing. Of about 1,000 CDEC stations searched, RD 108 operates one: **`RIG` Colusa Basin Drain at Riggs Ranch Pump Station** (level, 15 minute, since 2022-10-27). Only three reclamation districts appear as operators anywhere on CDEC (RD 108, RD 1606, RD 2110). Added as a waterway, **Colusa Basin Drain**: `CDR` near Hwy 20 (flow 349 cfs, level), `RIG`, `KLG` at the Knights Landing outfall gates (level), `RCS` Knights Landing Ridge Cut (flow 30 cfs, level; the drain's second outlet, toward the Yolo Bypass), then `KNL` Sacramento River at Knights Landing (level; link-only, to keep the Sacramento chart within 9 lines). None are on NOAA or USGS.
 
+### Moulton, Colusa and Tisdale weirs (owner, 2026-12-09)
+
+CDEC's `MLW`, `CLW` and `TIS` spill-flow sensors read only placeholders for 2026-11-10 to 12-09 (no spill, meaning unconfirmed), and `TIS` level has gaps. NOAA has all three (`CLSC1`, `CLAC1`, `TISC1`) with **action stage equal to the weir crest** (76.2, 60.9, 44.1 ft, matching the crests in CDEC's station names). On 2026-12-09: Moulton 74 ft (2.2 below crest), Colusa 59.5 ft, Tisdale 42.98 ft (1.1 below). Colusa read exactly 59.5 ft for all 30 days on both NOAA and CDEC, which looks like the gauge's lowest reading; NWS's forecast there was about 60.8 ft. Added as link-only Sacramento River stations: Moulton and Colusa feed the Butte Slough chart (they spill east into the Butte Basin), Tisdale the Sutter Bypass chart (through the Tisdale Bypass, near pumping plant 2).
+
+### Fremont Weir and the Yolo Bypass (owner, 2026-12-09)
+
+Added: `FRE` Sacramento River at Fremont Weir (CDEC level and spill flow; NOAA `FMWC1`, action stage 32 ft = crest 32.0 ft; 13.57 ft on 2026-12-09, about 18 ft below), and a **Yolo Bypass** waterway: `FWB` Big Notch fish passage gate (flow only, event data; 0 cfs, closed), `YBY` near Woodland (flow 35 cfs, level 10.08 ft; USGS 11453000; no NOAA gauge), `LIS` at Lisbon (level, NOAA `LSBC1`; flow is tidal and goes negative, −43 cfs). Inflows drawn: Fremont Weir, the Knights Landing Ridge Cut (Colusa Basin Drain), Cache Creek, Putah Creek. Cache Creek, Putah Creek and the Colusa Basin Drain now end at the bypass. Where the bypass reaches the Delta (Cache Slough near Rio Vista) is not drawn.
+
 ### River level (owner, 2026-12-09)
 
 A level chart before the flow chart (examples: Sacramento at Colusa, Feather at Boyd's Landing 27.12 ft). Checked 2026-12-09:

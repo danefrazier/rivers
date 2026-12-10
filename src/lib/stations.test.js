@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { byCounty, byRiver, cdecRequests, cdecUrl, ROLES, STATIONS, usgsRequest } from './stations.js'
 import { COLOR_SLOTS } from './waterway.js'
 
-const KINDS = ['flow', 'stage', 'outflow', 'inflow', 'release', 'scheduled']
+const KINDS = ['flow', 'stage', 'outflow', 'inflow', 'release', 'scheduled', 'spill']
 const northMost = (list) => Math.max(...list.map((s) => s.lat))
 const isNonIncreasing = (xs) => xs.every((x, i) => i === 0 || x <= xs[i - 1])
 
@@ -56,8 +56,8 @@ describe('byRiver', () => {
   })
   it('orders stations downstream and lists counties', () => {
     const sac = rivers.find((r) => r.river === 'Sacramento River')
-    expect(sac.stations.map((s) => s.id)).toEqual(['SHA', 'KES', 'KWK', 'COL', 'SBS', 'WLK', 'KNL', 'VON', 'FPT'])
-    expect(sac.counties).toEqual(['SHASTA', 'COLUSA', 'SUTTER', 'SACRAMENTO'])
+    expect(sac.stations.map((s) => s.id)).toEqual(['SHA', 'KES', 'KWK', 'MLW', 'CLW', 'COL', 'SBS', 'TIS', 'WLK', 'KNL', 'FRE', 'VON', 'FPT'])
+    expect(sac.counties).toEqual(['SHASTA', 'COLUSA', 'SUTTER', 'YOLO', 'SACRAMENTO'])
     expect(rivers.find((r) => r.river === 'Yuba River').counties).toEqual(['NEVADA', 'YUBA'])
     expect(rivers.find((r) => r.river === 'Stanislaus River').stations.map((s) => s.id)).toEqual(['NML', 'TUL', 'OBB', 'RIP'])
   })
