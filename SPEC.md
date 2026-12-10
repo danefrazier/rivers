@@ -76,6 +76,10 @@ Owner: Butte Creek / Butte Slough should have more stations, including the outfa
 - **Sutter Bypass:** `MPS` Meridian Pumps (Sutter County), `SB3`, `SB2`, `SB1` channel at pumping plants 3, 2, 1 (level; which borrow channel is not stated **[VERIFY]**), `WSL` Willow Slough at the **West** borrow channel (flow about 494 cfs, level). `LNB` Longbridge, `SBP` RD 1500 pump and `TIS` Tisdale Weir returned no data. **No live gauge at Karnak**, where the bypass drains through Sacramento Slough: CDEC `SSK` has level from 1997 to 2014-01-12 and flow to 2012-01-01 (station page), nothing since; USGS 11391100 (same spot) ended in 2004; NOAA has none. Verona (`VON`) is the nearest gauge downstream.
 - Built as three linked waterways (Butte Creek → Butte Slough → Sutter Bypass → Verona) so each chart stays within 9 lines.
 
+### Colusa Basin Drain and Knights Landing (owner, 2026-12-09)
+
+Owner asked whether Reclamation District 108 keeps stations between Grimes and Knights Landing. Of about 1,000 CDEC stations searched, RD 108 operates one: **`RIG` Colusa Basin Drain at Riggs Ranch Pump Station** (level, 15 minute, since 2022-10-27). Only three reclamation districts appear as operators anywhere on CDEC (RD 108, RD 1606, RD 2110). Added as a waterway, **Colusa Basin Drain**: `CDR` near Hwy 20 (flow 349 cfs, level), `RIG`, `KLG` at the Knights Landing outfall gates (level), `RCS` Knights Landing Ridge Cut (flow 30 cfs, level; the drain's second outlet, toward the Yolo Bypass), then `KNL` Sacramento River at Knights Landing (level; link-only, to keep the Sacramento chart within 9 lines). None are on NOAA or USGS.
+
 ### River level (owner, 2026-12-09)
 
 A level chart before the flow chart (examples: Sacramento at Colusa, Feather at Boyd's Landing 27.12 ft). Checked 2026-12-09:
@@ -126,7 +130,7 @@ The main source. Most Sacramento Valley weirs and bypasses are DWR's, and so is 
 | `LIS` | Yolo Bypass at Lisbon | stage only |
 | `SBP` | Sutter Bypass at RD 1500 Pump | returned nothing for stage or flow in 3 days; sensors unknown **[VERIFY]** |
 | `VON`, `FPT` | Sacramento River at Verona, at Freeport | flow, about 9,500 and 13,500 cfs on 2026-12-09 |
-| `CBD` | Colusa Basin Drain | about 500 cfs |
+| `CDR` | Colusa Basin Drain near Hwy 20 | 349 cfs. (This row first said `CBD`; corrected 2026-12-09: CDEC's `CBD` is Cherry Creek in Tuolumne County.) |
 
   The Sacramento Weir (West Sacramento) was **not** found **[VERIFY under another name or operator]**.
 - **No CORS.** A browser on another site cannot read any of this. See Architecture.

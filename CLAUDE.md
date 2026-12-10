@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Early build (2026-12-09): 68 stations on 26 rivers and streams in `src/data/stations.json` (tracked by river and county, with how rivers join), and a page that shows river level per station (NOAA, with flood stages and NWS forecast; else CDEC) and charts measured flow along a chosen waterway. On localhost the Vite dev server forwards CDEC (`vite.config.js`); the deployed site has no CDEC access yet, so CDEC stations fall back to USGS or show unavail. Scope: Northern California anadromous waterways that drain to the Delta. Read `SPEC.md` first: it holds the verified facts about CDEC and USGS, the open questions for the owner, and the proposed design. Anything marked **[VERIFY]** there is unchecked. `DOCUMENTATION.md` describes the code; `TODO.md` lists what's next.
+Early build (2026-12-09): 73 stations on 27 rivers and streams in `src/data/stations.json` (tracked by river and county, with how rivers join), and a page that shows river level per station (NOAA, with flood stages and NWS forecast; else CDEC) and charts measured flow along a chosen waterway. On localhost the Vite dev server forwards CDEC (`vite.config.js`); the deployed site has no CDEC access yet, so CDEC stations fall back to USGS or show unavail. Scope: Northern California anadromous waterways that drain to the Delta. Read `SPEC.md` first: it holds the verified facts about CDEC and USGS, the open questions for the owner, and the proposed design. Anything marked **[VERIFY]** there is unchecked. `DOCUMENTATION.md` describes the code; `TODO.md` lists what's next.
 
 ## Commands
 

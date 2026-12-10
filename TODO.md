@@ -11,6 +11,7 @@
 - [x] County choice limits the level cards to that county's stations
 - [x] Feather level gauges at Live Oak, Yuba City and Nicolaus
 - [x] Butte Creek, Butte Slough (outfall gates) and Sutter Bypass stations, as three linked waterways
+- [x] Colusa Basin Drain waterway (Hwy 20, Riggs Ranch (RD 108), Knights Landing gates and Ridge Cut) and Sacramento River at Knights Landing
 - [x] Sacramento Slough at Karnak: no live gauge (CDEC `SSK` ended 2014, USGS 11391100 ended 2004)
 - [x] Confirmed: Oroville sensor 85 is the Feather's total release (equals CDEC `THA`)
 - [x] Confirmed: CDEC time zone in winter is Pacific (matched against USGS)
@@ -35,6 +36,7 @@
 - [ ] Stations flagged [VERIFY] in `stations.json` notes: Whiskeytown sensor 85, Tulloch as the Stanislaus release, Battle Creek and Putah (PTF) locations, Mormon Slough for the Calaveras, Berryessa returning no data, Clear Lake for Cache Creek
 - [ ] A gauge below Camanche (Mokelumne) and Black Butte (Stony): none found on CDEC, USGS or NOAA
 - [ ] Find the Sacramento Weir
+- [ ] Colusa Basin Drain: gate-opening readings at the Knights Landing outfall (CDEC notes % up); which sensor?
 - [ ] Butte Slough outfall gates (`BSO`/`SBS`): is this Ward's Landing?
 - [ ] Sutter Bypass pumping-plant gauges `SB1`–`SB3`: east or west borrow channel?
 - [ ] Sutter Bypass stations with no data: Longbridge (`LNB`), RD 1500 pump (`SBP`); Tisdale Weir (`TIS`)

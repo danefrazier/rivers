@@ -1896,6 +1896,129 @@
         }
       },
       "note": "West borrow channel, near the bypass's lower end (494 cfs on 2026-12-09)."
+    },
+    {
+      "id": "CDR",
+      "source": "cdec",
+      "name": "Colusa Basin Drain near Hwy 20",
+      "river": "Colusa Basin Drain",
+      "basin": "SACRAMENTO RIVER",
+      "county": "COLUSA",
+      "lat": 39.195511,
+      "lng": -122.060516,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Upper drain, near Colusa (349 cfs on 2026-12-09)."
+    },
+    {
+      "id": "RIG",
+      "source": "cdec",
+      "name": "Colusa Basin Drain at Riggs Ranch Pump Station",
+      "river": "Colusa Basin Drain",
+      "basin": "SACRAMENTO RIVER",
+      "county": "COLUSA",
+      "lat": 38.983627,
+      "lng": -121.94643,
+      "operator": "Reclamation District 108",
+      "role": "river",
+      "order": 20,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only. Operated by Reclamation District 108, the only RD 108 station on CDEC (since 2022-10-27)."
+    },
+    {
+      "id": "KLG",
+      "source": "cdec",
+      "name": "Colusa Basin Drain at Knights Landing (outfall gates)",
+      "river": "Colusa Basin Drain",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 38.79947,
+      "lng": -121.725203,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "gates",
+      "order": 30,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only, drain side of the outfall gates to the Sacramento River. CDEC notes gate openings are reported as % up (0 closed, 100 fully open)."
+    },
+    {
+      "id": "RCS",
+      "source": "cdec",
+      "name": "Knights Landing Ridge Cut (Ridge Cut Slough) at Knights Landing",
+      "river": "Colusa Basin Drain",
+      "basin": "SACRAMENTO RIVER",
+      "county": "YOLO",
+      "lat": 38.793556,
+      "lng": -121.725349,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "river",
+      "order": 40,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "note": "The drain's second outlet: the Ridge Cut carries water south toward the Yolo Bypass instead of through the gates (30 cfs on 2026-12-09)."
+    },
+    {
+      "id": "KNL",
+      "source": "cdec",
+      "name": "Sacramento River at Knights Landing",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 38.803349,
+      "lng": -121.716393,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 65,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only, river side of the Colusa Basin Drain outfall gates. Shown on the Colusa Basin Drain chart only, to keep the Sacramento chart within 9 lines.",
+      "linkOnly": true
     }
   ],
   "rivers": {
@@ -2030,6 +2153,16 @@
         }
       ],
       "note": "The bypass has east and west borrow channels; only Willow Slough is stated to be on the west one. Longbridge and the RD 1500 pump returned no data on 2026-12-09. Where the bypass drains to the Sacramento at Karnak there is no live gauge: CDEC's Sacramento Slough near Karnak (SSK) stopped in 2014 (level) and 2012 (flow), and USGS 11391100 at the same spot in 2004. Verona, just downstream, includes the slough's flow. In floods the bypass also carries Sacramento River water from the Moulton, Colusa and Tisdale weirs."
+    },
+    "Colusa Basin Drain": {
+      "joins": [
+        {
+          "river": "Sacramento River",
+          "station": "KNL",
+          "label": "Through the outfall gates: Sacramento River at Knights Landing"
+        }
+      ],
+      "note": "The drain collects irrigation return water and runoff from the west side of the valley. At Knights Landing it leaves through the outfall gates to the Sacramento, or through the Knights Landing Ridge Cut toward the Yolo Bypass. Not on NOAA or USGS, so the deployed site needs the data service for these stations."
     }
   }
 }

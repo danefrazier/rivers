@@ -29,6 +29,16 @@ describe('waterwayLines', () => {
     expect(show('Sutter Bypass')).toEqual(['inflow:BSL', 'main:MPS', 'main:SB3', 'main:SB2', 'main:SB1', 'main:WSL', 'joins:VON'])
     expect(waterwayLines('Butte Slough').find((l) => l.station.id === 'SBS').label).toMatch(/outfall gates/)
   })
+  it('follows the Colusa Basin Drain to Knights Landing', () => {
+    expect(waterwayLines('Colusa Basin Drain').map((l) => `${l.part}:${l.station.id}`)).toEqual([
+      'main:CDR',
+      'main:RIG',
+      'main:KLG',
+      'main:RCS',
+      'joins:KNL',
+    ])
+    expect(waterwayLines('Sacramento River').some((l) => l.station.id === 'KNL')).toBe(false)
+  })
   it('works for a river with no join information', () => {
     expect(waterwayLines('Cow Creek').map((l) => l.part)).toEqual(['main'])
   })
