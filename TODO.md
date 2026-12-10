@@ -29,7 +29,7 @@
 
 ## Waiting on the owner
 
-- [ ] **Data service deploy:** confirm the AWS account (the CLI's default user is `cdfw-led-deploy`; this is a personal project) and give the deploying user CloudFormation rights. Then: `cdk diff`, owner approves, `cdk deploy`, set `VITE_DATA_SERVICE`, add the URL to `customHttp.yml`. Steps in `service/README.md`. Least-privilege policies for the new IAM user and for CloudFormation are in `service/iam/` (validate with IAM Access Analyzer before applying)
+- [ ] **Data service deploy** (planned for its own `rivers-data` account: `~/projects/aws-accounts/PLAN.md`, Phase 4): confirm the AWS account (the CLI's default user is `cdfw-led-deploy`; this is a personal project) and give the deploying user CloudFormation rights. Then: `cdk diff`, owner approves, `cdk deploy`, set `VITE_DATA_SERVICE`, add the URL to `customHttp.yml`. Steps in `service/README.md`. Least-privilege policies for the new IAM user and for CloudFormation are in `service/iam/` (validate with IAM Access Analyzer before applying)
 - [ ] Read DWR's Conditions of Use for CDEC data: https://www.water.ca.gov/Conditions-of-Use
 - [ ] USGS API key (sign up at https://api.waterdata.usgs.gov/signup) if the keyless limit is hit; then move USGS fetching into the data service so the key is not in the browser
 - [ ] What to learn from the flow (migration or spawning flows, flood watch, bypasses)
