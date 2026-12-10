@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-09",
-  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart.",
+  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart. reach = Upper or Lower for a river split into two charts (the Sacramento); the chart name is reach + river. stage.usgs = a USGS parameter code read from the station's USGS site. positionSource = a hand correction to CDEC's position; scripts/check-stations.js skips those.",
   "stations": [
     {
       "id": "SHA",
@@ -33,7 +33,8 @@
           "dur": "H",
           "kind": "elevation"
         }
-      }
+      },
+      "reach": "Upper"
     },
     {
       "id": "KES",
@@ -66,7 +67,8 @@
           "dur": "H",
           "kind": "elevation"
         }
-      }
+      },
+      "reach": "Upper"
     },
     {
       "id": "KWK",
@@ -96,7 +98,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "reach": "Upper"
     },
     {
       "id": "ORO",
@@ -185,11 +188,11 @@
         },
         {
           "num": 23,
-          "dur": "H",
+          "dur": "D",
           "kind": "outflow"
         }
       ],
-      "note": "Hourly outflow (23) returned no rows on 2026-12-08/09; scheduled release (7) was 783 cfs.",
+      "note": "Hourly outflow (sensor 23) last reported in 1995; daily outflow is current (764 cfs on 2026-12-08). Scheduled release (7) was 783 cfs on 2026-12-09.",
       "stage": {
         "cdec": {
           "num": 6,
@@ -273,14 +276,9 @@
           "num": 7,
           "dur": "E",
           "kind": "scheduled"
-        },
-        {
-          "num": 20,
-          "dur": "H",
-          "kind": "flow"
         }
       ],
-      "note": "Flow sensor (20) returned no rows on 2026-12-08/09; last scheduled release 25 cfs (2026-12-03). County as CDEC lists it.",
+      "note": "Scheduled release only (25 cfs, 2026-12-03). The flow sensor (20) stopped in 2018 and the river stage sensor in 2012; reservoir elevation is current. County as CDEC lists it.",
       "stage": {
         "cdec": {
           "num": 6,
@@ -415,7 +413,7 @@
           "kind": "scheduled"
         }
       ],
-      "note": "Sensor 85 (299 cfs) matches Clear Creek near Igo (302) on 2026-12-09, so it is treated as the release to Clear Creek. Sensor 23 (550) is larger, likely including water sent to Keswick through the Spring Creek tunnel. [VERIFY]",
+      "note": "Sensor 85 is the release to Clear Creek: over 2026-11-09 to 12-09 its daily average was 297 cfs against 315 at Clear Creek near Igo. Sensor 23 (579 cfs average) is larger because it includes water sent to Keswick through the Spring Creek tunnel.",
       "stage": {
         "cdec": {
           "num": 6,
@@ -500,7 +498,7 @@
           "kind": "flow"
         }
       ],
-      "note": "Below Coleman hatchery reach. [VERIFY exact location]",
+      "note": "Battle Creek near Cottonwood, below the Coleman Fish Hatchery (location from NOAA gauge COTC1).",
       "stage": {
         "nws": "COTC1",
         "cdec": {
@@ -846,7 +844,14 @@
           "kind": "outflow"
         }
       ],
-      "note": "North Fork Cache Creek. Daily outflow only. Clear Lake also feeds Cache Creek and is not listed yet. [VERIFY]"
+      "note": "North Fork Cache Creek. Daily outflow only. Clear Lake also feeds Cache Creek and is not listed yet. [VERIFY]",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "D",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "RUM",
@@ -924,7 +929,7 @@
           "kind": "outflow"
         }
       ],
-      "note": "Daily outflow returned only placeholders on 2026-12-02 to 12-09. [VERIFY]",
+      "note": "Daily outflow reports intermittently (5 of 16 days in late 2026-11 to 12-09; 90 cfs). Reservoir elevation is current.",
       "stage": {
         "cdec": {
           "num": 6,
@@ -952,7 +957,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Read from USGS: CDEC returned only placeholders while USGS showed 100 cfs on 2026-12-09."
+      "note": "Read from USGS: CDEC returned only placeholders while USGS showed 100 cfs on 2026-12-09.",
+      "stage": {
+        "usgs": "00065"
+      }
     },
     {
       "id": "PTF",
@@ -1057,7 +1065,14 @@
           "kind": "scheduled"
         }
       ],
-      "note": "Daily outflow only. No real-time gauge below the dam was found on CDEC or USGS."
+      "note": "Daily outflow only. No real-time gauge below the dam was found on CDEC or USGS.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "D",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "NHG",
@@ -1167,7 +1182,14 @@
           "kind": "outflow"
         }
       ],
-      "note": "Daily outflow (245 cfs on 2026-12-08) matches Orange Blossom Bridge (242), so it is treated as the river release. Goodwin Dam below diverts to canals; its sensor 85 read 0. [VERIFY]"
+      "note": "Daily outflow is the Stanislaus release: over 2026-11-09 to 12-09 it averaged 286 cfs against 306 at Orange Blossom Bridge. Sensor 85 reads 0. Goodwin Dam below diverts to canals.",
+      "stage": {
+        "cdec": {
+          "num": 6,
+          "dur": "D",
+          "kind": "elevation"
+        }
+      }
     },
     {
       "id": "OBB",
@@ -1196,7 +1218,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "positionSource": "NOAA OBBC1 (CDEC position is wrong)"
     },
     {
       "id": "RIP",
@@ -1453,7 +1476,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "reach": "Upper"
     },
     {
       "id": "WLK",
@@ -1483,7 +1507,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "reach": "Lower"
     },
     {
       "id": "VON",
@@ -1513,7 +1538,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "reach": "Lower"
     },
     {
       "id": "FPT",
@@ -1543,7 +1569,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "reach": "Lower"
     },
     {
       "id": "FSB",
@@ -1779,7 +1806,8 @@
         }
       },
       "note": "Level only, on the river side of the Butte Slough outfall gates. Shown on the Butte Slough chart only, to keep the Sacramento chart within 9 lines.",
-      "linkOnly": true
+      "linkOnly": true,
+      "reach": "Lower"
     },
     {
       "id": "MPS",
@@ -2018,7 +2046,8 @@
         }
       },
       "note": "Level only, river side of the Colusa Basin Drain outfall gates. Shown on the Colusa Basin Drain chart only, to keep the Sacramento chart within 9 lines.",
-      "linkOnly": true
+      "linkOnly": true,
+      "reach": "Lower"
     },
     {
       "id": "MLW",
@@ -2048,7 +2077,8 @@
         }
       },
       "linkOnly": true,
-      "note": "Weir crest 76.2 ft, which NWS uses as its action stage: above it the weir spills east into the Butte Basin. 74 ft on 2026-12-09. Spill flow (sensor 20) reads placeholders when not spilling (unconfirmed meaning), shown as unavail."
+      "note": "Weir crest 76.2 ft, which NWS uses as its action stage: above it the weir spills east into the Butte Basin. 74 ft on 2026-12-09. Spill flow (sensor 20) reads placeholders when not spilling (unconfirmed meaning), shown as unavail.",
+      "reach": "Upper"
     },
     {
       "id": "CLW",
@@ -2078,7 +2108,8 @@
         }
       },
       "linkOnly": true,
-      "note": "Weir crest 60.9 ft (NWS action stage): above it the weir spills east into the Butte Basin. Level has read exactly 59.5 ft for 30 days (2026-11-10 to 12-09) on both NOAA and CDEC, which looks like the gauge's lowest reading: the river is below it. Spill flow reads placeholders when not spilling, shown as unavail."
+      "note": "Weir crest 60.9 ft (NWS action stage): above it the weir spills east into the Butte Basin. Level has read exactly 59.5 ft for 30 days (2026-11-10 to 12-09) on both NOAA and CDEC, which looks like the gauge's lowest reading: the river is below it. Spill flow reads placeholders when not spilling, shown as unavail.",
+      "reach": "Upper"
     },
     {
       "id": "TIS",
@@ -2108,7 +2139,8 @@
         }
       },
       "linkOnly": true,
-      "note": "Weir crest 44.1 ft (NWS action stage): above it the weir spills through the Tisdale Bypass into the Sutter Bypass. 42.98 ft on 2026-12-09. CDEC's level here has gaps, so level comes from NOAA. Spill flow reads placeholders when not spilling, shown as unavail."
+      "note": "Weir crest 44.1 ft (NWS action stage): above it the weir spills through the Tisdale Bypass into the Sutter Bypass. 42.98 ft on 2026-12-09. CDEC's level here has gaps, so level comes from NOAA. Spill flow reads placeholders when not spilling, shown as unavail.",
+      "reach": "Lower"
     },
     {
       "id": "FRE",
@@ -2138,7 +2170,8 @@
         }
       },
       "linkOnly": true,
-      "note": "Weir crest 32.0 ft (NWS action stage): above it the river spills west into the Yolo Bypass. 13.57 ft on 2026-12-09, about 18 ft below the crest. Spill flow reads placeholders when not spilling (unconfirmed meaning), shown as unavail."
+      "note": "Weir crest 32.0 ft (NWS action stage): above it the river spills west into the Yolo Bypass. 13.57 ft on 2026-12-09, about 18 ft below the crest. Spill flow reads placeholders when not spilling (unconfirmed meaning), shown as unavail.",
+      "reach": "Lower"
     },
     {
       "id": "FWB",
@@ -2218,24 +2251,225 @@
         }
       },
       "note": "Lower bypass, below Putah Creek. Tidal: flow runs both ways and goes negative (−43 cfs on 2026-12-09), so compare daily averages."
+    },
+    {
+      "id": "BND",
+      "source": "cdec",
+      "name": "Sacramento River above Bend Bridge near Red Bluff",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 40.288486,
+      "lng": -122.186661,
+      "operator": "US Geological Survey/US Bureau of Reclamation",
+      "role": "river",
+      "order": 40,
+      "usgs": "11377100",
+      "reach": "Upper",
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "nws": "BDBC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "HMC",
+      "source": "cdec",
+      "name": "Sacramento River at Hamilton City",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "GLENN",
+      "lat": 39.750923,
+      "lng": -121.997879,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 42,
+      "reach": "Upper",
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "nws": "HAMC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "ORD",
+      "source": "cdec",
+      "name": "Sacramento River at Ord Ferry",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "GLENN",
+      "lat": 39.628132,
+      "lng": -121.993179,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 43,
+      "reach": "Upper",
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "nws": "ORFC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "BTC",
+      "source": "cdec",
+      "name": "Sacramento River at Butte City",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "GLENN",
+      "lat": 39.45784,
+      "lng": -121.994164,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 44,
+      "reach": "Upper",
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "nws": "BTCC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      }
+    },
+    {
+      "id": "IST",
+      "source": "cdec",
+      "name": "Sacramento River at I Street Bridge",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SACRAMENTO",
+      "lat": 38.588673,
+      "lng": -121.504967,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "river",
+      "order": 75,
+      "reach": "Lower",
+      "sensors": [],
+      "stage": {
+        "nws": "SACC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only, at Sacramento below the American River confluence."
+    },
+    {
+      "id": "SSW",
+      "source": "cdec",
+      "name": "Sacramento River above the Sacramento Weir",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "YOLO",
+      "lat": 38.60805,
+      "lng": -121.5593,
+      "operator": "CA Dept of Water Resources/North Central Region Office",
+      "role": "weir",
+      "order": 74,
+      "reach": "Lower",
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "linkOnly": true,
+      "note": "Level only. The Sacramento Weir (West Sacramento) is gated: DWR opens it in floods to send water through the Sacramento Bypass into the Yolo Bypass. No crest or flood stage is published for this gauge."
+    },
+    {
+      "id": "TOE",
+      "source": "cdec",
+      "name": "Toe Drain at Liberty Island near Courtland",
+      "river": "Yolo Bypass",
+      "basin": "SACRAMENTO RIVER",
+      "county": "YOLO",
+      "lat": 38.349167,
+      "lng": -121.644722,
+      "operator": "US Bureau of Reclamation",
+      "role": "bypass",
+      "order": 40,
+      "sensors": [
+        {
+          "num": 327,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "note": "Lower end of the bypass. Charted flow is CDEC's tidally filtered discharge (sensor 327, 104 cfs on 2026-12-09); the raw flow swings with the tide (1,265 cfs at one reading). Also reports water temperature."
+    },
+    {
+      "id": "CKL",
+      "source": "cdec",
+      "name": "Clear Lake at Lakeport",
+      "river": "Cache Creek",
+      "basin": "CACHE CREEK",
+      "county": "LAKE",
+      "lat": 39.039,
+      "lng": -122.912,
+      "operator": "US Geological Survey",
+      "role": "reservoir",
+      "order": 5,
+      "sensors": [],
+      "stage": {
+        "nws": "CLKC1",
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only (Rumsey gauge). Clear Lake drains to Cache Creek through Cache Creek Dam."
     }
   ],
   "rivers": {
-    "Sacramento River": {
-      "inflows": [
-        {
-          "river": "Feather River",
-          "station": "FSB",
-          "after": "WLK"
-        },
-        {
-          "river": "American River",
-          "station": "AFO",
-          "after": "VON"
-        }
-      ],
-      "note": "Many creeks, sloughs, bypasses and drains also join the Sacramento; only the Feather and American are drawn here."
-    },
     "Feather River": {
       "inflows": [
         {
@@ -2369,7 +2603,7 @@
           "label": "Joins the Sacramento (through Sacramento Slough, near Verona): Sacramento River at Verona"
         }
       ],
-      "note": "The bypass has east and west borrow channels; only Willow Slough is stated to be on the west one. Longbridge and the RD 1500 pump returned no data on 2026-12-09. Where the bypass drains to the Sacramento at Karnak there is no live gauge: CDEC's Sacramento Slough near Karnak (SSK) stopped in 2014 (level) and 2012 (flow), and USGS 11391100 at the same spot in 2004. Verona, just downstream, includes the slough's flow. In floods the bypass also carries Sacramento River water from the Moulton, Colusa and Tisdale weirs."
+      "note": "The bypass has east and west borrow channels; only Willow Slough is stated to be on the west one. Longbridge's gauge has not worked properly since 2017 and the RD 1500 pump station was shut down in 2017 for lack of funding (CDEC station notes). Where the bypass drains to the Sacramento at Karnak there is no live gauge: CDEC's Sacramento Slough near Karnak (SSK) stopped in 2014 (level) and 2012 (flow), and USGS 11391100 at the same spot in 2004. Verona, just downstream, includes the slough's flow. In floods the bypass also carries Sacramento River water from the Moulton, Colusa and Tisdale weirs."
     },
     "Colusa Basin Drain": {
       "joins": [
@@ -2406,12 +2640,18 @@
           "after": "FWB"
         },
         {
+          "river": "Sacramento River",
+          "station": "SSW",
+          "after": "YBY",
+          "label": "Sacramento Weir (gated) opens to the bypass: Sacramento River above the Sacramento Weir"
+        },
+        {
           "river": "Putah Creek",
           "station": "PTF",
           "after": "YBY"
         }
       ],
-      "note": "The bypass takes Sacramento River flood water over the Fremont Weir (and the Big Notch gate below its crest), plus the Colusa Basin Drain through the Knights Landing Ridge Cut, Cache Creek and Putah Creek. It drains to the Delta through Cache Slough near Rio Vista, which is not drawn here. Lisbon is tidal."
+      "note": "The bypass takes Sacramento River flood water over the Fremont Weir (and the Big Notch gate below its crest) and through the Sacramento Weir when DWR opens it, plus the Colusa Basin Drain through the Knights Landing Ridge Cut, Cache Creek and Putah Creek. The Toe Drain carries it past Liberty Island toward Cache Slough and the Delta near Rio Vista. Lisbon and the Toe Drain are tidal."
     },
     "Cache Creek": {
       "joins": [
@@ -2429,6 +2669,37 @@
           "label": "Joins the Yolo Bypass (below Woodland): Yolo Bypass at Lisbon"
         }
       ]
+    },
+    "Lower Sacramento River": {
+      "inflows": [
+        {
+          "river": "Upper Sacramento River",
+          "station": "COL",
+          "after": null,
+          "label": "From the Upper Sacramento: Sacramento River at Colusa"
+        },
+        {
+          "river": "Feather River",
+          "station": "FSB",
+          "after": "WLK"
+        },
+        {
+          "river": "American River",
+          "station": "AFO",
+          "after": "VON"
+        }
+      ],
+      "note": "Colusa to Freeport. Many creeks, sloughs, bypasses and drains also join; only the Feather and American are drawn as tributaries here. The weirs, Butte Slough, Colusa Basin Drain and the bypasses have their own charts. Freeport is tidal."
+    },
+    "Upper Sacramento River": {
+      "joins": [
+        {
+          "river": "Lower Sacramento River",
+          "station": "WLK",
+          "label": "Continues as the Lower Sacramento: Sacramento River below Wilkins Slough"
+        }
+      ],
+      "note": "Shasta to Colusa. Vina Bridge and the tributary creeks (Clear, Cow, Battle, Cottonwood, Mill, Deer and others) are left off to stay within 9 lines; each creek has its own chart."
     }
   }
 }

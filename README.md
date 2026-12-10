@@ -2,7 +2,9 @@
 
 River levels and flows in Northern California, focused on the anadromous rivers that drain to the Delta. Data from DWR's CDEC, USGS and NOAA's National Water Prediction Service. Sibling of `tides` (https://tides.danefrazier.com).
 
-**Status:** early build. Pick a county and a waterway and the page shows the river level at each station (with NWS flood stages and forecast where NOAA has them), then charts measured flow at every station on it, upstream to downstream, with tributaries where they join and the river below the confluence (for example the Feather from Oroville to the Sacramento at Verona). Choosing a county narrows the waterway list and the level cards to that county. 80 stations on 28 Northern California anadromous rivers and streams that drain to the Delta. Data come from CDEC, USGS and NOAA's National Water Prediction Service (levels, flood stages, forecasts; readable from the browser, so it works on the deployed site too). **On localhost** the dev server forwards CDEC requests; **on the deployed site** CDEC stations show USGS readings where the station has a USGS gauge, otherwise unavail, until the data service is built. See [SPEC.md](SPEC.md).
+**Status:** early build. Pick a county and a waterway and the page shows the river level at each station (with NWS flood stages and forecast where NOAA has them), then charts measured flow at every station on it, upstream to downstream, with tributaries where they join and where the water goes next (for example the Feather from Oroville to the Sacramento at Verona, or Butte Creek through Butte Slough and the Sutter Bypass). Choosing a county narrows the waterway list and the level cards to that county. 88 stations on 29 waterways (the Sacramento is split into Upper and Lower), including the weirs and the Sutter and Yolo bypasses.
+
+Sources: NOAA (levels, flood stages, forecasts) and USGS (Water Data API) are read from the browser, so they work on the deployed site. CDEC cannot be read from a browser: **on localhost** the dev server forwards CDEC requests; **on the deployed site** CDEC readings need the data service (`service/`), which is built and tested but **not yet deployed** (see TODO.md). See [SPEC.md](SPEC.md).
 
 ## Run it
 
@@ -10,9 +12,19 @@ Requires Node 26.
 
 ```sh
 npm install
-npm run dev        # local dev server
-npm test           # unit tests (Vitest)
-npm run test:all   # tests, then a production build
+npm run dev              # local dev server (forwards CDEC on localhost)
+npm test                 # unit tests (Vitest)
+npm run test:e2e         # browser tests (needs Google Chrome)
+npm run test:all         # unit and browser tests, then a production build
+npm run test:live        # live check of CDEC, NOAA, USGS (network)
+npm run stations:check   # compare stations.json with CDEC
+```
+
+Data service (in `service/`, see [service/README.md](service/README.md)):
+
+```sh
+cd service && npm install
+node job/local-run.js /some/folder   # run the hourly job against live CDEC, no AWS
 ```
 
 ## Documents

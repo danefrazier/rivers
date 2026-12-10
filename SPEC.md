@@ -88,6 +88,16 @@ CDEC's `MLW`, `CLW` and `TIS` spill-flow sensors read only placeholders for 2026
 
 Added: `FRE` Sacramento River at Fremont Weir (CDEC level and spill flow; NOAA `FMWC1`, action stage 32 ft = crest 32.0 ft; 13.57 ft on 2026-12-09, about 18 ft below), and a **Yolo Bypass** waterway: `FWB` Big Notch fish passage gate (flow only, event data; 0 cfs, closed), `YBY` near Woodland (flow 35 cfs, level 10.08 ft; USGS 11453000; no NOAA gauge), `LIS` at Lisbon (level, NOAA `LSBC1`; flow is tidal and goes negative, −43 cfs). Inflows drawn: Fremont Weir, the Knights Landing Ridge Cut (Colusa Basin Drain), Cache Creek, Putah Creek. Cache Creek, Putah Creek and the Colusa Basin Drain now end at the bypass. Where the bypass reaches the Delta (Cache Slough near Rio Vista) is not drawn.
 
+### Finishing the to-do list (2026-12-09)
+
+- **Ward's Landing** is Ward's Boat Landing, 2701 Butte Slough Road, Colusa (39.1945, -121.9383 in a state oil-spill response plan), about 150 m from the Butte Slough outfall gauges `BSO`/`SBS`.
+- **Sacramento split** into Upper (Shasta to Colusa; adds Bend Bridge `BND`, Hamilton City `HMC`, Ord Ferry `ORD`, Butte City `BTC`, all with NOAA gauges) and Lower (Colusa to Freeport; adds I Street `IST`, NOAA `SACC1`) (owner).
+- **Yolo Bypass:** Sacramento Weir `SSW` (gated; level only) and the Toe Drain at Liberty Island `TOE` (CDEC sensor 327 = tidally filtered flow, 104 cfs; raw flow is tidal). Cache Slough at Liberty Island `LIB` ended 2025-12-31; Ryer Island `RYI` and Upper Cache Slough `UCS` returned nothing; Liberty Island `LIY` stage ended 2007.
+- **Clear Lake** at Lakeport `CKL` (NOAA `CLKC1`) on the Cache Creek chart. Reservoir levels (sensor 6, daily) for Indian Valley, Camanche, Tulloch; Putah Creek level from USGS gage height.
+- **Corrections:** Englebright hourly outflow existed only in 1995 (daily used); Camp Far West flow ended 2018 and stage 2012; Longbridge gauge faulty since 2017; Knights Landing gate openings are not a published sensor.
+- **Releases confirmed over 30 days:** Whiskeytown 85 ≈ Clear Creek near Igo; Tulloch daily outflow ≈ Orange Blossom Bridge.
+- **Data service** built (`service/`); not deployed.
+
 ### River level (owner, 2026-12-09)
 
 A level chart before the flow chart (examples: Sacramento at Colusa, Feather at Boyd's Landing 27.12 ft). Checked 2026-12-09:
@@ -136,26 +146,26 @@ The main source. Most Sacramento Valley weirs and bypasses are DWR's, and so is 
 | `FWB` | Fremont Weir Big Notch fish passage gate | flow, event duration only; relevant to anadromous fish |
 | `YBY` | Yolo Bypass near Woodland | about 33 cfs on 2026-12-09 |
 | `LIS` | Yolo Bypass at Lisbon | stage only |
-| `SBP` | Sutter Bypass at RD 1500 Pump | returned nothing for stage or flow in 3 days; sensors unknown **[VERIFY]** |
+| `SBP` | Sutter Bypass at RD 1500 Pump | shut down 2017-12-01 for lack of funding (CDEC station note) |
 | `VON`, `FPT` | Sacramento River at Verona, at Freeport | flow, about 9,500 and 13,500 cfs on 2026-12-09 |
 | `CDR` | Colusa Basin Drain near Hwy 20 | 349 cfs. (This row first said `CBD`; corrected 2026-12-09: CDEC's `CBD` is Cherry Creek in Tuolumne County.) |
 
-  The Sacramento Weir (West Sacramento) was **not** found **[VERIFY under another name or operator]**.
+  The Sacramento Weir: found 2026-12-09 as `SSW` "Sacramento R above Sacramento Weir" (level only, 15 minute); now on the Yolo Bypass chart.
 - **No CORS.** A browser on another site cannot read any of this. See Architecture.
 
 ### USGS
 
-- `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=<ids>&parameterCd=00060&period=P3D` (flow); parameter `00065` is gage height. **Sends CORS headers**, so the browser can call it. Readings every 15 minutes. A missing value is `-999999`. Sites with no recent readings are left out of the answer.
+- **Legacy service, no longer used:** `waterservices.usgs.gov/nwis/iv` is throttled from 2026-11-16 (2-second delay per request, rising to 60 seconds) and **shut down on 2027-02-22** (USGS Water Data blog). The app now uses the **Water Data API**: `https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-<site>,…&parameter_code=00060,00065&datetime=<start>/<end>` (GeoJSON; values are strings, missing is `null`; paging by `next` links; `Access-Control-Allow-Origin: *`, checked 2026-12-09). An API key is recommended beyond a few requests per hour.
 - Real-time sites in the Sacramento Valley found so far: Sacramento River at Colusa `11389500`, below Wilkins Slough `11390500`, at Verona `11425500`, at Freeport `11447650`; Yolo Bypass near Woodland `11453000`; Cache Creek at Yolo `11452500`; Cosumnes at Michigan Bar `11335000`; San Joaquin near Vernalis `11303500`; South Mokelumne at New Hope Bridge `11336680` (listed but no readings on 2026-12-09).
 - USGS has **no** real-time gauges on the weirs or the Sutter and Tisdale bypasses.
 - Delta channels are tidal, so flow swings both ways with the tide; use averages (tides project shows 24 hour averages).
 
 ### Not yet looked at
 
-- NOAA's California Nevada River Forecast Center publishes river forecasts and flood stages **[VERIFY coverage, format, browser access]**. Forecasts and flood stage lines would make the app far more useful than current flow alone.
+- NOAA river forecasts and flood stages: done, through the National Water Prediction Service API (see River level). Forecasts and flood stage lines would make the app far more useful than current flow alone.
 - Water temperature and fish counts (for the anadromous angle) **[VERIFY sources]**.
 
-## Architecture (proposal)
+## Architecture (built 2026-12-09; data service not yet deployed, see `service/README.md`)
 
 - Static React + Vite front end, like tides (Bootstrap 5.3.9 CSS only, SVG charts, Vitest, Playwright tests, Amplify hosting from `main`).
 - A **small AWS backend is needed because of CDEC's missing CORS header.** Preferred design: a **scheduled function** fetches the selected CDEC stations every hour or so and writes JSON files to S3 behind CloudFront; the browser reads those static files. This avoids a live proxy, keeps load on DWR low (one fetch for all visitors), allows a short history, and has nothing for an attacker to steer. Alternative: a function behind a URL that proxies CDEC live.
@@ -184,14 +194,14 @@ The owner will note differences during a flood or large rain event, when the Yol
 
 Station (as built in `src/data/stations.json`; DOCUMENTATION.md has the details): `id`, `source` (`cdec` or `usgs`), optional `usgs` site number, `name`, `river` (the river or stream itself), `basin` (CDEC's), `county`, `lat`, `lng`, `operator`, `role` (reservoir, river, weir, bypass, diversion, fish gate), `order` (downstream position within the river), `sensors` for flow (`num`, `dur`, `kind`: flow, outflow, inflow, release, scheduled; empty for a level-only station), `stage` (`nws` NOAA gauge ID and/or `cdec` sensor), optional pinned chart `color`, `note`. Waterway links: `rivers.<name>.inflows` and `.joins`.
 Reading: `t` (epoch ms), `v` (number or `null` for unavail), `kind`, and `sensor` for CDEC.
-Times are Pacific for display; store epoch milliseconds. CDEC dates have no zone. On 2026-12-09 CDEC's 12:45 reading at Fair Oaks (`AFO`) matched USGS's 12:45 -08:00, so CDEC uses Pacific time in winter. Whether summer dates are daylight time or standard time is still **[VERIFY]**; CDEC's August event data was too sparse to compare.
+Times are Pacific for display; store epoch milliseconds. CDEC dates have no zone. **Confirmed 2026-12-09: CDEC is Pacific Standard Time all year (UTC-8), with no daylight saving.** Winter: CDEC's 12:45 reading at Fair Oaks matched USGS's 12:45 -08:00. Summer: over 2026-07-08 to 07-15, hour-to-hour flow changes at Keswick (`KWK`) matched USGS 11370500 only at UTC-8 (correlation 0.987; UTC-7 gave -0.37). The parser had assumed daylight time in summer; fixed.
 
 ## Tests and documents (same rules as tides)
 
 - Unit tests for parsing (placeholders, missing, event vs hourly), grouping, time handling.
 - Browser tests with CDEC and USGS faked; a live check that the real services still behave as assumed.
 - Documents kept current before every commit: README, DOCUMENTATION, TESTING (with a hands-on checklist from a user's view), SECURITY, TODO, CLAUDE.md. Then ask "Commit and push?".
-- Security notes: what each outside service sees (IP address and what is asked for), terms of use for each data source **[VERIFY CDEC and DWR terms]**, no secrets in the repository.
+- Security notes: what each outside service sees (IP address and what is asked for), terms of use for each data source (NWS and USGS read 2026-12-09, see SECURITY.md; DWR's page refused automated reading, the owner reads it), no secrets in the repository.
 
 ## Out of scope for now
 
@@ -205,7 +215,6 @@ Times are Pacific for display; store epoch milliseconds. CDEC dates have no zone
 
 ## Next steps
 
-1. Owner answers the remaining questions at the top.
-2. Build the data service (scheduled job, see Architecture) so the deployed site shows CDEC stations; check CDEC, USGS and NOAA terms of use first.
-3. Weir and bypass view; find the Sacramento Weir and the Sutter Bypass station's sensors.
-4. Browser tests and a live check of the three services.
+1. Owner confirms the AWS account and reads DWR's Conditions of Use; then deploy the data service (built and tested in `service/`).
+2. Owner answers the remaining questions at the top.
+3. Move `tides` off the legacy USGS service before 2027-02-22.

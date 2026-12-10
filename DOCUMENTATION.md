@@ -7,7 +7,9 @@
 | `index.html`, `src/main.jsx` | Entry point; loads Bootstrap 5.3.9 CSS (no Bootstrap JS) |
 | `src/App.jsx` | The page: county and waterway pickers, date range, chart and table |
 | `src/components/StagePanels.jsx` | River level: one small chart per station, own scale, flood stage lines, NWS forecast, buttons to hide or show each |
-| `src/lib/stage.js` | Where each station's level comes from (NOAA, else CDEC) and loading it |
+| `src/lib/stage.js` | Where each station's level comes from (NOAA, USGS, the data service or CDEC) and loading it |
+| `src/lib/usgs.js` | USGS Water Data API (`api.waterdata.usgs.gov`, continuous readings): URL, paging, parsing |
+| `src/lib/dataService.js` | Reading the data service's files (`VITE_DATA_SERVICE`) and its status |
 | `src/components/FlowChart.jsx` | SVG flow chart: one line per station, hover readout, legend that hides or shows lines |
 | `src/components/FlowTable.jsx` | Table beside the chart: latest, low, average, high, source; unavail with the reason |
 | `src/components/chartUtil.js` | Chart width and time ticks (from tides) |
@@ -15,9 +17,13 @@
 | `src/lib/waterway.js` | Which stations a waterway's chart shows, and loading their readings |
 | `src/styles.css` | Chart styles and the series palette |
 | `src/data/stations.json` | Hand-picked stations, checked on CDEC (date in its `checked` field) |
-| `src/lib/stations.js` | Grouping by river and county; the CDEC requests a fetch job needs |
-| `src/lib/readings.js` | Parses CDEC and USGS answers into one reading shape |
-| `src/lib/*.test.js` | Unit tests |
+| `src/lib/stations.js` | Grouping by waterway (`waterwayOf`: river, or Upper/Lower reach) and county; CDEC request helpers |
+| `src/lib/readings.js` | Parses CDEC answers (Pacific Standard Time all year) into the reading shape |
+| `src/lib/*.test.js`, `service/job/*.test.js` | Unit tests (Vitest) |
+| `e2e/app.e2e.js` | Browser tests in real Chrome, all services faked |
+| `e2e/live.js` | Live check of CDEC, NOAA, USGS and the data service |
+| `scripts/check-stations.js` | Compares `stations.json` with CDEC's station pages (read-only) |
+| `service/` | The data service: hourly job (`job/`) and CDK stack (`infra/`); see `service/README.md` |
 | `customHttp.yml` | Response headers for AWS Amplify (CSP and others) |
 | `vite.config.js` | Vite with the React plugin, and the localhost-only CDEC forwarder |
 
@@ -42,7 +48,8 @@ To add a station: look it up on `https://cdec.water.ca.gov/dynamicapp/staMeta?st
 - **Chart lines,** upstream to downstream (`waterwayLines()` in `waterway.js`): the waterway's own stations (solid), each tributary where it joins (dashed, from `rivers.<name>.inflows` in `stations.json`, placed after the station named in `after`, or at the top when `after` is `null`), and the station(s) where the waterway's water goes next (dotted, from `rivers.<name>.joins`, one link or a list; Butte Slough has two exits). Inflows and joins may carry their own `label`. A river-level `note` explains what is not drawn, such as ungauged sloughs.
 - **Linked waterways:** a long path is split into waterways that link to each other, so each chart stays within 9 lines and every station stays filed under its real channel. Butte Creek → Butte Slough (→ outfall gates to the Sacramento, or →) Sutter Bypass → Sacramento at Verona.
 - **`linkOnly` stations** appear only on charts that link to them, not on their own river's chart (Sacramento River at Butte Slough, `SBS`, shows on the Butte Slough chart as the river side of the outfall gates; Sacramento River at Knights Landing, `KNL`, on the Colusa Basin Drain chart; the Moulton and Colusa weirs on the Butte Slough chart, Tisdale Weir on the Sutter Bypass chart and the Fremont Weir on the Yolo Bypass chart, as the weirs that spill into them).
-- **Bypass system:** Sacramento River → Moulton and Colusa weirs → Butte Basin → Butte Slough → Sutter Bypass (+ Tisdale Weir) → Sacramento at Verona; and Sacramento River → Fremont Weir and Big Notch gate → Yolo Bypass (+ Colusa Basin Drain through the Knights Landing Ridge Cut, Cache Creek, Putah Creek) → Lisbon (tidal) → Delta. Cache Creek, Putah Creek and the Colusa Basin Drain charts end at the Yolo Bypass.
+- **The Sacramento is two charts** (owner, 2026-12-09): **Upper Sacramento River** (Shasta, Keswick, Bend Bridge, Hamilton City, Ord Ferry, Butte City, Colusa, then continuing below Wilkins Slough) and **Lower Sacramento River** (from Colusa: Wilkins Slough, Feather joins, Verona, American joins, I Street, Freeport). Stations carry `reach: "Upper"` or `"Lower"`; `waterwayOf()` names the chart; `river` stays "Sacramento River". Vina Bridge and the upper tributary creeks are left off the Upper chart (9-line limit); each creek has its own chart.
+- **Bypass system:** Sacramento River → Moulton and Colusa weirs → Butte Basin → Butte Slough → Sutter Bypass (+ Tisdale Weir) → Sacramento at Verona; and Sacramento River → Fremont Weir and Big Notch gate → Yolo Bypass (+ Colusa Basin Drain through the Knights Landing Ridge Cut, Cache Creek, Putah Creek) (+ Sacramento Weir, gated) → Lisbon (tidal) → Toe Drain at Liberty Island (tidally filtered flow) → Delta. Cache Creek, Putah Creek and the Colusa Basin Drain charts end at the Yolo Bypass.
 - **Colors:** 9 palette colors (`COLOR_SLOTS` in `waterway.js`; CSS `--s1` … `--s9` in `styles.css`): blue, orange, aqua, yellow, magenta, green, violet, red, wine. A station can pin one with `"color": "<name>"` in `stations.json` (Colusa is pinned to orange); the rest take the free colors in that order. **At most 9 lines per chart, and no two lines share a color** (a test enforces both). Colors follow the station, not its rank: hiding a line in the legend never repaints the others, and the y axis rescales to what is shown.
 - **Station IDs at the right edge** label every line at its last reading, nudged apart so they never overlap, so lines can be told apart without relying on color.
 - **Adding a color:** check it against all nine in light and dark mode with the palette validator first. On 2026-12-09 chartreuse failed (looks like the yellow and orange to red-green colorblind viewers), blaze orange duplicated the existing orange, and no tenth color (browns, teals) passed.
@@ -64,13 +71,15 @@ NOAA station IDs were matched on 2026-12-09 by position and checked by name; two
 
 ## Where readings come from
 
-`planSources()` decides per station:
+Flow (`planSources()` in `waterway.js`) and level (`planStage()` in `stage.js`) pick a source per station:
 
-1. `source: "usgs"` stations read USGS from the browser.
-2. Other stations read CDEC when a CDEC address is available: on localhost, `/cdec` on the Vite dev server, which forwards to CDEC's one data endpoint (fixed host and path, query string only). `VITE_CDEC_BASE` can point at the future data service.
-3. With no CDEC address (the deployed site today), a CDEC station with a `usgs` number reads USGS flow instead; anything else is unavail, "CDEC data needs the data service, which is not built yet".
+1. **USGS** for `source: "usgs"` stations (and Putah Creek's level, `stage.usgs`): the Water Data API, `api.waterdata.usgs.gov/ogcapi/v1/collections/continuous`, read from the browser (it allows any origin). One request per chart for all USGS sites and parameter codes, following `next` page links. No API key yet: USGS allows only a modest number of keyless requests per hour; a 429 answer shows as "USGS is limiting requests". The legacy `waterservices.usgs.gov` was dropped (shut down 2027-02-22).
+2. **NOAA** for level where a station has `stage.nws` (preferred for level: flood stages and forecast).
+3. **The data service** for CDEC readings when `VITE_DATA_SERVICE` is set at build time: one static file per series, `cdec/<id>-<sensor>-<dur>.json`. A missing file reads as "no data yet", not an error. The page warns when `status.json` is over 3 hours old.
+4. **The localhost forwarder** (`/cdec` on the Vite dev server) for CDEC when there is no data service.
+5. Otherwise a CDEC flow station with a `usgs` number reads USGS flow; anything else is unavail, "CDEC data is not available here (no data service configured)".
 
-`loadWaterway()` makes one CDEC request per duration code and one USGS request per chart, trims to the range, and marks only the stations of a failed source as unavail.
+`loadWaterway()` and `loadStages()` batch requests per source, trim to the range, and mark only the stations of a failed source as unavail.
 
 ## Reading shape
 
@@ -78,23 +87,25 @@ Every source is turned into `{ t, v, kind }`:
 
 - `t`: epoch milliseconds.
 - `v`: a number, or `null` meaning **unavail**. Placeholders are never kept as numbers.
-- `kind`: `flow`, `outflow`, `inflow`, `release`, `scheduled` (all cfs) or `stage` (feet); unknown sensors become `sensor<N>` or `param<code>`.
+- `kind`: `flow`, `outflow`, `inflow`, `release`, `scheduled`, `spill` (all cfs), `stage` or `elevation` (feet); unknown sensors become `sensor<N>` or `param<code>`. Charted flow at the Toe Drain is CDEC sensor 327, tidally filtered discharge.
 - `sensor`: the CDEC sensor number (CDEC readings only), since one dam can report several kinds of flow.
 
 Results are grouped by station ID (CDEC) or site code (USGS) and sorted by time.
 
 ## Sources and quirks handled
 
-**CDEC** (`parseCdec`): rows from `JSONDataServlet`. Placeholders `-9997` (seen 2026-12-09), `-9998` and `-9999` become `null`. Sensors: `1` stage, `7` scheduled release, `20` river flow, `23` reservoir outflow, `76` reservoir inflow, `85` control regulating discharge (release to the river). Dates look like `2026-12-9 0:00` with no zone; `cdecDateToEpoch` treats them as Pacific local time, daylight saving included. Winter readings were confirmed against USGS on 2026-12-09. **[VERIFY]** summer: if CDEC uses Pacific standard time all year, this function must change. Uses `date`, not `obsDate`: for daily values `obsDate` is the next day (when CDEC recorded it), which shifted daily values a day late until 2026-12-09; for hourly and event values the two are equal.
+**CDEC** (`parseCdec`): rows from `JSONDataServlet`. Placeholders `-9997` (seen 2026-12-09), `-9998` and `-9999` become `null`. Sensors: `1` stage, `7` scheduled release, `20` river flow, `23` reservoir outflow, `76` reservoir inflow, `85` control regulating discharge (release to the river). Dates look like `2026-12-9 0:00` with no zone. **They are Pacific Standard Time all year (UTC-8), with no daylight saving**: checked 2026-12-09 against USGS in winter and in July (hour-to-hour flow changes at Keswick matched only at UTC-8, correlation 0.987). Before that fix, summer readings were plotted an hour late. Uses `date`, not `obsDate`: for daily values `obsDate` is the next day (when CDEC recorded it), which shifted daily values a day late until 2026-12-09; for hourly and event values the two are equal.
 
-**USGS** (`parseUsgs`): the `nwis/iv` JSON. Parameter `00060` is flow, `00065` is gage height. The series' `noDataValue` (normally `-999999`) becomes `null`. Times carry their own offset.
+**USGS** (`parseContinuous` in `usgs.js`): GeoJSON features with `monitoring_location_id` (`USGS-<site>`), `parameter_code` (`00060` flow, `00065` gage height), `time` (ISO 8601, UTC), `value` (a string, or `null` = unavail).
+
+**NOAA** (`parseStageflow`, `parseFlood` in `stage.js`): stage in feet, from whichever of `primary`/`secondary` is in feet (at Freeport, FPOC1, `primary` is discharge in kcfs and stage is `secondary`); anything else is refused, not guessed. Values of -999 or below are unavail; flood stages of -9999 are left out.
 
 **Helpers:** `latestValue` returns the newest reading with a value (or `null`); `formatValue` prints `13,505 cfs` or `unavail`.
 
 ## Hosting
 
-AWS Amplify app `d5guxeme731au`, deploying from `main`, with the domain rivers.danefrazier.com being assigned (2026-12-09). `customHttp.yml` sets the response headers.
+AWS Amplify app `d5guxeme731au` (us-west-2), deploying from `main`; rivers.danefrazier.com is AVAILABLE. `customHttp.yml` sets the response headers; its `connect-src` must list the data service's address once deployed.
 
-## Data flow (planned)
+## Data service
 
-The browser cannot call CDEC (no CORS header). Plan: a scheduled AWS job fetches CDEC for an allow-listed set of stations and writes JSON to S3 behind CloudFront; the page reads those files. USGS can be read straight from the browser. See SPEC.md, Architecture.
+Built and tested, **not yet deployed** (2026-12-09; waiting on the owner, see TODO.md). An hourly Lambda copies every CDEC series the app uses (165) to S3, keeping 32 days; CloudFront serves the files to the site only. Details, costs and deploy steps: `service/README.md`.

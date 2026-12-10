@@ -3,6 +3,8 @@ import FlowChart from './components/FlowChart.jsx'
 import FlowTable from './components/FlowTable.jsx'
 import StagePanels from './components/StagePanels.jsx'
 import { loadStages } from './lib/stage.js'
+import { DATA_SERVICE, fetchStatus } from './lib/dataService.js'
+import { formatDay, formatTime } from './lib/time.js'
 import { byCounty, byRiver } from './lib/stations.js'
 import { addDays, daysInRange, today } from './lib/time.js'
 import { assignColors, joinsOf, loadWaterway, RIVERS, waterwayLines } from './lib/waterway.js'
@@ -18,6 +20,8 @@ const PRESETS = [
 // On localhost the Vite dev server forwards /cdec to CDEC (see vite.config.js).
 // The deployed site has no CDEC access until the data service exists.
 const CDEC_BASE = import.meta.env.VITE_CDEC_BASE || (import.meta.env.DEV ? '/cdec' : '')
+// The data service (hourly CDEC files on CloudFront) is used ahead of the localhost forwarder when configured.
+const STALE_MS = 3 * 3600000
 
 const titleCase = (s) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
 const RIVER_LIST = byRiver()
@@ -30,6 +34,13 @@ export default function App() {
   const [start, setStart] = useState(() => addDays(today(), -2))
   const [result, setResult] = useState({})
   const [stages, setStages] = useState({})
+  const [serviceStatus, setServiceStatus] = useState(null)
+  useEffect(() => {
+    if (!DATA_SERVICE) return
+    const controller = new AbortController()
+    fetchStatus(DATA_SERVICE, controller.signal).then((st) => st && setServiceStatus(st), () => {})
+    return () => controller.abort()
+  }, [])
 
   const rivers = useMemo(
     () => (county ? COUNTY_LIST.find((c) => c.county === county).rivers.map((r) => r.river) : RIVER_LIST.map((r) => r.river)),
@@ -57,7 +68,7 @@ export default function App() {
       flowLines.map((l) => l.station),
       start,
       end,
-      { cdecBase: CDEC_BASE, signal: controller.signal },
+      { cdecBase: CDEC_BASE, serviceBase: DATA_SERVICE, signal: controller.signal },
     ).then(
       (data) => setResult({ key, data }),
       (error) => !controller.signal.aborted && setResult({ key, error: error.message }),
@@ -81,7 +92,7 @@ export default function App() {
       levelLines.map((l) => l.station),
       start,
       end,
-      { cdecBase: CDEC_BASE, signal: controller.signal, now },
+      { cdecBase: CDEC_BASE, serviceBase: DATA_SERVICE, signal: controller.signal, now },
     ).then(
       (data) => setStages({ key: stageKey, data, now }),
       (error) => !controller.signal.aborted && setStages({ key: stageKey, error: error.message }),
@@ -185,10 +196,16 @@ export default function App() {
             </div>
 
             {info?.note && <div className="alert alert-light small">{info.note}</div>}
-            {!CDEC_BASE && (
+            {!DATA_SERVICE && !CDEC_BASE && (
               <div className="alert alert-warning small">
-                CDEC readings need the data service, which is not built yet. Stations with a USGS gauge show USGS
-                readings; the rest show unavail.
+                CDEC readings are not available here (no data service configured). Stations with a USGS or NOAA gauge
+                still show; the rest show unavail.
+              </div>
+            )}
+            {serviceStatus && Date.now() - serviceStatus.generated > STALE_MS && (
+              <div className="alert alert-warning small">
+                CDEC readings were last updated {formatDay(serviceStatus.generated)}, {formatTime(serviceStatus.generated)}; the hourly update
+                is late, so recent CDEC values may be missing.
               </div>
             )}
             {rangeError && <div className="alert alert-warning">{rangeError}</div>}

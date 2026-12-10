@@ -51,7 +51,9 @@ describe('planStage', () => {
     expect(planStage(byId('COL'), '')).toMatchObject({ via: 'nws', lid: 'CLUC1' })
     expect(planStage(byId('ORO'), '/cdec')).toMatchObject({ via: 'cdec', num: 6, kind: 'elevation' })
     expect(planStage(byId('ORO'), '').reason).toMatch(/data service/)
-    expect(planStage(byId('CMN'), '/cdec').reason).toMatch(/No level gauge/)
+    expect(planStage(byId('FWB'), '/cdec').reason).toMatch(/No level gauge/)
+    expect(planStage(byId('ORO'), '/cdec', 'https://data.example')).toMatchObject({ via: 'service', num: 6, kind: 'elevation' })
+    expect(planStage(byId('COL'), '/cdec', 'https://data.example').via).toBe('nws') // NOAA still preferred
   })
 })
 
@@ -63,7 +65,15 @@ describe('parsing NOAA', () => {
     expect(r.issued).toBe('2026-12-09T21:00:00Z')
   })
   it('refuses units other than feet', () => {
-    expect(() => parseStageflow({ observed: { primaryUnits: 'm', data: [] } })).toThrow(/not feet/)
+    expect(() => parseStageflow({ observed: { primaryUnits: 'm', secondaryUnits: 'kcfs', data: [] } })).toThrow(/not feet/)
+  })
+  it('uses the secondary value when it is the stage in feet (Freeport: primary is discharge in kcfs)', () => {
+    const r = parseStageflow({
+      observed: { primaryUnits: 'kcfs', secondaryUnits: 'ft', data: [{ validTime: '2026-12-09T23:15:00Z', primary: 3.74, secondary: 101.8 }] },
+      forecast: { primaryUnits: 'kcfs', secondaryUnits: 'ft', data: [{ validTime: '2026-12-14T12:00:00Z', primary: 9.43, secondary: 102.9 }] },
+    })
+    expect(r.observed[0].v).toBe(101.8)
+    expect(r.forecast[0].v).toBe(102.9)
   })
   it('reads flood stages and leaves out unset ones', () => {
     expect(parseFlood(gauge)).toEqual({ action: 63, minor: 70, moderate: 72, major: 73 })
@@ -103,6 +113,22 @@ describe('loadStages', () => {
     expect(oro).toMatchObject({ via: 'cdec', kind: 'elevation', points: [{ v: 737.34 }] })
   })
 
+  it('reads Putah Creek level from USGS gage height, and Camanche from CDEC daily elevation', async () => {
+    expect(planStage(byId('PUT'), '')).toMatchObject({ via: 'usgs', site: '11454000', param: '00065' })
+    expect(planStage(byId('CMN'), '/cdec')).toMatchObject({ via: 'cdec', num: 6, dur: 'D', kind: 'elevation' })
+    vi.stubGlobal('fetch', async (url) =>
+      url.includes('api.waterdata.usgs.gov')
+        ? Response.json({
+            features: [{ properties: { monitoring_location_id: 'USGS-11454000', parameter_code: '00065', time: '2026-12-09T18:00:00+00:00', value: '6.04' } }],
+            links: [],
+          })
+        : Response.json([{ stationId: 'CMN', SENSOR_NUM: 6, date: '2026-12-8 00:00', value: 220.72 }]),
+    )
+    const now = Date.parse('2026-12-09T23:00:00Z')
+    const [put, cmn] = await loadStages([byId('PUT'), byId('CMN')], '2026-12-08', '2026-12-09', { cdecBase: '/cdec', now })
+    expect(put).toMatchObject({ via: 'usgs', points: [{ v: 6.04 }] })
+    expect(cmn).toMatchObject({ via: 'cdec', dur: 'D', points: [{ v: 220.72 }] })
+  })
   it('marks a NOAA failure on that station only', async () => {
     vi.stubGlobal('fetch', async (url) => (url.includes('CLUC1') ? new Response('', { status: 502 }) : Response.json(url.endsWith('/stageflow') ? stageflow : gauge)))
     const now = Date.parse('2026-12-09T23:00:00Z')

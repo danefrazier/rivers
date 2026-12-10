@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { cdecDateToEpoch, formatValue, latestValue, parseCdec, parseUsgs } from './readings.js'
+import { cdecDateToEpoch, formatValue, latestValue, parseCdec } from './readings.js'
+import { parseContinuous } from './usgs.js'
 
 // Shapes copied from live responses on 2026-12-09.
 const cdecRows = [
@@ -9,32 +10,23 @@ const cdecRows = [
   { stationId: 'MLW', durCode: 'H', SENSOR_NUM: 1, sensorType: 'RIV STG', date: '2026-12-9 0:00', obsDate: '2026-12-9 0:00', value: -9998, dataFlag: ' ', units: 'FEET' },
 ]
 
-const usgsJson = {
-  value: {
-    timeSeries: [
-      {
-        sourceInfo: { siteName: 'SACRAMENTO R A FREEPORT CA', siteCode: [{ value: '11447650' }] },
-        variable: { variableCode: [{ value: '00060' }], noDataValue: -999999.0 },
-        values: [
-          {
-            value: [
-              { value: '11600', qualifiers: ['P'], dateTime: '2026-12-09T11:15:00.000-08:00' },
-              { value: '-999999', qualifiers: ['P'], dateTime: '2026-12-09T11:30:00.000-08:00' },
-              { value: '11600', qualifiers: ['P'], dateTime: '2026-12-09T11:00:00.000-08:00' },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-}
+// Shape copied from api.waterdata.usgs.gov/ogcapi/v1/collections/continuous on 2026-12-09.
+const usgsFeatures = [
+  { properties: { monitoring_location_id: 'USGS-11447650', parameter_code: '00060', time: '2026-12-09T19:15:00+00:00', value: '11600' } },
+  { properties: { monitoring_location_id: 'USGS-11447650', parameter_code: '00060', time: '2026-12-09T19:30:00+00:00', value: null } },
+  { properties: { monitoring_location_id: 'USGS-11447650', parameter_code: '00060', time: '2026-12-09T19:00:00+00:00', value: '11600' } },
+]
 
 describe('cdecDateToEpoch', () => {
   it('reads a winter date as Pacific standard time (UTC-8)', () => {
     expect(cdecDateToEpoch('2026-12-9 0:00')).toBe(Date.parse('2026-12-09T08:00:00Z'))
   })
-  it('reads a summer date as Pacific daylight time (UTC-7)', () => {
-    expect(cdecDateToEpoch('2026-07-04 13:30')).toBe(Date.parse('2026-07-04T20:30:00Z'))
+  it('reads a summer date as Pacific standard time too: CDEC does not use daylight saving', () => {
+    expect(cdecDateToEpoch('2026-07-04 13:30')).toBe(Date.parse('2026-07-04T21:30:00Z'))
+  })
+  it('handles the hour daylight saving skips and repeats without gaps or doubles', () => {
+    expect(cdecDateToEpoch('2026-3-8 2:00') - cdecDateToEpoch('2026-3-8 1:00')).toBe(3600000)
+    expect(cdecDateToEpoch('2026-11-1 2:00') - cdecDateToEpoch('2026-11-1 1:00')).toBe(3600000)
   })
   it('returns null for anything it cannot read', () => {
     expect(cdecDateToEpoch('')).toBeNull()
@@ -78,28 +70,9 @@ describe('parseCdec', () => {
   })
 })
 
-describe('parseUsgs', () => {
-  const out = parseUsgs(usgsJson)
-  it('keys by site code, sorted by time, kind from parameter code', () => {
-    expect(out['11447650'].map((r) => r.t)).toEqual([
-      Date.parse('2026-12-09T19:00:00Z'),
-      Date.parse('2026-12-09T19:15:00Z'),
-      Date.parse('2026-12-09T19:30:00Z'),
-    ])
-    expect(out['11447650'][0].kind).toBe('flow')
-  })
-  it('turns -999999 into null', () => {
-    expect(out['11447650'][2].v).toBeNull()
-  })
-  it('tolerates an empty answer', () => {
-    expect(parseUsgs({})).toEqual({})
-    expect(parseUsgs(undefined)).toEqual({})
-  })
-})
-
 describe('latestValue and formatValue', () => {
   it('skips trailing unavail readings', () => {
-    expect(latestValue(parseUsgs(usgsJson)['11447650']).v).toBe(11600)
+    expect(latestValue(parseContinuous(usgsFeatures)['11447650']).v).toBe(11600)
   })
   it('returns null when everything is unavail', () => {
     expect(latestValue(parseCdec(cdecRows).MLW)).toBeNull()

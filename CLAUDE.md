@@ -4,11 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Early build (2026-12-09): 80 stations on 28 rivers and streams in `src/data/stations.json` (tracked by river and county, with how rivers join), and a page that shows river level per station (NOAA, with flood stages and NWS forecast; else CDEC) and charts measured flow along a chosen waterway. On localhost the Vite dev server forwards CDEC (`vite.config.js`); the deployed site has no CDEC access yet, so CDEC stations fall back to USGS or show unavail. Scope: Northern California anadromous waterways that drain to the Delta. Read `SPEC.md` first: it holds the verified facts about CDEC and USGS, the open questions for the owner, and the proposed design. Anything marked **[VERIFY]** there is unchecked. `DOCUMENTATION.md` describes the code; `TODO.md` lists what's next.
+Early build (2026-12-09): 88 stations on 29 waterways in `src/data/stations.json` (tracked by river and county, with how waterways join; the Sacramento is split into Upper and Lower reaches), and a page that shows river level per station (NOAA, with flood stages and NWS forecast; else USGS or CDEC) and charts measured flow along a chosen waterway. CDEC needs the data service (`service/`: hourly Lambda → S3 → CloudFront), which is built and tested but **not deployed**; until then the deployed site shows NOAA and USGS readings only, and localhost forwards CDEC through the Vite dev server. Scope: Northern California anadromous waterways that drain to the Delta. Read `SPEC.md` first: it holds the verified facts about CDEC and USGS, the open questions for the owner, and the proposed design. Anything marked **[VERIFY]** there is unchecked. `DOCUMENTATION.md` describes the code; `TODO.md` lists what's next.
 
 ## Commands
 
-React + Vite, Node 26. `npm run dev`, `npm test` (Vitest), `npm run test:all` (tests then build).
+React + Vite, Node 26. `npm run dev`, `npm test` (Vitest), `npm run test:e2e` (Chrome), `npm run test:all` (unit + browser tests, then build; run before every commit), `npm run test:live`, `npm run stations:check`. Data service: `service/` (its own package; CDK).
+
+Facts that bite: CDEC dates are Pacific Standard Time all year; USGS is read from `api.waterdata.usgs.gov` (the legacy `waterservices.usgs.gov` shuts down 2027-02-22); at most 9 lines per chart (palette).
+
+AWS: the CLI's default credentials are the IAM user `cdfw-led-deploy`. Do not deploy the data service until the owner confirms the account and approves the `cdk diff`.
 
 No sensitive data is kept in this folder (owner confirmed 2026-12-09).
 
@@ -20,7 +24,7 @@ Split out of `~/projects/tides` on 2026-12-09. Tides keeps tides, waves and wate
 
 ## The constraint that shapes it
 
-CDEC (DWR) sends no CORS header, so a browser cannot read it directly. A small AWS backend is needed (preferably a scheduled job that writes JSON to S3 behind CloudFront). USGS, NOAA and Open-Meteo can be called from the browser. Never build an open proxy.
+CDEC (DWR) sends no CORS header, so a browser cannot read it directly. A small AWS backend is needed: the data service in `service/` (a scheduled job that writes JSON to S3 behind CloudFront). USGS, NOAA and Open-Meteo can be called from the browser. Never build an open proxy.
 
 ## Conventions (from tides)
 

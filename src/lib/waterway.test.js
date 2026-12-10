@@ -38,7 +38,7 @@ describe('waterwayLines', () => {
       'joins:KNL',
       'joins:YBY',
     ])
-    expect(waterwayLines('Sacramento River').some((l) => l.station.id === 'KNL')).toBe(false)
+    expect(waterwayLines('Upper Sacramento River').some((l) => l.station.id === 'KNL')).toBe(false)
   })
   it('weirs are link-only and say their crest', () => {
     for (const id of ['MLW', 'CLW', 'TIS']) {
@@ -46,7 +46,8 @@ describe('waterwayLines', () => {
       expect(s).toMatchObject({ role: 'weir', river: 'Sacramento River', linkOnly: true })
       expect(s.note).toMatch(/crest/)
     }
-    expect(waterwayLines('Sacramento River')).toHaveLength(9)
+    expect(waterwayLines('Upper Sacramento River')).toHaveLength(9)
+    expect(waterwayLines('Lower Sacramento River')).toHaveLength(7)
   })
   it('draws the Yolo Bypass from the Fremont Weir to Lisbon, with what feeds it', () => {
     expect(waterwayLines('Yolo Bypass').map((l) => `${l.part}:${l.station.id}`)).toEqual([
@@ -55,8 +56,10 @@ describe('waterwayLines', () => {
       'inflow:RCS',
       'inflow:CCY',
       'main:YBY',
+      'inflow:SSW',
       'inflow:PTF',
       'main:LIS',
+      'main:TOE',
     ])
     expect(waterwayLines('Cache Creek').at(-1)).toMatchObject({ part: 'joins', station: { id: 'YBY' } })
     expect(waterwayLines('Putah Creek').at(-1)).toMatchObject({ part: 'joins', station: { id: 'LIS' } })
@@ -87,8 +90,33 @@ describe('planSources', () => {
   it('without CDEC, falls back to USGS where a station has a USGS number, else unavail with a reason', () => {
     const plans = planSources(stations, '')
     expect(plans.map((p) => p.via)).toEqual([null, 'usgs', 'usgs'])
-    expect(plans[0].reason).toMatch(/not built/)
+    expect(plans[0].reason).toMatch(/no data service/)
     expect(plans[1].site).toBe('11370500')
+  })
+})
+
+describe('planSources with the data service', () => {
+  it('reads CDEC stations from the data service ahead of the localhost forwarder', () => {
+    const plans = planSources(['ORO', 'PUT'].map(byId), '/cdec', 'https://data.example')
+    expect(plans.map((p) => p.via)).toEqual(['service', 'usgs'])
+    expect(plans[0]).toMatchObject({ num: 85, dur: 'H' })
+  })
+  it('loads service files, keeping only readings in the range', async () => {
+    const urls = []
+    vi.stubGlobal('fetch', async (url) => {
+      urls.push(url)
+      return Response.json({ generated: 1, points: [[Date.parse('2026-12-01T12:00:00Z'), 1], [Date.parse('2026-12-09T12:00:00Z'), 1294]] })
+    })
+    const out = await loadWaterway([byId('ORO')], '2026-12-09', '2026-12-09', { serviceBase: 'https://data.example', now: Date.parse('2026-12-10T08:00:00Z') })
+    expect(urls).toEqual(['https://data.example/cdec/ORO-85-H.json'])
+    expect(out.series[0]).toMatchObject({ via: 'service', error: null, points: [{ v: 1294 }] })
+    vi.unstubAllGlobals()
+  })
+  it('treats a missing service file as no data yet, not an error', async () => {
+    vi.stubGlobal('fetch', async () => new Response('', { status: 403 }))
+    const out = await loadWaterway([byId('ORO')], '2026-12-09', '2026-12-09', { serviceBase: 'https://data.example', now: Date.parse('2026-12-10T08:00:00Z') })
+    expect(out.series[0]).toMatchObject({ error: null, points: [] })
+    vi.unstubAllGlobals()
   })
 })
 
@@ -133,15 +161,8 @@ describe('loadWaterway', () => {
         ])
       }
       return Response.json({
-        value: {
-          timeSeries: [
-            {
-              sourceInfo: { siteCode: [{ value: '11454000' }] },
-              variable: { variableCode: [{ value: '00060' }], noDataValue: -999999 },
-              values: [{ value: [{ value: '100', dateTime: '2026-12-09T01:00:00.000-08:00' }] }],
-            },
-          ],
-        },
+        features: [{ properties: { monitoring_location_id: 'USGS-11454000', parameter_code: '00060', time: '2026-12-09T09:00:00+00:00', value: '100' } }],
+        links: [],
       })
     })
     const out = await loadWaterway(['ORO', 'GRL', 'PUT'].map(byId), '2026-12-09', '2026-12-09', { cdecBase: '/cdec', now })
@@ -155,7 +176,7 @@ describe('loadWaterway', () => {
   })
 
   it('marks only the failed source unavail', async () => {
-    vi.stubGlobal('fetch', async (url) => (url.startsWith('/cdec') ? new Response('busy', { status: 503 }) : Response.json({ value: { timeSeries: [] } })))
+    vi.stubGlobal('fetch', async (url) => (url.startsWith('/cdec') ? new Response('busy', { status: 503 }) : Response.json({ features: [], links: [] })))
     const out = await loadWaterway(['ORO', 'PUT'].map(byId), '2026-12-09', '2026-12-09', { cdecBase: '/cdec', now })
     expect(out.series[0].error).toMatch(/CDEC answered HTTP 503/)
     expect(out.series[1]).toMatchObject({ error: null, points: [] })
@@ -203,7 +224,7 @@ describe('chart helpers', async () => {
 
 describe('assignColors', () => {
   it('keeps Colusa orange and gives everyone else the free slots in order', () => {
-    const lines = waterwayLines('Sacramento River')
+    const lines = waterwayLines('Upper Sacramento River')
     const colors = assignColors(lines)
     const byStation = Object.fromEntries(lines.map((l, i) => [l.station.id, colors[i]]))
     expect(byStation.COL).toBe(`var(--s${COLOR_SLOTS.indexOf('orange') + 1})`)

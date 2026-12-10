@@ -15,7 +15,7 @@ const WHAT = {
 }
 
 const sourceText = (l) =>
-  l.via === 'cdec' ? `CDEC${l.dur === 'D' ? ', daily' : l.dur === 'E' ? ', 15 min' : ', hourly'}` : l.via === 'usgs' ? 'USGS' : '—'
+  l.via === 'cdec' || l.via === 'service' ? `CDEC${l.dur === 'D' ? ', daily' : l.dur === 'E' ? ', 15 min' : ', hourly'}` : l.via === 'usgs' ? 'USGS' : '—'
 
 export default function FlowTable({ lines, county }) {
   return (

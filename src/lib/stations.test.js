@@ -52,12 +52,16 @@ describe('byRiver', () => {
   const rivers = byRiver()
   it('orders rivers north to south', () => {
     expect(isNonIncreasing(rivers.map((r) => northMost(r.stations)))).toBe(true)
-    expect(rivers[0].river).toBe('Sacramento River')
+    expect(rivers[0].river).toBe('Upper Sacramento River')
   })
   it('orders stations downstream and lists counties', () => {
-    const sac = rivers.find((r) => r.river === 'Sacramento River')
-    expect(sac.stations.map((s) => s.id)).toEqual(['SHA', 'KES', 'KWK', 'MLW', 'CLW', 'COL', 'SBS', 'TIS', 'WLK', 'KNL', 'FRE', 'VON', 'FPT'])
-    expect(sac.counties).toEqual(['SHASTA', 'COLUSA', 'SUTTER', 'YOLO', 'SACRAMENTO'])
+    const upper = rivers.find((r) => r.river === 'Upper Sacramento River')
+    expect(upper.stations.map((s) => s.id)).toEqual(['SHA', 'KES', 'KWK', 'BND', 'HMC', 'ORD', 'BTC', 'MLW', 'CLW', 'COL'])
+    expect(upper.counties).toEqual(['SHASTA', 'TEHAMA', 'GLENN', 'COLUSA'])
+    const lower = rivers.find((r) => r.river === 'Lower Sacramento River')
+    expect(lower.stations.map((s) => s.id)).toEqual(['SBS', 'TIS', 'WLK', 'KNL', 'FRE', 'VON', 'SSW', 'IST', 'FPT'])
+    // The real river stays "Sacramento River" for every station on either reach.
+    for (const s of [...upper.stations, ...lower.stations]) expect(s.river).toBe('Sacramento River')
     expect(rivers.find((r) => r.river === 'Yuba River').counties).toEqual(['NEVADA', 'YUBA'])
     expect(rivers.find((r) => r.river === 'Stanislaus River').stations.map((s) => s.id)).toEqual(['NML', 'TUL', 'OBB', 'RIP'])
   })
@@ -87,7 +91,7 @@ describe('requests', () => {
     const all = reqs.flatMap((r) => r.stations)
     expect(all).toContain('ORO')
     expect(all).not.toContain('PUT')
-    expect(reqs.find((r) => r.dur === 'H').sensors).toEqual([20, 23, 76, 85])
+    expect(reqs.find((r) => r.dur === 'H').sensors).toEqual([20, 23, 76, 85, 327])
   })
   it('lists USGS sites for USGS-sourced stations', () => {
     expect(usgsRequest()).toEqual({ sites: ['11452500', '11454000'], params: ['00060'] })

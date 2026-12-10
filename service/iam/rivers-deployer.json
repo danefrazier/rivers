@@ -1,0 +1,45 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UseCdkBootstrapRoles",
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": "arn:aws:iam::092724598738:role/cdk-hnb659fds-*-092724598738-us-west-2"
+    },
+    {
+      "Sid": "ReadStackOutputs",
+      "Effect": "Allow",
+      "Action": ["cloudformation:DescribeStacks", "cloudformation:DescribeStackEvents"],
+      "Resource": "arn:aws:cloudformation:us-west-2:092724598738:stack/RiversData/*"
+    },
+    {
+      "Sid": "RunJobOnce",
+      "Effect": "Allow",
+      "Action": ["lambda:InvokeFunction", "lambda:GetFunction"],
+      "Resource": "arn:aws:lambda:us-west-2:092724598738:function:RiversData-*"
+    },
+    {
+      "Sid": "ReadJobLogs",
+      "Effect": "Allow",
+      "Action": ["logs:FilterLogEvents", "logs:GetLogEvents", "logs:DescribeLogStreams"],
+      "Resource": "arn:aws:logs:us-west-2:092724598738:log-group:RiversData-*"
+    },
+    {
+      "Sid": "AmplifyRiversApp",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:GetApp",
+        "amplify:GetBranch",
+        "amplify:ListJobs",
+        "amplify:GetJob",
+        "amplify:ListDomainAssociations",
+        "amplify:UpdateBranch"
+      ],
+      "Resource": [
+        "arn:aws:amplify:us-west-2:092724598738:apps/d5guxeme731au",
+        "arn:aws:amplify:us-west-2:092724598738:apps/d5guxeme731au/*"
+      ]
+    }
+  ]
+}

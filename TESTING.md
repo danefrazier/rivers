@@ -3,25 +3,33 @@
 ## Automated
 
 ```sh
-npm test           # Vitest unit tests
-npm run test:all   # unit tests, then production build
+npm test                 # Vitest unit tests (src/ and service/), offline
+npm run test:e2e         # browser tests in real Chrome (needs Google Chrome); data service, NOAA and USGS faked
+npm run test:all         # unit tests, browser tests, then production build: run before every commit
+npm run test:live        # live check of CDEC, NOAA, USGS (and the data service if VITE_DATA_SERVICE is set); uses the network
+npm run stations:check   # compare stations.json with CDEC's station pages (read-only; about a minute)
 ```
+
+On 2026-12-09: 163 unit tests and 7 browser tests pass; the live check passed for CDEC, NOAA and USGS; all 88 stations matched CDEC.
 
 `src/lib/readings.test.js` covers, using response shapes copied from the live services on 2026-12-09:
 
-- CDEC dates read as Pacific time in winter (UTC-8) and summer (UTC-7); unreadable dates give `null`.
+- CDEC dates read as Pacific Standard Time all year (UTC-8, also in summer), with no gap or double at the daylight-saving changes; unreadable dates give `null`.
 - CDEC `-9998`/`-9999` become unavail; sensor 1 is stage, 20 is flow; grouping and sorting by time; empty or bad input.
-- USGS `-999999` becomes unavail; site code keys; sorting; empty answers.
 - `latestValue` skips trailing unavail readings; `formatValue` prints numbers and `unavail`.
 - CDEC reservoir sensors (7, 23, 76, 85) get the right kind and keep their sensor number; `-9997` becomes unavail.
 
 `src/lib/stations.test.js` checks `stations.json` (unique IDs, every field present and sane, positions inside California, known roles, sensors and duration codes, no two stations at the same place on one river) USGS-sourced stations have a site number and parameter codes; the grouping: rivers and counties north to south (checked as a rule, not a fixed list), stations downstream, each station listed exactly once, one CDEC request per duration code with USGS-sourced stations left out, the USGS site list, and the URL format.
 
-`src/lib/waterway.test.js` covers which lines each chart shows (the Feather: Oroville, Gridley, Yuba joins, Boyd's Landing, Bear joins, Verona), the Butte path (Butte Creek → Butte Slough with two exits → Sutter Bypass → Verona, with a top-of-chart inflow), the Colusa Basin Drain and Yolo Bypass paths, weirs as link-only stations with crests, the 9-line cap and no shared colors, Colusa keeping its pinned orange while others take free slots, end labels staying 12px apart above the floor, every inflow and join pointing at a real station, source choice with and without CDEC, the date window, summaries ignoring unavail, loading with `fetch` faked (right sensor kept, placeholders dropped, one failed source not hiding the other), round axis ticks, and how lines split into drawn runs and unavail floor runs (gaps, empty start or end, daily values covering their day). `readings.test.js` also checks that daily CDEC values are dated by their own day.
+`src/lib/waterway.test.js` covers which lines each chart shows (the Feather: Oroville, Gridley, Yuba joins, Boyd's Landing, Bear joins, Verona), the Butte path (Butte Creek → Butte Slough with two exits → Sutter Bypass → Verona, with a top-of-chart inflow), the Colusa Basin Drain and Yolo Bypass paths, weirs as link-only stations with crests, the 9-line cap and no shared colors, Colusa keeping its pinned orange while others take free slots, end labels staying 12px apart above the floor, every inflow and join pointing at a real station, source choice with and without CDEC and with the data service (service ahead of the forwarder; a missing file is no data, not an error), the date window, summaries ignoring unavail, loading with `fetch` faked (right sensor kept, placeholders dropped, one failed source not hiding the other), round axis ticks, and how lines split into drawn runs and unavail floor runs (gaps, empty start or end, daily values covering their day). `readings.test.js` also checks that daily CDEC values are dated by their own day.
 
-`src/lib/stage.test.js` checks level sources (Colusa and Boyd's Landing on NOAA, Oroville on CDEC elevation, valid NOAA IDs), the choice NOAA, then CDEC, then unavail with a reason, NOAA parsing (sorting, -999 as unavail, feet only, flood stages with unset ones left out, distance below flood stage), loading with `fetch` faked (forecast only after the last reading and only when the range reaches now, CDEC elevation, one NOAA failure not affecting other stations), and the panel scale (round ticks, flood lines only when the river is near them).
+`src/lib/usgs.test.js` checks the USGS Water Data API URL (several sites and codes in one request, UTC without milliseconds), parsing (string values, `null` as unavail, kind from the parameter code, site number from `USGS-…`), following `next` pages, and a plain message on 429.
 
-Not yet written (see TODO.md): browser tests with CDEC and USGS faked, and a live check that the real services still answer as assumed.
+`service/job/collect.test.js` checks the data job: which series it fetches (flow and level, no USGS duplicates), request grouping and chunking, merging (new wins, 32-day window), writing files and `status.json`, leaving a failed group's files alone, and finding series that need a backfill.
+
+`e2e/app.e2e.js` (real Chrome): the Feather opens with level cards, flow chart and table from the data service and NOAA; the legend hides and shows a line in the same color; a county narrows the waterway list and level cards; stations with no level gauge are listed on one line; a weir card labels and draws its crest; a late data service shows a warning; a missing service file shows unavail, not an error. Nothing may reach CDEC or the retired USGS service.
+
+`src/lib/stage.test.js` checks level sources (Colusa and Boyd's Landing on NOAA, Oroville on CDEC elevation, valid NOAA IDs), the choice NOAA, then USGS, then the data service, then CDEC, then unavail with a reason (Putah Creek level from USGS, Camanche daily elevation), NOAA parsing (sorting, -999 as unavail, feet only, stage from the secondary value when the primary is discharge (Freeport), flood stages with unset ones left out, distance below flood stage), loading with `fetch` faked (forecast only after the last reading and only when the range reaches now, CDEC elevation, one NOAA failure not affecting other stations), and the panel scale (round ticks, flood lines only when the river is near them).
 
 ## Hands-on checklist
 
@@ -43,7 +51,8 @@ Run `npm run dev` and open the page.
 - [ ] County "San Joaquin": the Waterway list shows only Mokelumne, Stanislaus and San Joaquin. Mokelumne: Camanche's daily release draws as steps (Dec 7 365, Dec 8 330 on 2026-12-09), and days CDEC has not posted show as unavail on the floor.
 - [ ] Today: x axis shows hours up to now. 30 days: days, and loading takes longer.
 - [ ] A From date after To shows a warning instead of a chart.
-- [ ] Sacramento River, 3 days: 9 lines, all different colors, Colusa (COL) in orange, Freeport in wine, each with its ID at the right edge and no overlapping labels. Freeport swings with the tide; the note says only the Feather and American are drawn as tributaries.
+- [ ] Upper Sacramento: Shasta, Keswick (two), Bend Bridge, Hamilton City, Ord Ferry, Butte City, Colusa (orange), then Wilkins Slough (dotted). Lower Sacramento: Colusa (dashed, orange), Wilkins Slough, Feather, Verona, American, I Street (level only), Freeport.
+- [ ] Upper Sacramento, 3 days: 9 lines, all different colors, Colusa (COL) in orange, each with its ID at the right edge and no overlapping labels. Lower Sacramento: Freeport swings with the tide; the note says only the Feather and American are drawn as tributaries.
 - [ ] Table: one row per line, upstream to downstream, with latest (and when), low, average, high and source; the chosen county's rows are highlighted; IDs open CDEC's station page.
 - [ ] No errors in the browser console.
 - [ ] `npm run build && npm run preview` (no CDEC forwarder): a yellow note says CDEC needs the data service; stations with a USGS gauge still chart flow; NOAA level charts still work; the rest say unavail with that reason.

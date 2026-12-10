@@ -4,17 +4,21 @@
 // address (the localhost forwarder for now). Each gauge measures from its own datum, so levels are
 // never compared on one axis.
 import { parseCdec } from './readings.js'
+import { fetchContinuous } from './usgs.js'
+import { fetchSeries } from './dataService.js'
 import { addDays, startOfDay } from './time.js'
 
 export const NWPS = 'https://api.water.noaa.gov/nwps/v1/gauges'
 const FLOOD_LEVELS = ['action', 'minor', 'moderate', 'major']
 
 /** Where a station's level comes from, or a reason it has none. */
-export function planStage(station, cdecBase) {
+export function planStage(station, cdecBase, serviceBase = '') {
   const st = station.stage ?? {}
   if (st.nws) return { id: station.id, via: 'nws', lid: st.nws, kind: 'stage' }
+  if (st.usgs && station.usgs) return { id: station.id, via: 'usgs', site: station.usgs, param: st.usgs, kind: 'stage' }
+  if (st.cdec && serviceBase) return { id: station.id, via: 'service', ...st.cdec }
   if (st.cdec && cdecBase) return { id: station.id, via: 'cdec', ...st.cdec }
-  if (st.cdec) return { id: station.id, via: null, kind: st.cdec.kind, reason: 'CDEC data needs the data service, which is not built yet' }
+  if (st.cdec) return { id: station.id, via: null, kind: st.cdec.kind, reason: 'CDEC data is not available here (no data service configured)' }
   return { id: station.id, via: null, kind: 'stage', reason: 'No level gauge found for this station' }
 }
 
@@ -22,13 +26,17 @@ const value = (v) => (typeof v === 'number' && Number.isFinite(v) && v > -999 ? 
 
 /** NOAA stageflow → observed and forecast stage points [{ t, v }]. */
 export function parseStageflow(body) {
+  // NOAA gives two values per reading. Usually `primary` is stage in feet, but at some gauges (Freeport, FPOC1)
+  // `primary` is discharge in kcfs and the stage is `secondary`. Use whichever is in feet; refuse otherwise.
+  const head = body?.observed ?? body?.forecast ?? {}
+  const field = head.primaryUnits === 'ft' ? 'primary' : head.secondaryUnits === 'ft' ? 'secondary' : null
+  if (!field && (head.primaryUnits || head.secondaryUnits))
+    throw new Error(`NOAA level is in ${head.primaryUnits ?? head.secondaryUnits}, not feet`)
   const pts = (series) =>
     (series?.data ?? [])
-      .map((d) => ({ t: Date.parse(d.validTime), v: value(d.primary) }))
+      .map((d) => ({ t: Date.parse(d.validTime), v: value(d[field ?? 'primary']) }))
       .filter((p) => Number.isFinite(p.t))
       .sort((a, b) => a.t - b.t)
-  const units = body?.observed?.primaryUnits ?? body?.forecast?.primaryUnits
-  if (units && units !== 'ft') throw new Error(`NOAA level is in ${units}, not feet`)
   return { observed: pts(body?.observed), forecast: pts(body?.forecast), issued: body?.forecast?.issuedTime ?? null }
 }
 
@@ -100,13 +108,25 @@ async function loadNws(plan, from, to, signal) {
  * Returns [{ id, via, kind, points, forecast, flood, issued, error }] in the order of `stations`.
  * `now` marks the end of measured data; the forecast is kept only when the range reaches now.
  */
-export async function loadStages(stations, start, end, { cdecBase, signal, now = Date.now() } = {}) {
+export async function loadStages(stations, start, end, { cdecBase, serviceBase = '', signal, now = Date.now() } = {}) {
   const from = startOfDay(start)
   const to = Math.min(startOfDay(addDays(end, 1)), now)
   const reachesNow = startOfDay(addDays(end, 1)) >= now
-  const plans = stations.map((s) => planStage(s, cdecBase))
+  const plans = stations.map((s) => planStage(s, cdecBase, serviceBase))
   const out = new Map(plans.map((p) => [p.id, { points: [], forecast: [], flood: {}, issued: null, error: p.reason ?? null }]))
   const jobs = []
+
+  for (const p of plans.filter((x) => x.via === 'service')) {
+    jobs.push(
+      fetchSeries(serviceBase, p, from, to, signal).then(
+        (r) => out.set(p.id, { points: r.points, forecast: [], flood: {}, issued: null, error: null }),
+        (e) => {
+          signal?.throwIfAborted()
+          out.set(p.id, { points: [], forecast: [], flood: {}, issued: null, error: e.message })
+        },
+      ),
+    )
+  }
 
   for (const p of plans.filter((x) => x.via === 'nws')) {
     jobs.push(
@@ -150,6 +170,25 @@ export async function loadStages(stations, start, end, { cdecBase, signal, now =
     )
   }
 
+  const usgs = plans.filter((x) => x.via === 'usgs')
+  if (usgs.length) {
+    jobs.push(
+      fetchContinuous([...new Set(usgs.map((p) => p.site))], [...new Set(usgs.map((p) => p.param))], from, to, signal).then(
+        (parsed) => {
+          for (const p of usgs) {
+            const pts = (parsed[p.site] ?? []).filter((r) => r.kind === 'stage')
+            out.set(p.id, { points: pts.map(({ t, v }) => ({ t, v })), forecast: [], flood: {}, issued: null, error: null })
+          }
+        },
+        (e) => {
+          signal?.throwIfAborted()
+          for (const p of usgs) out.set(p.id, { points: [], forecast: [], flood: {}, issued: null, error: e.message })
+        },
+      ),
+    )
+  }
+
   await Promise.all(jobs)
-  return plans.map((p) => ({ id: p.id, via: p.via, kind: p.kind, ...out.get(p.id) }))
+  // `dur` tells the chart how far apart readings are expected (daily reservoir levels are not gaps).
+  return plans.map((p) => ({ id: p.id, via: p.via, kind: p.kind, dur: p.dur ?? null, ...out.get(p.id) }))
 }

@@ -72,7 +72,7 @@ function Panel({ line, from, to, now }) {
     if (Math.abs(hover.t - hoverT) > 2 * 3600000) hover = null
   }
 
-  const runs = pieces(points, 'H', from, now)
+  const runs = pieces(points, line.dur === 'D' ? 'D' : 'H', from, now)
   const pathOf = (pts) => pts.map((p, k) => `${k ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join('')
 
   return (

@@ -1,7 +1,9 @@
 // What a waterway's chart shows, and loading its readings from CDEC and USGS.
-import data from '../data/stations.json'
-import { parseCdec, parseUsgs } from './readings.js'
-import { STATIONS } from './stations.js'
+import data from '../data/stations.json' with { type: 'json' }
+import { parseCdec } from './readings.js'
+import { fetchContinuous } from './usgs.js'
+import { fetchSeries } from './dataService.js'
+import { STATIONS, waterwayOf } from './stations.js'
 import { addDays, startOfDay } from './time.js'
 
 const BY_ID = new Map(STATIONS.map((s) => [s.id, s]))
@@ -19,7 +21,7 @@ export const joinsOf = (info) => (info?.joins ? [].concat(info.joins) : [])
 export function waterwayLines(river, stations = STATIONS, rivers = RIVERS) {
   const info = rivers[river] ?? {}
   // `linkOnly` stations appear only where another waterway links to them.
-  const own = stations.filter((s) => s.river === river && !s.linkOnly).sort((a, b) => a.order - b.order)
+  const own = stations.filter((s) => waterwayOf(s) === river && !s.linkOnly).sort((a, b) => a.order - b.order)
   const lines = []
   const inflow = (after) => {
     for (const f of info.inflows ?? []) {
@@ -68,13 +70,15 @@ export const primarySensor = (s) => s.sensors[0]
  * CDEC needs a base URL (the local dev proxy); without one, a station with a USGS number reads USGS,
  * and anything else is unavail with a reason.
  */
-export function planSources(stations, cdecBase) {
+export function planSources(stations, cdecBase, serviceBase = '') {
   return stations.map((s) => {
     const sensor = primarySensor(s)
     if (s.source === 'usgs') return { id: s.id, via: 'usgs', site: s.usgs, param: sensor.param, kind: sensor.kind }
+    // CDEC readings: the data service first, then the localhost forwarder.
+    if (serviceBase) return { id: s.id, via: 'service', num: sensor.num, dur: sensor.dur, kind: sensor.kind }
     if (cdecBase) return { id: s.id, via: 'cdec', num: sensor.num, dur: sensor.dur, kind: sensor.kind }
     if (s.usgs && sensor.kind === 'flow') return { id: s.id, via: 'usgs', site: s.usgs, param: '00060', kind: 'flow' }
-    return { id: s.id, via: null, kind: sensor.kind, reason: 'CDEC data needs the data service, which is not built yet' }
+    return { id: s.id, via: null, kind: sensor.kind, reason: 'CDEC data is not available here (no data service configured)' }
   })
 }
 
@@ -95,17 +99,6 @@ function cdecUrlFor(base, plans, start, end) {
     End: addDays(end, 1),
   })
   return `${base}?${q}`
-}
-
-function usgsUrlFor(plans, from, to) {
-  const q = new URLSearchParams({
-    format: 'json',
-    sites: [...new Set(plans.map((p) => p.site))].join(','),
-    parameterCd: [...new Set(plans.map((p) => p.param))].join(','),
-    startDT: new Date(from).toISOString(),
-    endDT: new Date(to).toISOString(),
-  })
-  return `https://waterservices.usgs.gov/nwis/iv/?${q}`
 }
 
 async function getJson(url, signal, who) {
@@ -130,11 +123,23 @@ async function getJson(url, signal, who) {
  * Returns { from, to, series: [{ id, via, kind, dur, points: [{t, v}], error? }] } in the order of `stations`.
  * One source failing marks its stations unavail; the others still load.
  */
-export async function loadWaterway(stations, start, end, { cdecBase, signal, now } = {}) {
+export async function loadWaterway(stations, start, end, { cdecBase, serviceBase = '', signal, now } = {}) {
   const { from, to } = rangeWindow(start, end, now)
-  const plans = planSources(stations, cdecBase)
+  const plans = planSources(stations, cdecBase, serviceBase)
   const results = new Map(plans.map((p) => [p.id, { points: [], error: p.reason ?? null }]))
   const jobs = []
+
+  for (const p of plans.filter((x) => x.via === 'service')) {
+    jobs.push(
+      fetchSeries(serviceBase, p, from, to, signal).then(
+        (r) => results.set(p.id, { points: r.points, error: null }),
+        (e) => {
+          signal?.throwIfAborted()
+          results.set(p.id, { points: [], error: e.message })
+        },
+      ),
+    )
+  }
 
   const cdecGroups = new Map()
   for (const p of plans.filter((x) => x.via === 'cdec')) {
@@ -162,9 +167,8 @@ export async function loadWaterway(stations, start, end, { cdecBase, signal, now
   const usgs = plans.filter((x) => x.via === 'usgs')
   if (usgs.length) {
     jobs.push(
-      getJson(usgsUrlFor(usgs, from, to), signal, 'USGS').then(
-        (body) => {
-          const parsed = parseUsgs(body)
+      fetchContinuous([...new Set(usgs.map((p) => p.site))], [...new Set(usgs.map((p) => p.param))], from, to, signal).then(
+        (parsed) => {
           for (const p of usgs) {
             const pts = (parsed[p.site] ?? []).filter((r) => r.kind === p.kind)
             results.set(p.id, { points: pts.map(({ t, v }) => ({ t, v })), error: null })

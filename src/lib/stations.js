@@ -1,5 +1,5 @@
 // Station list helpers: grouping by river and by county, and the CDEC requests a fetch job needs.
-import data from '../data/stations.json'
+import data from '../data/stations.json' with { type: 'json' }
 
 export const STATIONS = data.stations
 
@@ -8,21 +8,28 @@ export const ROLES = ['reservoir', 'river', 'weir', 'bypass', 'gates', 'diversio
 /** Northernmost latitude of a group, used to order groups north to south. */
 const northMost = (list) => Math.max(...list.map((s) => s.lat))
 
-function groupBy(stations, key) {
+/**
+ * The chart (waterway) a station belongs to: its river, or "Upper …"/"Lower …" when the river is split
+ * into reaches (the Sacramento). The station's `river` field always stays the real river.
+ */
+export const waterwayOf = (s) => (s.reach ? `${s.reach} ${s.river}` : s.river)
+
+function groupBy(stations, keyOf) {
   const map = new Map()
   for (const s of stations) {
-    if (!map.has(s[key])) map.set(s[key], [])
-    map.get(s[key]).push(s)
+    const k = keyOf(s)
+    if (!map.has(k)) map.set(k, [])
+    map.get(k).push(s)
   }
   return map
 }
 
 /**
- * Rivers ordered north to south (by their northernmost station), each with its stations in downstream order.
- * Returns [{ river, counties, stations }].
+ * Waterways (rivers, or river reaches) ordered north to south (by their northernmost station), each with its
+ * stations in downstream order. Returns [{ river, counties, stations }], where `river` is the waterway name.
  */
 export function byRiver(stations = STATIONS) {
-  return [...groupBy(stations, 'river')]
+  return [...groupBy(stations, waterwayOf)]
     .map(([river, list]) => {
       const sorted = [...list].sort((a, b) => a.order - b.order)
       return { river, counties: [...new Set(sorted.map((s) => s.county))], stations: sorted }
@@ -35,7 +42,7 @@ export function byRiver(stations = STATIONS) {
  * Returns [{ county, rivers: [{ river, stations }] }].
  */
 export function byCounty(stations = STATIONS) {
-  return [...groupBy(stations, 'county')]
+  return [...groupBy(stations, (s) => s.county)]
     .sort((a, b) => northMost(b[1]) - northMost(a[1]))
     .map(([county, list]) => ({
       county,
