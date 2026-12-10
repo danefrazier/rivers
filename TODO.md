@@ -30,7 +30,7 @@
 ## Waiting on the owner
 
 - [ ] **Data service deploy, blocked on AWS (next: 2026-12-10).** Everything is set up in the `rivers-data` account `117409109361` (CDK bootstrapped with the scoped `rivers-cfn-exec` policy; `RiversDeployer` permission set; CLI profile `rivers`; `cdk diff` approved by the owner). The first `cdk deploy` (2026-12-09) failed at CloudFront: "Your account must be verified before you can add new CloudFront resources" (request ID e3ae5e21-07c1-4b72-8c2f-36ae2e446689); stack rolled back cleanly (`ROLLBACK_COMPLETE`, nothing left). To do:
-  1. Owner opens an AWS Support case (Account and billing, free) from rivers-data asking to verify it for CloudFront (text in `~/projects/aws-accounts/PLAN.md`, Phase 4)
+  1. **Done 2026-12-10, waiting on AWS:** owner opened AWS Support case 179692391800997 (from the management account) (Account and billing, free) from rivers-data asking to verify it for CloudFront (text in `~/projects/aws-accounts/PLAN.md`, Phase 4)
   2. Once verified: `cd service && AWS_PROFILE=rivers npx cdk deploy` (CDK clears the rolled-back stack itself)
   3. Invoke the job once; set `VITE_DATA_SERVICE` on the Amplify branch (account `…738`, profile `sites-admin`); add the URL to `customHttp.yml`; `npm run test:live`; ask the owner before committing
   4. Remove the `admin` assignment from rivers-data (owner's least-privilege decision), leaving `RiversDeployer` and `ViewOnly`
