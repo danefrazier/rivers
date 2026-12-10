@@ -11,6 +11,7 @@
 - [x] County choice limits the level cards to that county's stations
 - [x] Feather level gauges at Live Oak, Yuba City and Nicolaus
 - [x] Butte Creek, Butte Slough (outfall gates) and Sutter Bypass stations, as three linked waterways
+- [x] Sacramento Slough at Karnak: no live gauge (CDEC `SSK` ended 2014, USGS 11391100 ended 2004)
 - [x] Confirmed: Oroville sensor 85 is the Feather's total release (equals CDEC `THA`)
 - [x] Confirmed: CDEC time zone in winter is Pacific (matched against USGS)
 - [x] Fixed: daily CDEC values were dated a day late (parser used `obsDate`)
@@ -36,7 +37,7 @@
 - [ ] Find the Sacramento Weir
 - [ ] Butte Slough outfall gates (`BSO`/`SBS`): is this Ward's Landing?
 - [ ] Sutter Bypass pumping-plant gauges `SB1`–`SB3`: east or west borrow channel?
-- [ ] Sutter Bypass stations with no data: Longbridge (`LNB`), RD 1500 pump (`SBP`), Sacramento Slough near Karnak (`SSK`); Tisdale Weir (`TIS`)
+- [ ] Sutter Bypass stations with no data: Longbridge (`LNB`), RD 1500 pump (`SBP`); Tisdale Weir (`TIS`)
 - [ ] Terms of use: CDEC/DWR, USGS, NOAA
 
 ## Build
