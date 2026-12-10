@@ -5,7 +5,7 @@ import StagePanels from './components/StagePanels.jsx'
 import { loadStages } from './lib/stage.js'
 import { byCounty, byRiver } from './lib/stations.js'
 import { addDays, daysInRange, today } from './lib/time.js'
-import { assignColors, loadWaterway, RIVERS, waterwayLines } from './lib/waterway.js'
+import { assignColors, joinsOf, loadWaterway, RIVERS, waterwayLines } from './lib/waterway.js'
 
 const DEFAULT_RIVER = 'Feather River'
 const MAX_DAYS = 31
@@ -150,7 +150,7 @@ export default function App() {
                 <h2 className="h5 mb-1">{river}</h2>
                 <p className="text-body-secondary mb-3">
                   Counties: {RIVER_LIST.find((r) => r.river === river).counties.map(titleCase).join(', ')}
-                  {info?.joins && <> · joins the {info.joins.river}</>}
+                  {joinsOf(info).length > 0 && <> · flows to the {joinsOf(info).map((j) => j.river).join(' and the ')}</>}
                 </p>
 
                 <div className="row g-2 align-items-end">

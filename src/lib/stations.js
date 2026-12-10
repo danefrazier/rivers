@@ -3,7 +3,7 @@ import data from '../data/stations.json'
 
 export const STATIONS = data.stations
 
-export const ROLES = ['reservoir', 'river', 'weir', 'bypass', 'diversion', 'fish gate']
+export const ROLES = ['reservoir', 'river', 'weir', 'bypass', 'gates', 'diversion', 'fish gate']
 
 /** Northernmost latitude of a group, used to order groups north to south. */
 const northMost = (list) => Math.max(...list.map((s) => s.lat))

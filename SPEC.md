@@ -67,6 +67,15 @@ Asked for a gauge between Gridley and Yuba City (perhaps Sunset Pumps or Rock Da
 - **None of the local names** (Sunset Pumps, Rock Dam, Northgate, boat ramp, Boyd's Pump) appear in CDEC, NOAA or USGS. If those sites have readings, they are probably on a district or county system **[VERIFY with owner]**.
 - `THA` confirmed Oroville sensor 85 as the Feather's total release (above).
 
+### Butte Creek, Butte Slough and the Sutter Bypass (owner, 2026-12-09)
+
+Owner: Butte Creek / Butte Slough should have more stations, including the outfall to the Sacramento (Ward's Landing) and the Sutter Bypass, perhaps by east and west channel. DWR (CDEC) stations found and checked 2026-12-06 to 12-09:
+
+- **Butte Creek:** `BCK` Chico and `BCD` Durham (flow, level, and **water temperature**, sensor 25, about 45 °F), `BDH` below Gorrill Dam, `BNB` Nelson Rd, `BTG` Colusa–Gridley Rd (level only). `BWC` near Western Canal returned nothing. CDEC's `BCK` stage mixes two reference points (0.8 and 1,621 ft), so its level comes from NOAA.
+- **Butte Slough:** `BSL` near Meridian (flow about 490 cfs, level); `BSO` at the outfall gates (level, slough side) and `SBS` Sacramento River at Butte Slough (level, river side), the outfall to the Sacramento. Whether this is Ward's Landing is unconfirmed **[VERIFY]**; that name is not in CDEC, NOAA or USGS.
+- **Sutter Bypass:** `MPS` Meridian Pumps (Sutter County), `SB3`, `SB2`, `SB1` channel at pumping plants 3, 2, 1 (level; which borrow channel is not stated **[VERIFY]**), `WSL` Willow Slough at the **West** borrow channel (flow about 494 cfs, level). `LNB` Longbridge, `SBP` RD 1500 pump, `SSK` Sacramento Slough near Karnak and `TIS` Tisdale Weir returned no data.
+- Built as three linked waterways (Butte Creek → Butte Slough → Sutter Bypass → Verona) so each chart stays within 9 lines.
+
 ### River level (owner, 2026-12-09)
 
 A level chart before the flow chart (examples: Sacramento at Colusa, Feather at Boyd's Landing 27.12 ft). Checked 2026-12-09:
@@ -79,7 +88,7 @@ A level chart before the flow chart (examples: Sacramento at Colusa, Feather at 
 ## Questions for the owner (answer before building)
 
 1. **What do you want to know from the flow?** (Streams settled 2026-12-09: all of the list above.) For example: is there enough flow for migration or spawning, is a flood starting, are the bypasses taking water. This sets which stations and which numbers matter.
-2. **Water temperature?** (Stage settled 2026-12-09: river level is shown, from NOAA or CDEC.) Water temperature matters to salmon, but a CDEC temperature sensor was **not** found (sensor 25 returned nothing at two stations) **[VERIFY]**.
+2. **Water temperature?** (Stage settled 2026-12-09: river level is shown, from NOAA or CDEC.) CDEC temperature sensor 25 does report at Butte Creek near Chico and Durham (about 45 °F); other stations not yet checked. Water temperature matters to salmon, but a CDEC temperature sensor was **not** found (sensor 25 returned nothing at two stations) **[VERIFY]**.
 3. ~~Hostname~~: rivers.danefrazier.com on Amplify app `d5guxeme731au` (2026-12-09).
 4. **How current must it be?** Hourly is what CDEC publishes for most stations; USGS is every 15 minutes.
 

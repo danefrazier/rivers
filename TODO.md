@@ -10,6 +10,7 @@
 - [x] River level cards above the flow chart: NOAA (flood stages, NWS forecast) or CDEC (stage, reservoir elevation)
 - [x] County choice limits the level cards to that county's stations
 - [x] Feather level gauges at Live Oak, Yuba City and Nicolaus
+- [x] Butte Creek, Butte Slough (outfall gates) and Sutter Bypass stations, as three linked waterways
 - [x] Confirmed: Oroville sensor 85 is the Feather's total release (equals CDEC `THA`)
 - [x] Confirmed: CDEC time zone in winter is Pacific (matched against USGS)
 - [x] Fixed: daily CDEC values were dated a day late (parser used `obsDate`)
@@ -19,7 +20,7 @@
 ## Waiting on the owner (SPEC.md, Questions)
 
 - [ ] What to learn from the flow (migration or spawning flows, flood watch, bypasses)
-- [ ] Water temperature: wanted? (no CDEC source found yet)
+- [ ] Water temperature: wanted? (CDEC sensor 25 reports at Butte Creek near Chico and Durham; check other stations)
 - [ ] How current the data must be
 - [ ] Bend Bridge back on the Sacramento chart (needs a 10th line: swap a station or split the river)
 - [ ] Weir and bypass view (Moulton, Colusa, Tisdale, Fremont weirs; Sutter and Yolo bypasses): next feature?
@@ -32,7 +33,10 @@
 - [ ] Englebright (ENG 23) and Camp Far West (CFW 20) returned no hourly rows: seasonal, or gone?
 - [ ] Stations flagged [VERIFY] in `stations.json` notes: Whiskeytown sensor 85, Tulloch as the Stanislaus release, Battle Creek and Putah (PTF) locations, Mormon Slough for the Calaveras, Berryessa returning no data, Clear Lake for Cache Creek
 - [ ] A gauge below Camanche (Mokelumne) and Black Butte (Stony): none found on CDEC, USGS or NOAA
-- [ ] Find the Sacramento Weir; Sutter Bypass (`SBP`) sensors
+- [ ] Find the Sacramento Weir
+- [ ] Butte Slough outfall gates (`BSO`/`SBS`): is this Ward's Landing?
+- [ ] Sutter Bypass pumping-plant gauges `SB1`–`SB3`: east or west borrow channel?
+- [ ] Sutter Bypass stations with no data: Longbridge (`LNB`), RD 1500 pump (`SBP`), Sacramento Slough near Karnak (`SSK`); Tisdale Weir (`TIS`)
 - [ ] Terms of use: CDEC/DWR, USGS, NOAA
 
 ## Build

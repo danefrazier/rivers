@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-09",
-  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart.",
+  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart.",
   "stations": [
     {
       "id": "SHA",
@@ -762,7 +762,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "note": "CDEC's stage for this gauge mixes two reference points (0.8 and 1,621 ft on 2026-12-09), so level comes from NOAA (BKCC1). Also reports water temperature (sensor 25, about 45 °F)."
     },
     {
       "id": "BCD",
@@ -790,7 +791,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "note": "Also reports water temperature (sensor 25, about 45 °F on 2026-12-09)."
     },
     {
       "id": "BLB",
@@ -1639,6 +1641,261 @@
         }
       },
       "note": "Level only, below the Bear River confluence (17.54 ft on 2026-12-09)."
+    },
+    {
+      "id": "BDH",
+      "source": "cdec",
+      "name": "Butte Creek near Durham below Gorrill Dam",
+      "river": "Butte Creek",
+      "basin": "BUTTE CREEK",
+      "county": "BUTTE",
+      "lat": 39.602169,
+      "lng": -121.785075,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 30,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only."
+    },
+    {
+      "id": "BNB",
+      "source": "cdec",
+      "name": "Butte Creek at Nelson Road Bridge",
+      "river": "Butte Creek",
+      "basin": "BUTTE CREEK",
+      "county": "BUTTE",
+      "lat": 39.551519,
+      "lng": -121.840286,
+      "operator": "Davids Engineering",
+      "role": "river",
+      "order": 40,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only."
+    },
+    {
+      "id": "BTG",
+      "source": "cdec",
+      "name": "Butte Creek at Colusa–Gridley Road",
+      "river": "Butte Creek",
+      "basin": "BUTTE CREEK",
+      "county": "BUTTE",
+      "lat": 39.361801,
+      "lng": -121.892662,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 50,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only. Below here Butte Creek runs through the Butte Sink into Butte Slough."
+    },
+    {
+      "id": "BSL",
+      "source": "cdec",
+      "name": "Butte Slough near Meridian",
+      "river": "Butte Slough",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 39.171474,
+      "lng": -121.901649,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Carries Butte Creek toward the outfall gates and the Sutter Bypass (490 cfs on 2026-12-09)."
+    },
+    {
+      "id": "BSO",
+      "source": "cdec",
+      "name": "Butte Slough at the outfall gates",
+      "river": "Butte Slough",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 39.19516,
+      "lng": -121.936569,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "gates",
+      "order": 20,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only, on the slough side of the gates to the Sacramento River. Whether this spot is Ward's Landing is unconfirmed. [VERIFY]"
+    },
+    {
+      "id": "SBS",
+      "source": "cdec",
+      "name": "Sacramento River at Butte Slough",
+      "river": "Sacramento River",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 39.194798,
+      "lng": -121.936623,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "river",
+      "order": 55,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only, on the river side of the Butte Slough outfall gates. Shown on the Butte Slough chart only, to keep the Sacramento chart within 9 lines.",
+      "linkOnly": true
+    },
+    {
+      "id": "MPS",
+      "source": "cdec",
+      "name": "Sutter Bypass at Meridian Pumps",
+      "river": "Sutter Bypass",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 39.148,
+      "lng": -121.918,
+      "operator": "Sutter County",
+      "role": "bypass",
+      "order": 10,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only. Near the head of the bypass, where Butte Slough water enters. Operated by Sutter County."
+    },
+    {
+      "id": "SB3",
+      "source": "cdec",
+      "name": "Sutter Bypass channel at Pumping Plant 3",
+      "river": "Sutter Bypass",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 39.120064,
+      "lng": -121.779778,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "bypass",
+      "order": 20,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only. Which borrow channel (east or west) is not stated by CDEC. [VERIFY]"
+    },
+    {
+      "id": "SB2",
+      "source": "cdec",
+      "name": "Sutter Bypass channel at Pumping Plant 2",
+      "river": "Sutter Bypass",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 39.025681,
+      "lng": -121.72718,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "bypass",
+      "order": 30,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only. Which borrow channel (east or west) is not stated by CDEC. [VERIFY]"
+    },
+    {
+      "id": "SB1",
+      "source": "cdec",
+      "name": "Sutter Bypass channel at Pumping Plant 1",
+      "river": "Sutter Bypass",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 38.93232,
+      "lng": -121.63533,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "bypass",
+      "order": 40,
+      "sensors": [],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "E",
+          "kind": "stage"
+        }
+      },
+      "note": "Level only. Which borrow channel (east or west) is not stated by CDEC. [VERIFY]"
+    },
+    {
+      "id": "WSL",
+      "source": "cdec",
+      "name": "Willow Slough at Sutter Bypass West borrow channel",
+      "river": "Sutter Bypass",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SUTTER",
+      "lat": 38.914589,
+      "lng": -121.627556,
+      "operator": "CA Dept of Water Resources/North Region Office",
+      "role": "bypass",
+      "order": 50,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "E",
+          "kind": "flow"
+        }
+      ],
+      "stage": {
+        "cdec": {
+          "num": 1,
+          "dur": "H",
+          "kind": "stage"
+        }
+      },
+      "note": "West borrow channel, near the bypass's lower end (494 cfs on 2026-12-09)."
     }
   ],
   "rivers": {
@@ -1670,48 +1927,109 @@
           "after": "FSB"
         }
       ],
-      "joins": {
-        "river": "Sacramento River",
-        "station": "VON"
-      },
+      "joins": [
+        {
+          "river": "Sacramento River",
+          "station": "VON"
+        }
+      ],
       "note": "Verona is below the confluence, so it carries the Sacramento as well as the Feather. Honcut Creek, the Sutter Bypass, Sacramento Slough and other drains add water that is not drawn here."
     },
     "Yuba River": {
-      "joins": {
-        "river": "Feather River",
-        "station": "FSB"
-      }
+      "joins": [
+        {
+          "river": "Feather River",
+          "station": "FSB"
+        }
+      ]
     },
     "Bear River": {
-      "joins": {
-        "river": "Feather River",
-        "station": "VON",
-        "label": "Sacramento River at Verona (below the Feather confluence)"
-      }
+      "joins": [
+        {
+          "river": "Feather River",
+          "station": "VON",
+          "label": "Sacramento River at Verona (below the Feather confluence)"
+        }
+      ]
     },
     "American River": {
-      "joins": {
-        "river": "Sacramento River",
-        "station": "FPT"
-      }
+      "joins": [
+        {
+          "river": "Sacramento River",
+          "station": "FPT"
+        }
+      ]
     },
     "Stanislaus River": {
-      "joins": {
-        "river": "San Joaquin River",
-        "station": "VNS"
-      }
+      "joins": [
+        {
+          "river": "San Joaquin River",
+          "station": "VNS"
+        }
+      ]
     },
     "Tuolumne River": {
-      "joins": {
-        "river": "San Joaquin River",
-        "station": "VNS"
-      }
+      "joins": [
+        {
+          "river": "San Joaquin River",
+          "station": "VNS"
+        }
+      ]
     },
     "Merced River": {
-      "joins": {
-        "river": "San Joaquin River",
-        "station": "VNS"
-      }
+      "joins": [
+        {
+          "river": "San Joaquin River",
+          "station": "VNS"
+        }
+      ]
+    },
+    "Butte Creek": {
+      "joins": [
+        {
+          "river": "Butte Slough",
+          "station": "BSL"
+        }
+      ],
+      "note": "Butte Creek spring-run salmon reach the Sacramento through Butte Slough and the Sutter Bypass; see those waterways for the rest of the path."
+    },
+    "Butte Slough": {
+      "inflows": [
+        {
+          "river": "Butte Creek",
+          "station": "BTG",
+          "after": null
+        }
+      ],
+      "joins": [
+        {
+          "river": "Sacramento River",
+          "station": "SBS",
+          "label": "Through the outfall gates: Sacramento River at Butte Slough"
+        },
+        {
+          "river": "Sutter Bypass",
+          "station": "MPS"
+        }
+      ],
+      "note": "Butte Slough has two ways out: the outfall gates to the Sacramento River, and the Sutter Bypass."
+    },
+    "Sutter Bypass": {
+      "inflows": [
+        {
+          "river": "Butte Slough",
+          "station": "BSL",
+          "after": null
+        }
+      ],
+      "joins": [
+        {
+          "river": "Sacramento River",
+          "station": "VON",
+          "label": "Joins the Sacramento (through Sacramento Slough, near Verona): Sacramento River at Verona"
+        }
+      ],
+      "note": "The bypass has east and west borrow channels; only Willow Slough is stated to be on the west one. Longbridge, the RD 1500 pump and Sacramento Slough near Karnak returned no data on 2026-12-09. In floods the bypass also carries Sacramento River water from the Moulton, Colusa and Tisdale weirs."
     }
   }
 }

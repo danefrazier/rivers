@@ -22,6 +22,13 @@ describe('waterwayLines', () => {
   it('names where a river joins the next', () => {
     expect(waterwayLines('Yuba River').at(-1)).toMatchObject({ part: 'joins', label: expect.stringContaining('Feather') })
   })
+  it('follows Butte Creek through Butte Slough (two exits) and the Sutter Bypass', () => {
+    const show = (r) => waterwayLines(r).map((l) => `${l.part}:${l.station.id}`)
+    expect(show('Butte Creek')).toEqual(['main:BCK', 'main:BCD', 'main:BDH', 'main:BNB', 'main:BTG', 'joins:BSL'])
+    expect(show('Butte Slough')).toEqual(['inflow:BTG', 'main:BSL', 'main:BSO', 'joins:SBS', 'joins:MPS'])
+    expect(show('Sutter Bypass')).toEqual(['inflow:BSL', 'main:MPS', 'main:SB3', 'main:SB2', 'main:SB1', 'main:WSL', 'joins:VON'])
+    expect(waterwayLines('Butte Slough').find((l) => l.station.id === 'SBS').label).toMatch(/outfall gates/)
+  })
   it('works for a river with no join information', () => {
     expect(waterwayLines('Cow Creek').map((l) => l.part)).toEqual(['main'])
   })

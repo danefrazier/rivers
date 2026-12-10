@@ -56,7 +56,7 @@ describe('byRiver', () => {
   })
   it('orders stations downstream and lists counties', () => {
     const sac = rivers.find((r) => r.river === 'Sacramento River')
-    expect(sac.stations.map((s) => s.id)).toEqual(['SHA', 'KES', 'KWK', 'COL', 'WLK', 'VON', 'FPT'])
+    expect(sac.stations.map((s) => s.id)).toEqual(['SHA', 'KES', 'KWK', 'COL', 'SBS', 'WLK', 'VON', 'FPT'])
     expect(sac.counties).toEqual(['SHASTA', 'COLUSA', 'SUTTER', 'SACRAMENTO'])
     expect(rivers.find((r) => r.river === 'Yuba River').counties).toEqual(['NEVADA', 'YUBA'])
     expect(rivers.find((r) => r.river === 'Stanislaus River').stations.map((s) => s.id)).toEqual(['NML', 'TUL', 'OBB', 'RIP'])

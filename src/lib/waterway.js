@@ -7,27 +7,35 @@ import { addDays, startOfDay } from './time.js'
 const BY_ID = new Map(STATIONS.map((s) => [s.id, s]))
 export const RIVERS = data.rivers ?? {}
 
+/** Where a waterway's water goes: `rivers.<name>.joins` is one link or a list (Butte Slough has two exits). */
+export const joinsOf = (info) => (info?.joins ? [].concat(info.joins) : [])
+
 /**
  * The stations drawn for a waterway, in downstream order:
- * its own stations, tributaries where they join (after the named station),
- * and the station below where it joins the next river.
+ * tributaries that feed its top (`after: null`), its own stations with tributaries where they join
+ * (after the named station), and the station(s) below where it joins the next river.
  * Returns [{ station, part: 'main' | 'inflow' | 'joins', label }].
  */
 export function waterwayLines(river, stations = STATIONS, rivers = RIVERS) {
   const info = rivers[river] ?? {}
-  const own = stations.filter((s) => s.river === river).sort((a, b) => a.order - b.order)
+  // `linkOnly` stations appear only where another waterway links to them.
+  const own = stations.filter((s) => s.river === river && !s.linkOnly).sort((a, b) => a.order - b.order)
   const lines = []
-  for (const s of own) {
-    lines.push({ station: s, part: 'main', label: s.name })
-    for (const inflow of info.inflows ?? []) {
-      if (inflow.after !== s.id) continue
-      const t = BY_ID.get(inflow.station)
-      if (t) lines.push({ station: t, part: 'inflow', label: `${inflow.river} joins: ${t.name}` })
+  const inflow = (after) => {
+    for (const f of info.inflows ?? []) {
+      if ((f.after ?? null) !== after) continue
+      const t = BY_ID.get(f.station)
+      if (t) lines.push({ station: t, part: 'inflow', label: f.label ?? `${f.river} joins: ${t.name}` })
     }
   }
-  if (info.joins) {
-    const t = BY_ID.get(info.joins.station)
-    if (t && !own.includes(t)) lines.push({ station: t, part: 'joins', label: info.joins.label ?? `Joins the ${info.joins.river}: ${t.name}` })
+  inflow(null)
+  for (const s of own) {
+    lines.push({ station: s, part: 'main', label: s.name })
+    inflow(s.id)
+  }
+  for (const j of joinsOf(info)) {
+    const t = BY_ID.get(j.station)
+    if (t && !own.includes(t)) lines.push({ station: t, part: 'joins', label: j.label ?? `Joins the ${j.river}: ${t.name}` })
   }
   return lines
 }
