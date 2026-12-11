@@ -24,6 +24,7 @@
 | `e2e/live.js` | Live check of CDEC, NOAA, USGS and the data service |
 | `scripts/check-stations.js` | Compares `stations.json` with CDEC's station pages (read-only) |
 | `service/` | The data service: hourly job (`job/`) and CDK stack (`infra/`); see `service/README.md` |
+| `amplify.yml` | Amplify build settings: Node 26 LTS (installs `libatomic`, which the build image lacks), `npm ci`, `npm run build`, publish `dist/` |
 | `customHttp.yml` | Response headers for AWS Amplify (CSP and others) |
 | `vite.config.js` | Vite with the React plugin, and the localhost-only CDEC forwarder |
 
@@ -104,7 +105,7 @@ Results are grouped by station ID (CDEC) or site code (USGS) and sorted by time.
 
 ## Hosting
 
-AWS Amplify app `d5guxeme731au` (us-west-2), deploying from `main`; rivers.danefrazier.com is AVAILABLE. `customHttp.yml` sets the response headers; its `connect-src` must list the data service's address once deployed.
+AWS Amplify app `d5guxeme731au` (us-west-2, account `092724598738`), deploying from `main`; rivers.danefrazier.com is AVAILABLE. `amplify.yml` holds the build settings (Node 26 LTS); `customHttp.yml` sets the response headers; its `connect-src` must list the data service's address once deployed.
 
 ## Data service
 

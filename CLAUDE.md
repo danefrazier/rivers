@@ -12,7 +12,7 @@ React + Vite, Node 26. `npm run dev`, `npm test` (Vitest), `npm run test:e2e` (C
 
 Facts that bite: CDEC dates are Pacific Standard Time all year; USGS is read from `api.waterdata.usgs.gov` (the legacy `waterservices.usgs.gov` shuts down 2027-02-22); at most 9 lines per chart (palette).
 
-AWS: the data service goes in its own account `rivers-data` (`117409109361`), deployed with the IAM Identity Center profile `rivers` (permission set `RiversDeployer`); never with the CLI's old default credentials (IAM user `cdfw-led-deploy`, being retired). The site stays in Amplify in account `092724598738`. Status 2026-12-09: owner approved the `cdk diff`; deploy blocked until AWS verifies the account for CloudFront (TODO.md). Before any later stack change, show the owner the `cdk diff`.
+AWS: the data service goes in its own account `rivers-data` (`117409109361`), deployed with the IAM Identity Center profile `rivers` (permission set `RiversDeployer`); never with the CLI's old default credentials (IAM user `cdfw-led-deploy`, keys deactivated 2026-12-10; always pass `--profile`). The site stays in Amplify in account `092724598738`. Status 2026-12-09: owner approved the `cdk diff`; deploy blocked until AWS verifies the account for CloudFront (TODO.md). Before any later stack change, show the owner the `cdk diff`.
 
 No sensitive data is kept in this folder (owner confirmed 2026-12-09).
 

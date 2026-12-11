@@ -215,6 +215,6 @@ Times are Pacific for display; store epoch milliseconds. CDEC dates have no zone
 
 ## Next steps
 
-1. Owner confirms the AWS account and reads DWR's Conditions of Use; then deploy the data service (built and tested in `service/`).
+1. Deploy the data service (built and tested in `service/`) once AWS verifies the `rivers-data` account for CloudFront (account decided 2026-12-09; TODO.md has the steps). Owner reads DWR's Conditions of Use.
 2. Owner answers the remaining questions at the top.
 3. Move `tides` off the legacy USGS service before 2027-02-22.
