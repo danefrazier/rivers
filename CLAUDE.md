@@ -16,7 +16,7 @@ AWS: the data service goes in its own account `rivers-data` (`117409109361`), de
 
 No sensitive data is kept in this folder (owner confirmed 2026-12-09).
 
-Code lives at https://github.com/danefrazier/rivers.git (`origin`, branch `main`). Hosting: AWS Amplify app `d5guxeme731au`, domain rivers.danefrazier.com; a push to `main` releases.
+Code lives at https://github.com/danefrazier/rivers.git (`origin`, branch `main`). Hosting: AWS Amplify app `d5guxeme731au`, domain rivers.danefrazier.com; a push to `main` releases. Build settings are in `amplify.yml` (Node 26 LTS, installed with `libatomic` first), not the Amplify console.
 
 ## Why it exists
 
