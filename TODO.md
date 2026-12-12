@@ -35,6 +35,7 @@
 - [x] **Full north, second batch (2026-12-12):** 23 stations in the Bay Area, Napa, Sonoma and Marin (Russian River with Dry and Mark West Creeks, Napa, Lagunitas, San Lorenzo, Pajaro at Watsonville, Coyote, Guadalupe, Alameda, South Fork Gualala)
 - [x] **Full north, third batch (2026-12-12):** 28 stations on the North Coast: Navarro, Noyo, Eel (with Middle and South Forks, Van Duzen), Mad, Redwood Creek, Mattole, Smith, Klamath (with Shasta, Scott, Salmon, Indian), Trinity (with South Fork)
 - [x] Sacramento tributaries checked (2026-12-12): added the Battle Creek forks; Vina Bridge `VIN` and the Feather fish barrier `TFB` wait for room on charts at the 9-line cap (split the Feather into Upper and Lower?)
+- [x] East slope (2026-12-12): Truckee, Little Truckee, East and West Fork Carson, East Walker (Susan River left out: only 199 daily values)
 - [ ] Delta channels (Georgiana and Steamboat Sloughs, Delta Cross Channel, Old and Middle Rivers, Mokelumne below Walnut Grove): tidal, so decide how to show reversing flow first
 
 - [x] **Filter feature (owner, 2026-12-12):** "Filter by" toggle: county then waterway (default), or waterway then county (county list limited to the counties the waterway runs through)

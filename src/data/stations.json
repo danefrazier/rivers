@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API); 2026-12-12 added 22 stations in the Bay Area, Napa, Sonoma and Marin; 2026-12-12 added 28 stations on the North Coast (Mendocino to Del Norte); 2026-12-12 added the Battle Creek forks",
+  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API); 2026-12-12 added 22 stations in the Bay Area, Napa, Sonoma and Marin; 2026-12-12 added 28 stations on the North Coast (Mendocino to Del Norte); 2026-12-12 added the Battle Creek forks; 2026-12-12 added the east slope (Truckee, Little Truckee, Carson forks, East Walker)",
   "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart. reach = Upper or Lower for a river split into two charts (the Sacramento); the chart name is reach + river. stage.usgs = a USGS parameter code read from the station's USGS site. positionSource = a hand correction to CDEC's position; scripts/check-stations.js skips those. usgsOnly = a USGS gauge with no CDEC page; its three-letter ID starts with U and the station checker skips it.",
   "stations": [
     {
@@ -4136,6 +4136,202 @@
         }
       ],
       "note": "Below a diversion. 350 of 365 daily values in the last year."
+    },
+    {
+      "id": "UTC",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "10337500",
+      "name": "Truckee River at Tahoe City",
+      "river": "Truckee River",
+      "basin": "TRUCKEE RIVER",
+      "county": "PLACER",
+      "lat": 39.166273,
+      "lng": -120.144337,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "The outlet of Lake Tahoe, so this is the lake release."
+    },
+    {
+      "id": "UTK",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "10338000",
+      "name": "Truckee River near Truckee",
+      "river": "Truckee River",
+      "basin": "TRUCKEE RIVER",
+      "county": "PLACER",
+      "lat": 39.29627,
+      "lng": -120.205452,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UTM",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "10339410",
+      "name": "Truckee River below Martis Creek near Truckee",
+      "river": "Truckee River",
+      "basin": "TRUCKEE RIVER",
+      "county": "NEVADA",
+      "lat": 39.353056,
+      "lng": -120.119444,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 40,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UBB",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "10344505",
+      "name": "Truckee River at Boca Bridge",
+      "river": "Truckee River",
+      "basin": "TRUCKEE RIVER",
+      "county": "NEVADA",
+      "lat": 39.385159,
+      "lng": -120.087672,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 60,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below the Little Truckee confluence."
+    },
+    {
+      "id": "UFA",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "10346000",
+      "name": "Truckee River at Farad",
+      "river": "Truckee River",
+      "basin": "TRUCKEE RIVER",
+      "county": "NEVADA",
+      "lat": 39.427936,
+      "lng": -120.03406,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 70,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "Near the California-Nevada line. The Truckee drains to Pyramid Lake, not the sea."
+    },
+    {
+      "id": "ULB",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "10344500",
+      "name": "Little Truckee River below Boca Dam",
+      "river": "Little Truckee River",
+      "basin": "TRUCKEE RIVER",
+      "county": "NEVADA",
+      "lat": 39.386825,
+      "lng": -120.09545,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "Reservoir release (Boca Reservoir)."
+    },
+    {
+      "id": "UEC",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "10308200",
+      "name": "East Fork Carson River below Markleeville Creek",
+      "river": "East Fork Carson River",
+      "basin": "CARSON RIVER",
+      "county": "ALPINE",
+      "lat": 38.714627,
+      "lng": -119.764898,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "The Carson drains to the Carson Sink in Nevada."
+    },
+    {
+      "id": "UWF",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "10310000",
+      "name": "West Fork Carson River at Woodfords",
+      "river": "West Fork Carson River",
+      "basin": "CARSON RIVER",
+      "county": "ALPINE",
+      "lat": 38.769628,
+      "lng": -119.833789,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "The Carson drains to the Carson Sink in Nevada."
+    },
+    {
+      "id": "UEW",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "10293000",
+      "name": "East Walker River near Bridgeport",
+      "river": "East Walker River",
+      "basin": "WALKER RIVER",
+      "county": "MONO",
+      "lat": 38.327696,
+      "lng": -119.214876,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "The Walker drains to Walker Lake in Nevada."
     }
   ],
   "rivers": {
@@ -4604,6 +4800,25 @@
           "river": "Battle Creek",
           "station": "BAT",
           "label": "Battle Creek below Coleman Fish Hatchery (below the fork confluence)"
+        }
+      ]
+    },
+    "Truckee River": {
+      "inflows": [
+        {
+          "river": "Little Truckee River",
+          "station": "ULB",
+          "after": "UTM"
+        }
+      ],
+      "note": "Donner and Prosser Creeks and Martis Creek also add water; Lake Tahoe and the Upper Truckee are left out for now (they feed a lake)."
+    },
+    "Little Truckee River": {
+      "joins": [
+        {
+          "river": "Truckee River",
+          "station": "UBB",
+          "label": "Truckee River at Boca Bridge (below the Little Truckee confluence)"
         }
       ]
     }

@@ -227,6 +227,10 @@ Added (28 stations): Navarro and Noyo; Eel River (below Van Arsdale Dam, Fort Se
 
 Most of the Shasta, Tehama, Glenn and Butte tributaries were already in (Clear, Cow, Battle, Cottonwood, Antelope, Mill, Deer, Big Chico, Butte, Stony). Added: North Fork Battle Creek `BTX` and South Fork Battle Creek `BTB`, `BTI` (all below diversions; 350 of 365 daily values), joining Battle Creek below Coleman hatchery. Left out because the chart is at the 9-line cap: Sacramento River at Vina Bridge `VIN` (360 days; Upper Sacramento) and the Feather at the Thermalito Diversion Dam fish barrier `TFB` (251 days; Feather). Splitting the Feather into Upper and Lower reaches, as the Sacramento is, would make room **[owner to decide]**. Left out for lack of a daily record: `BTW`, `SUW` (Stony near Suwanna Ranch), `DCH` (Deer Creek at Hwy 32), and the small Chico-area creeks. USGS gauges on Cow, Cottonwood, Mill, Deer and Butte Creeks are the same places as stations already listed.
 
+## East slope (added 2026-12-12)
+
+Added (9 stations, all USGS; 361 to 365 daily values in the last year): Truckee River at Tahoe City (the Lake Tahoe release), near Truckee, below Martis Creek, at Boca Bridge and at Farad, with the Little Truckee below Boca Dam joining; East Fork Carson below Markleeville Creek; West Fork Carson at Woodfords; East Walker near Bridgeport. These rivers drain to Nevada lakes (Pyramid, Carson Sink, Walker), not to the sea; their notes say so. Left out: the Upper Truckee and Trout Creek (they feed Lake Tahoe), Stampede and Martis Creek reservoirs, Donner and Prosser Creeks (not checked for a year of data), and the Susan River (Susan near Standish `SSD` has only 199 daily values; Susanville `SSU` has no daily series). Where Donner, Prosser and Martis Creeks join the Truckee is not drawn.
+
 ## Out of scope for now
 
 - Reclamation or levee district data: they do not appear to publish their own flows (see above).
