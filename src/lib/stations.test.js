@@ -59,7 +59,7 @@ describe('byRiver', () => {
   const rivers = byRiver()
   it('orders rivers north to south', () => {
     expect(isNonIncreasing(rivers.map((r) => northMost(r.stations)))).toBe(true)
-    expect(rivers[0].river).toBe('Upper Sacramento River')
+    expect(rivers[0].river).toBe('Klamath River')
   })
   it('orders stations downstream and lists counties', () => {
     const upper = rivers.find((r) => r.river === 'Upper Sacramento River')
@@ -78,7 +78,7 @@ describe('byCounty', () => {
   const counties = byCounty()
   it('orders counties north to south', () => {
     expect(isNonIncreasing(counties.map((c) => northMost(c.rivers.flatMap((r) => r.stations))))).toBe(true)
-    expect(counties[0].county).toBe('SHASTA')
+    expect(counties[0].county).toBe('SISKIYOU')
   })
   it('groups each county by river', () => {
     const yuba = counties.find((c) => c.county === 'YUBA')

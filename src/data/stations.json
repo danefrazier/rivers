@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API); 2026-12-12 added 22 stations in the Bay Area, Napa, Sonoma and Marin",
+  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API); 2026-12-12 added 22 stations in the Bay Area, Napa, Sonoma and Marin; 2026-12-12 added 28 stations on the North Coast (Mendocino to Del Norte)",
   "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart. reach = Upper or Lower for a river split into two charts (the Sacramento); the chart name is reach + river. stage.usgs = a USGS parameter code read from the station's USGS site. positionSource = a hand correction to CDEC's position; scripts/check-stations.js skips those. usgsOnly = a USGS gauge with no CDEC page; its three-letter ID starts with U and the station checker skips it.",
   "stations": [
     {
@@ -3480,6 +3480,599 @@
           "kind": "flow"
         }
       ]
+    },
+    {
+      "id": "EVA",
+      "source": "cdec",
+      "name": "Eel River below Van Arsdale Dam",
+      "river": "Eel River",
+      "basin": "EEL RIVER",
+      "county": "MENDOCINO",
+      "lat": 39.3886,
+      "lng": -123.115,
+      "operator": "Pacific Gas & Electric",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "CDEC lists this as a 24-hour average. Van Arsdale Dam diverts Eel water to the Russian River (Potter Valley project)."
+    },
+    {
+      "id": "FSW",
+      "source": "cdec",
+      "usgs": "11475000",
+      "name": "Eel River at Fort Seward",
+      "river": "Eel River",
+      "basin": "EEL RIVER",
+      "county": "HUMBOLDT",
+      "lat": 40.218201,
+      "lng": -123.63253,
+      "operator": "USGS/DWR-DFM-Hydro-SMN",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "SCO",
+      "source": "cdec",
+      "usgs": "11477000",
+      "name": "Eel River at Scotia",
+      "river": "Eel River",
+      "basin": "EEL RIVER",
+      "county": "HUMBOLDT",
+      "lat": 40.491524,
+      "lng": -124.09977,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 50,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "270 of 365 daily values in the last year. Above the Van Duzen confluence."
+    },
+    {
+      "id": "UDR",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11473900",
+      "name": "Middle Fork Eel River near Dos Rios",
+      "river": "Middle Fork Eel River",
+      "basin": "EEL RIVER",
+      "county": "MENDOCINO",
+      "lat": 39.706236,
+      "lng": -123.325263,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "LEG",
+      "source": "cdec",
+      "usgs": "11475800",
+      "name": "South Fork Eel River at Leggett",
+      "river": "South Fork Eel River",
+      "basin": "EEL RIVER",
+      "county": "MENDOCINO",
+      "lat": 39.874596,
+      "lng": -123.720581,
+      "operator": "USGS/DWR-DFM-Hydro-SMN",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "MRD",
+      "source": "cdec",
+      "usgs": "11476500",
+      "name": "South Fork Eel River near Miranda",
+      "river": "South Fork Eel River",
+      "basin": "EEL RIVER",
+      "county": "HUMBOLDT",
+      "lat": 40.181808,
+      "lng": -123.776146,
+      "operator": "USGS/DWR-DFM-Hydro-SMN",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "BRI",
+      "source": "cdec",
+      "usgs": "11478500",
+      "name": "Van Duzen River near Bridgeville",
+      "river": "Van Duzen River",
+      "basin": "VAN DUZEN RIVER",
+      "county": "HUMBOLDT",
+      "lat": 40.480415,
+      "lng": -123.890877,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "ARC",
+      "source": "cdec",
+      "usgs": "11481000",
+      "name": "Mad River near Arcata",
+      "river": "Mad River",
+      "basin": "MAD RIVER",
+      "county": "HUMBOLDT",
+      "lat": 40.909851,
+      "lng": -124.060616,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "ORK",
+      "source": "cdec",
+      "usgs": "11482500",
+      "name": "Redwood Creek at Orick",
+      "river": "Redwood Creek",
+      "basin": "REDWOOD CREEK",
+      "county": "HUMBOLDT",
+      "lat": 41.29929,
+      "lng": -124.051186,
+      "operator": "USGS/DWR-DFM-Hydro-SMN",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UME",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11468900",
+      "name": "Mattole River near Ettersburg",
+      "river": "Mattole River",
+      "basin": "MATTOLE RIVER",
+      "county": "HUMBOLDT",
+      "lat": 40.139278,
+      "lng": -123.991399,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UMA",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11469000",
+      "name": "Mattole River near Petrolia",
+      "river": "Mattole River",
+      "basin": "MATTOLE RIVER",
+      "county": "HUMBOLDT",
+      "lat": 40.313161,
+      "lng": -124.283354,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "NRN",
+      "source": "cdec",
+      "usgs": "11468000",
+      "name": "Navarro River near Navarro",
+      "river": "Navarro River",
+      "basin": "NAVARRO RIVER",
+      "county": "MENDOCINO",
+      "lat": 39.170456,
+      "lng": -123.668068,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UNO",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11468500",
+      "name": "Noyo River near Fort Bragg",
+      "river": "Noyo River",
+      "basin": "NOYO RIVER",
+      "county": "MENDOCINO",
+      "lat": 39.428181,
+      "lng": -123.73777,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "JED",
+      "source": "cdec",
+      "usgs": "11532500",
+      "name": "Smith River near Crescent City",
+      "river": "Smith River",
+      "basin": "SMITH RIVER",
+      "county": "DEL NORTE",
+      "lat": 41.791504,
+      "lng": -124.076187,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "The Smith has no dams on its main stem."
+    },
+    {
+      "id": "UIG",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11516530",
+      "name": "Klamath River below Iron Gate Dam",
+      "river": "Klamath River",
+      "basin": "KLAMATH RIVER",
+      "county": "SISKIYOU",
+      "lat": 41.92788,
+      "lng": -122.444165,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "The lowest of the Klamath dams was at Iron Gate; the gauge keeps its name."
+    },
+    {
+      "id": "KSV",
+      "source": "cdec",
+      "usgs": "11520500",
+      "name": "Klamath River near Seiad Valley",
+      "river": "Klamath River",
+      "basin": "KLAMATH RIVER",
+      "county": "SISKIYOU",
+      "lat": 41.853737,
+      "lng": -123.232277,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "OLS",
+      "source": "cdec",
+      "usgs": "11523000",
+      "name": "Klamath River at Orleans",
+      "river": "Klamath River",
+      "basin": "KLAMATH RIVER",
+      "county": "HUMBOLDT",
+      "lat": 41.303459,
+      "lng": -123.5345,
+      "operator": "USGS/DWR-DFM-Hydro-SMN",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "KNK",
+      "source": "cdec",
+      "usgs": "11530500",
+      "name": "Klamath River near Klamath",
+      "river": "Klamath River",
+      "basin": "KLAMATH RIVER",
+      "county": "DEL NORTE",
+      "lat": 41.510956,
+      "lng": -123.979515,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 40,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below the Trinity confluence."
+    },
+    {
+      "id": "UYR",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11517500",
+      "name": "Shasta River near Yreka",
+      "river": "Shasta River",
+      "basin": "KLAMATH RIVER",
+      "county": "SISKIYOU",
+      "lat": 41.82288,
+      "lng": -122.595557,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UFJ",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11519500",
+      "name": "Scott River near Fort Jones",
+      "river": "Scott River",
+      "basin": "KLAMATH RIVER",
+      "county": "SISKIYOU",
+      "lat": 41.640656,
+      "lng": -123.015009,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "IHC",
+      "source": "cdec",
+      "usgs": "11521500",
+      "name": "Indian Creek near Happy Camp",
+      "river": "Indian Creek",
+      "basin": "KLAMATH RIVER",
+      "county": "SISKIYOU",
+      "lat": 41.835125,
+      "lng": -123.38311,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "USM",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11522500",
+      "name": "Salmon River at Somes Bar",
+      "river": "Salmon River",
+      "basin": "KLAMATH RIVER",
+      "county": "SISKIYOU",
+      "lat": 41.376488,
+      "lng": -123.476961,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "CLE",
+      "source": "cdec",
+      "name": "Trinity Dam (Trinity Lake)",
+      "river": "Trinity River",
+      "basin": "TRINITY RIVER",
+      "county": "TRINITY",
+      "lat": 40.801,
+      "lng": -122.762,
+      "operator": "US Bureau of Reclamation",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Reservoir release; the river below the dam may carry less after diversions. Part of the release is sent through a tunnel to the Sacramento River (Whiskeytown)."
+    },
+    {
+      "id": "ULW",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11525500",
+      "name": "Trinity River at Lewiston",
+      "river": "Trinity River",
+      "basin": "TRINITY RIVER",
+      "county": "TRINITY",
+      "lat": 40.724722,
+      "lng": -122.801111,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below Lewiston Dam."
+    },
+    {
+      "id": "DGC",
+      "source": "cdec",
+      "usgs": "11525854",
+      "name": "Trinity River at Douglas City",
+      "river": "Trinity River",
+      "basin": "TRINITY RIVER",
+      "county": "TRINITY",
+      "lat": 40.645279,
+      "lng": -122.956665,
+      "operator": "US Geological Survey/US Bureau of Reclamation",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UJC",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11526250",
+      "name": "Trinity River at Junction City",
+      "river": "Trinity River",
+      "basin": "TRINITY RIVER",
+      "county": "TRINITY",
+      "lat": 40.728477,
+      "lng": -123.061974,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 40,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "HPA",
+      "source": "cdec",
+      "usgs": "11530000",
+      "name": "Trinity River at Hoopa",
+      "river": "Trinity River",
+      "basin": "TRINITY RIVER",
+      "county": "HUMBOLDT",
+      "lat": 41.04985,
+      "lng": -123.673668,
+      "operator": "USGS/DWR-DFM-Hydro-SMN",
+      "role": "river",
+      "order": 60,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UHY",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11528700",
+      "name": "South Fork Trinity River below Hyampom",
+      "river": "South Fork Trinity River",
+      "basin": "TRINITY RIVER",
+      "county": "TRINITY",
+      "lat": 40.649831,
+      "lng": -123.494172,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
     }
   ],
   "rivers": {
@@ -3802,6 +4395,134 @@
           "river": "Russian River",
           "station": "HAC",
           "label": "Russian River near Hacienda Bridge (below the Mark West confluence)"
+        }
+      ]
+    },
+    "Eel River": {
+      "inflows": [
+        {
+          "river": "Middle Fork Eel River",
+          "station": "UDR",
+          "after": "EVA"
+        },
+        {
+          "river": "South Fork Eel River",
+          "station": "MRD",
+          "after": "FSW"
+        }
+      ],
+      "note": "The Van Duzen joins below Scotia, with no gauge below the confluence [VERIFY]. The Eel reaches the Pacific below Fernbridge."
+    },
+    "Middle Fork Eel River": {
+      "joins": [
+        {
+          "river": "Eel River",
+          "station": "FSW",
+          "label": "Eel River at Fort Seward (below the Middle Fork confluence)"
+        }
+      ]
+    },
+    "South Fork Eel River": {
+      "joins": [
+        {
+          "river": "Eel River",
+          "station": "SCO",
+          "label": "Eel River at Scotia (below the South Fork confluence)"
+        }
+      ]
+    },
+    "Van Duzen River": {
+      "note": "Joins the Eel below Scotia, where no gauge reports [VERIFY]."
+    },
+    "Klamath River": {
+      "inflows": [
+        {
+          "river": "Shasta River",
+          "station": "UYR",
+          "after": "UIG"
+        },
+        {
+          "river": "Scott River",
+          "station": "UFJ",
+          "after": "UIG"
+        },
+        {
+          "river": "Indian Creek",
+          "station": "IHC",
+          "after": "KSV"
+        },
+        {
+          "river": "Salmon River",
+          "station": "USM",
+          "after": "KSV"
+        },
+        {
+          "river": "Trinity River",
+          "station": "HPA",
+          "after": "OLS"
+        }
+      ],
+      "note": "Shasta and Scott Rivers join above Seiad Valley; Indian Creek (Happy Camp) and the Salmon (Somes Bar) join above Orleans; the Trinity joins at Weitchpec, above the Klamath gauge [VERIFY exact places]."
+    },
+    "Shasta River": {
+      "joins": [
+        {
+          "river": "Klamath River",
+          "station": "KSV",
+          "label": "Klamath River near Seiad Valley (below the Shasta confluence)"
+        }
+      ]
+    },
+    "Scott River": {
+      "joins": [
+        {
+          "river": "Klamath River",
+          "station": "KSV",
+          "label": "Klamath River near Seiad Valley (below the Scott confluence)"
+        }
+      ]
+    },
+    "Indian Creek": {
+      "joins": [
+        {
+          "river": "Klamath River",
+          "station": "OLS",
+          "label": "Klamath River at Orleans (below the Indian Creek confluence)"
+        }
+      ]
+    },
+    "Salmon River": {
+      "joins": [
+        {
+          "river": "Klamath River",
+          "station": "OLS",
+          "label": "Klamath River at Orleans (below the Salmon confluence)"
+        }
+      ]
+    },
+    "Trinity River": {
+      "inflows": [
+        {
+          "river": "South Fork Trinity River",
+          "station": "UHY",
+          "after": "UJC"
+        }
+      ],
+      "joins": [
+        {
+          "river": "Klamath River",
+          "station": "KNK",
+          "label": "Klamath River near Klamath (below the Trinity confluence)"
+        }
+      ],
+      "note": "The North Fork Trinity gauge at Helena has no data and the one above it only 37 days, so neither is shown."
+    },
+    "South Fork Trinity River": {
+      "joins": [
+        {
+          "river": "Trinity River",
+          "station": "HPA",
+          "label": "Trinity River at Hoopa (below the South Fork confluence)"
         }
       ]
     }

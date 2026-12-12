@@ -217,6 +217,12 @@ Checked 2026-12-12 with CDEC's station search and the USGS `latest-continuous` a
 
 Added (23 stations): Russian River (Lake Mendocino release `COY`, Hopland, Cloverdale, Geyserville, near Healdsburg, Hacienda Bridge) with Dry Creek (Warm Springs release `WRS`, mouth) and Mark West Creek joining; Napa River (St Helena, near Napa); Lagunitas Creek (Samuel P Taylor, Point Reyes Station); San Lorenzo River (Big Trees, Santa Cruz); Pajaro at Watsonville; Coyote Creek (below Coyote Reservoir, Milpitas); Guadalupe River; Alameda Creek (below Calaveras Creek, Niles); South Fork Gualala River. Daily values in the last year: 361 to 365 for most; `HEA` 297, `STH` 289, `NAP` 321. The Russian near Windsor (USGS 11465390) had only 184 days and is left out. Skipped: tiny or urban creeks reading under about 5 cfs, the Cache Creek and Putah feeders of lakes (Kelsey, North Fork Cache, Putah near Guenoc), the Delta channels (tidal; their own batch later).
 
+## North Coast (added 2026-12-12)
+
+Added (28 stations): Navarro and Noyo; Eel River (below Van Arsdale Dam, Fort Seward, Scotia) with the Middle Fork (Dos Rios) and South Fork (Leggett, Miranda) and the Van Duzen (Bridgeville); Mad River (Arcata); Redwood Creek (Orick); Mattole (Ettersburg, Petrolia); Smith (Crescent City); Klamath (below Iron Gate, Seiad Valley, Orleans, near Klamath) with Shasta, Scott, Salmon and Indian joining; Trinity (Trinity Dam, Lewiston, Douglas City, Junction City, Hoopa) with the South Fork. All have 327 to 365 daily values in the last year except `SCO` Scotia (270). Left out: Trinity above the North Fork near Helena (USGS 11526400, 37 days) and the North Fork at Helena (no data), which are new or dark. The CDEC dam gauge `EVA` is a 24-hour average. Join points on the Klamath and Eel come from gauge names and general knowledge, so they are marked **[VERIFY]**.
+
+`npm run stations:check` reports "fetch failed" and sometimes "sensor not listed" when CDEC is limiting requests (2026-12-12, after heavy querying); that is throttling, not a mismatch. Wait and rerun.
+
 ## Out of scope for now
 
 - Reclamation or levee district data: they do not appear to publish their own flows (see above).
