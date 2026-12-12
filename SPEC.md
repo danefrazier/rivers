@@ -213,6 +213,10 @@ Checked 2026-12-12 with CDEC's station search and the USGS `latest-continuous` a
 - Skipped on purpose: gauges on dry creeks (Cantua, Los Gatos, Panoche, Gabilan, all 0 cfs), and rivers that only feed a reservoir (Kaweah at Three Rivers, Mill Creek near Piedra, San Antonio near Lockwood).
 - Nacimiento and San Antonio releases (Salinas) are not tracked.
 
+## Bay Area, Napa, Sonoma and Marin (added 2026-12-12)
+
+Added (23 stations): Russian River (Lake Mendocino release `COY`, Hopland, Cloverdale, Geyserville, near Healdsburg, Hacienda Bridge) with Dry Creek (Warm Springs release `WRS`, mouth) and Mark West Creek joining; Napa River (St Helena, near Napa); Lagunitas Creek (Samuel P Taylor, Point Reyes Station); San Lorenzo River (Big Trees, Santa Cruz); Pajaro at Watsonville; Coyote Creek (below Coyote Reservoir, Milpitas); Guadalupe River; Alameda Creek (below Calaveras Creek, Niles); South Fork Gualala River. Daily values in the last year: 361 to 365 for most; `HEA` 297, `STH` 289, `NAP` 321. The Russian near Windsor (USGS 11465390) had only 184 days and is left out. Skipped: tiny or urban creeks reading under about 5 cfs, the Cache Creek and Putah feeders of lakes (Kelsey, North Fork Cache, Putah near Guenoc), the Delta channels (tidal; their own batch later).
+
 ## Out of scope for now
 
 - Reclamation or levee district data: they do not appear to publish their own flows (see above).

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API)",
+  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API); 2026-12-12 added 22 stations in the Bay Area, Napa, Sonoma and Marin",
   "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart. reach = Upper or Lower for a river split into two charts (the Sacramento); the chart name is reach + river. stage.usgs = a USGS parameter code read from the station's USGS site. positionSource = a hand correction to CDEC's position; scripts/check-stations.js skips those. usgsOnly = a USGS gauge with no CDEC page; its three-letter ID starts with U and the station checker skips it.",
   "stations": [
     {
@@ -3012,6 +3012,474 @@
           "kind": "flow"
         }
       ]
+    },
+    {
+      "id": "COY",
+      "source": "cdec",
+      "name": "Coyote Valley Dam (Lake Mendocino)",
+      "river": "Russian River",
+      "basin": "RUSSIAN RIVER",
+      "county": "MENDOCINO",
+      "lat": 39.197,
+      "lng": -123.186,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Reservoir release; the river below the dam may carry less after diversions. The dam is on the East Fork; the release meets the Russian near Calpella."
+    },
+    {
+      "id": "HOP",
+      "source": "cdec",
+      "usgs": "11462500",
+      "name": "Russian River near Hopland",
+      "river": "Russian River",
+      "basin": "RUSSIAN RIVER",
+      "county": "MENDOCINO",
+      "lat": 39.026562,
+      "lng": -123.130562,
+      "operator": "USGS/USACE",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "CLV",
+      "source": "cdec",
+      "usgs": "11463000",
+      "name": "Russian River at Cloverdale",
+      "river": "Russian River",
+      "basin": "RUSSIAN RIVER",
+      "county": "MENDOCINO",
+      "lat": 38.879349,
+      "lng": -123.053612,
+      "operator": "CA Dept of Water Resources/DFM-Hydro-SMN",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UGV",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11463500",
+      "name": "Russian River at Geyserville",
+      "river": "Russian River",
+      "basin": "RUSSIAN RIVER",
+      "county": "SONOMA",
+      "lat": 38.712645,
+      "lng": -122.895792,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 40,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "HEA",
+      "source": "cdec",
+      "usgs": "11464000",
+      "name": "Russian River near Healdsburg",
+      "river": "Russian River",
+      "basin": "RUSSIAN RIVER",
+      "county": "SONOMA",
+      "lat": 38.613243,
+      "lng": -122.83638,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 50,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Above the Dry Creek confluence. 297 of 365 daily values in the last year."
+    },
+    {
+      "id": "HAC",
+      "source": "cdec",
+      "usgs": "11467000",
+      "name": "Russian River near Hacienda Bridge",
+      "river": "Russian River",
+      "basin": "RUSSIAN RIVER",
+      "county": "SONOMA",
+      "lat": 38.508522,
+      "lng": -122.927773,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 60,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below the Dry Creek and Mark West Creek confluences. The Windsor gauge (USGS 11465390) has only about half a year of data and is left out."
+    },
+    {
+      "id": "WRS",
+      "source": "cdec",
+      "name": "Warm Springs Dam (Lake Sonoma)",
+      "river": "Dry Creek",
+      "basin": "RUSSIAN RIVER",
+      "county": "SONOMA",
+      "lat": 38.723,
+      "lng": -123.01,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Reservoir release; the river below the dam may carry less after diversions."
+    },
+    {
+      "id": "DRY",
+      "source": "cdec",
+      "usgs": "11465350",
+      "name": "Dry Creek near Healdsburg",
+      "river": "Dry Creek",
+      "basin": "RUSSIAN RIVER",
+      "county": "SONOMA",
+      "lat": 38.58741,
+      "lng": -122.862213,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UMW",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11466800",
+      "name": "Mark West Creek near Mirabel Heights",
+      "river": "Mark West Creek",
+      "basin": "RUSSIAN RIVER",
+      "county": "SONOMA",
+      "lat": 38.494039,
+      "lng": -122.853288,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "STH",
+      "source": "cdec",
+      "usgs": "11456000",
+      "name": "Napa River near St Helena",
+      "river": "Napa River",
+      "basin": "NAPA RIVER",
+      "county": "NAPA",
+      "lat": 38.511299,
+      "lng": -122.455811,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "289 of 365 daily values in the last year."
+    },
+    {
+      "id": "NAP",
+      "source": "cdec",
+      "usgs": "11458000",
+      "name": "Napa River near Napa",
+      "river": "Napa River",
+      "basin": "NAPA RIVER",
+      "county": "NAPA",
+      "lat": 38.368244,
+      "lng": -122.303307,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Not checked for tidal influence."
+    },
+    {
+      "id": "ULT",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11460400",
+      "name": "Lagunitas Creek at Samuel P Taylor State Park",
+      "river": "Lagunitas Creek",
+      "basin": "LAGUNITAS CREEK",
+      "county": "MARIN",
+      "lat": 38.026826,
+      "lng": -122.736334,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below Kent Lake (Peters Dam); a salmon and steelhead stream."
+    },
+    {
+      "id": "ULP",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11460600",
+      "name": "Lagunitas Creek near Point Reyes Station",
+      "river": "Lagunitas Creek",
+      "basin": "LAGUNITAS CREEK",
+      "county": "MARIN",
+      "lat": 38.0802,
+      "lng": -122.784435,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "USB",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11160500",
+      "name": "San Lorenzo River at Big Trees",
+      "river": "San Lorenzo River",
+      "basin": "SAN LORENZO RIVER",
+      "county": "SANTA CRUZ",
+      "lat": 37.044393,
+      "lng": -122.072464,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "USC",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11161000",
+      "name": "San Lorenzo River at Santa Cruz",
+      "river": "San Lorenzo River",
+      "basin": "SAN LORENZO RIVER",
+      "county": "SANTA CRUZ",
+      "lat": 36.990783,
+      "lng": -122.031908,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UWA",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11159500",
+      "name": "Pajaro River at Watsonville",
+      "river": "Pajaro River",
+      "basin": "PAJARO RIVER",
+      "county": "SANTA CRUZ",
+      "lat": 36.905611,
+      "lng": -121.751889,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UCY",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11169860",
+      "name": "Coyote Creek below Coyote Reservoir",
+      "river": "Coyote Creek",
+      "basin": "COYOTE CREEK",
+      "county": "SANTA CLARA",
+      "lat": 37.122966,
+      "lng": -121.55268,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "Reservoir release (Coyote Reservoir, near San Martin)."
+    },
+    {
+      "id": "UCM",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11172175",
+      "name": "Coyote Creek above Hwy 237 at Milpitas",
+      "river": "Coyote Creek",
+      "basin": "COYOTE CREEK",
+      "county": "SANTA CLARA",
+      "lat": 37.422162,
+      "lng": -121.927458,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UGU",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11169025",
+      "name": "Guadalupe River above Hwy 101 at San Jose",
+      "river": "Guadalupe River",
+      "basin": "GUADALUPE RIVER",
+      "county": "SANTA CLARA",
+      "lat": 37.37383,
+      "lng": -121.933013,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UAL",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11173510",
+      "name": "Alameda Creek below Calaveras Creek near Sunol",
+      "river": "Alameda Creek",
+      "basin": "ALAMEDA CREEK",
+      "county": "ALAMEDA",
+      "lat": 37.503547,
+      "lng": -121.824677,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UNI",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11179000",
+      "name": "Alameda Creek near Niles",
+      "river": "Alameda Creek",
+      "basin": "ALAMEDA CREEK",
+      "county": "ALAMEDA",
+      "lat": 37.587119,
+      "lng": -121.960752,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "USG",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11467510",
+      "name": "South Fork Gualala River near The Sea Ranch",
+      "river": "South Fork Gualala River",
+      "basin": "GUALALA RIVER",
+      "county": "SONOMA",
+      "lat": 38.709029,
+      "lng": -123.426639,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
     }
   ],
   "rivers": {
@@ -3301,6 +3769,39 @@
         {
           "river": "Pajaro River",
           "station": "CHT"
+        }
+      ]
+    },
+    "Russian River": {
+      "inflows": [
+        {
+          "river": "Dry Creek",
+          "station": "DRY",
+          "after": "HEA"
+        },
+        {
+          "river": "Mark West Creek",
+          "station": "UMW",
+          "after": "HEA"
+        }
+      ],
+      "note": "Dry Creek and Mark West Creek join below Healdsburg and above Hacienda Bridge (Windsor gauge omitted); the Russian reaches the Pacific at Jenner."
+    },
+    "Dry Creek": {
+      "joins": [
+        {
+          "river": "Russian River",
+          "station": "HAC",
+          "label": "Russian River near Hacienda Bridge (below the Dry Creek confluence)"
+        }
+      ]
+    },
+    "Mark West Creek": {
+      "joins": [
+        {
+          "river": "Russian River",
+          "station": "HAC",
+          "label": "Russian River near Hacienda Bridge (below the Mark West confluence)"
         }
       ]
     }

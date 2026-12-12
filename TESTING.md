@@ -10,7 +10,7 @@ npm run test:live        # live check of CDEC, NOAA, USGS (and the data service 
 npm run stations:check   # compare stations.json with CDEC's station pages (read-only; about a minute)
 ```
 
-On 2026-12-12: 190 unit tests and 7 browser tests pass; the live check passed for CDEC, NOAA and USGS; all 105 CDEC stations matched CDEC (8 USGS-only stations are skipped).
+On 2026-12-12: 212 unit tests and 7 browser tests pass; the live check passed for CDEC, NOAA and USGS; all 115 CDEC stations matched CDEC (21 USGS-only stations are skipped).
 
 `src/lib/readings.test.js` covers, using response shapes copied from the live services on 2026-12-09:
 
