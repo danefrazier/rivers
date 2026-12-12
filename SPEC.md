@@ -238,6 +238,10 @@ Added (9 stations, all USGS; 361 to 365 daily values in the last year): Truckee 
 - **Delta:** `Sacramento Delta channels` (above the Cross Channel, the Cross Channel, below Georgiana, Threemile Slough) and `South Delta channels` (Grant Line, Old River at Bacon Island, Middle River, Dutch Slough, San Joaquin at Jersey Point). Tidal flow reverses, so the chart runs below zero and negative flow is red (owner, 2026-12-12). Jersey Point swings about 150,000 cfs each way and dwarfs the rest; hide it in the legend to see the others. Four spot checks across the year confirmed data at the USGS ones; `DLC` has no daily series (recent hourly only).
 - **A USGS "latest" value can be years old.** Ten Delta gauges looked live in the `latest-continuous` list but last reported in October 2025 (Grant Line in 2005), so they were left out. Every USGS gauge already on the site was re-checked: all fresh. The one exception was USGS 11254000 at Mendota (last reading 2021), which was attached to `MEN`; that link is removed, so `MEN` reads CDEC only.
 
+## If CloudFront stays blocked (2026-12-12)
+
+The Lambda job is the same in every design; only how browsers read its files changes. Current: private S3 + CloudFront (cached, CORS and security headers declared in the stack, no code on the request path). Alternatives, if AWS has not enabled CloudFront on `rivers-data` after about three days: **B**, a public S3 bucket read over HTTPS with a CORS rule (small, temporary debt; may be refused by the Workloads SCPs, so check that first), or **A**, a Lambda function URL (largest debt: public code on the request path, unmetered cost, hand-written CORS). Both need a new `cdk diff`, a SECURITY.md update and a later migration back to CloudFront. Decision (owner, 2026-12-12): wait for AWS (case 179710392700466).
+
 ## Out of scope for now
 
 - Reclamation or levee district data: they do not appear to publish their own flows (see above).

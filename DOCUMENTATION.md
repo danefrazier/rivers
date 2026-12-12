@@ -112,4 +112,6 @@ AWS Amplify app `d5guxeme731au` (us-west-2, account `092724598738`), deploying f
 
 ## Data service
 
+Until it deploys, every CDEC-only station (all of the Upper Feather, for instance) shows `unavail` on the deployed site; USGS and NOAA stations are unaffected, and localhost works because the dev server forwards CDEC. Fallback designs if CloudFront stays blocked are in SECURITY.md (Data service).
+
 Built and tested, **not yet deployed** (2026-12-09; waiting on the owner, see TODO.md). An hourly Lambda copies every CDEC series the app uses (165) to S3, keeping 32 days; CloudFront serves the files to the site only. Details, costs and deploy steps: `service/README.md`.
