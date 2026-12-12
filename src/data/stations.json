@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-09",
-  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart. reach = Upper or Lower for a river split into two charts (the Sacramento); the chart name is reach + river. stage.usgs = a USGS parameter code read from the station's USGS site. positionSource = a hand correction to CDEC's position; scripts/check-stations.js skips those.",
+  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API)",
+  "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart. reach = Upper or Lower for a river split into two charts (the Sacramento); the chart name is reach + river. stage.usgs = a USGS parameter code read from the station's USGS site. positionSource = a hand correction to CDEC's position; scripts/check-stations.js skips those. usgsOnly = a USGS gauge with no CDEC page; its three-letter ID starts with U and the station checker skips it.",
   "stations": [
     {
       "id": "SHA",
@@ -1429,7 +1429,7 @@
       "lng": -121.266327,
       "operator": "USGS/DWR",
       "role": "river",
-      "order": 10,
+      "order": 70,
       "sensors": [
         {
           "num": 20,
@@ -2467,6 +2467,551 @@
         }
       },
       "note": "Level only (Rumsey gauge). Clear Lake drains to Cache Creek through Cache Creek Dam."
+    },
+    {
+      "id": "UFR",
+      "source": "usgs",
+      "usgs": "11251000",
+      "name": "San Joaquin River below Friant Dam",
+      "river": "San Joaquin River",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "FRESNO",
+      "lat": 36.984394,
+      "lng": -119.724312,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "The release from Friant Dam (Millerton Lake), less what the Friant canals take.",
+      "usgsOnly": true
+    },
+    {
+      "id": "GRF",
+      "source": "cdec",
+      "name": "San Joaquin River at Gravelly Ford",
+      "river": "San Joaquin River",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "FRESNO",
+      "lat": 36.798,
+      "lng": -120.16,
+      "operator": "US Bureau of Reclamation",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "MEN",
+      "source": "cdec",
+      "usgs": "11254000",
+      "name": "San Joaquin River near Mendota",
+      "river": "San Joaquin River",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "FRESNO",
+      "lat": 36.810505,
+      "lng": -120.378227,
+      "operator": "US Bureau of Reclamation",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "FFB",
+      "source": "cdec",
+      "usgs": "11261500",
+      "name": "San Joaquin River at Fremont Ford Bridge",
+      "river": "San Joaquin River",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "MERCED",
+      "lat": 37.30994,
+      "lng": -120.931038,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 40,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UJA",
+      "source": "usgs",
+      "usgs": "11273400",
+      "name": "San Joaquin River above the Merced River, near Newman",
+      "river": "San Joaquin River",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "STANISLAUS",
+      "lat": 37.347188,
+      "lng": -120.97614,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 55,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "usgsOnly": true
+    },
+    {
+      "id": "NEW",
+      "source": "cdec",
+      "usgs": "11274000",
+      "name": "San Joaquin River near Newman",
+      "river": "San Joaquin River",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "MERCED",
+      "lat": 37.350494,
+      "lng": -120.97715,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 60,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below the Merced confluence."
+    },
+    {
+      "id": "SSH",
+      "source": "cdec",
+      "usgs": "11261100",
+      "name": "Salt Slough at Hwy 165 near Stevinson",
+      "river": "Salt Slough",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "MERCED",
+      "lat": 37.2478,
+      "lng": -120.8511,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "MSG",
+      "source": "cdec",
+      "usgs": "11262900",
+      "name": "Mud Slough near Gustine",
+      "river": "Mud Slough",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "MERCED",
+      "lat": 37.2625,
+      "lng": -120.9056,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "MMF",
+      "source": "cdec",
+      "name": "Merced River below Merced Falls",
+      "river": "Merced River",
+      "basin": "MERCED RIVER",
+      "county": "MERCED",
+      "lat": 37.522,
+      "lng": -120.331,
+      "operator": "Merced Irrigation District",
+      "role": "river",
+      "order": 15,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "CRS",
+      "source": "cdec",
+      "name": "Merced River at Cressy",
+      "river": "Merced River",
+      "basin": "MERCED RIVER",
+      "county": "MERCED",
+      "lat": 37.425,
+      "lng": -120.663,
+      "operator": "CA Dept of Water Resources/South Central Region Office",
+      "role": "river",
+      "order": 25,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "PNF",
+      "source": "cdec",
+      "name": "Pine Flat Dam (Pine Flat Lake)",
+      "river": "Kings River",
+      "basin": "KINGS RIVER",
+      "county": "FRESNO",
+      "lat": 36.833,
+      "lng": -119.325,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Reservoir release; the river below the dam may carry less after diversions."
+    },
+    {
+      "id": "AMW",
+      "source": "cdec",
+      "name": "Kings River below Army Weir",
+      "river": "Kings River",
+      "basin": "KINGS RIVER",
+      "county": "KINGS",
+      "lat": 36.386,
+      "lng": -119.787,
+      "operator": "US Army Corps of Engineers",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Flow at the Army Weir; there is no CDEC daily series for this gauge, so only recent hourly readings were checked (2026-12-12)."
+    },
+    {
+      "id": "JBP",
+      "source": "cdec",
+      "name": "James Bypass",
+      "river": "Kings River",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "FRESNO",
+      "lat": 36.653,
+      "lng": -120.18,
+      "operator": "Reclamation District 1606",
+      "role": "bypass",
+      "order": 30,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Carries Kings River flood water toward the San Joaquin [VERIFY route and when it flows]. No CDEC daily series; only recent hourly readings were checked (2026-12-12)."
+    },
+    {
+      "id": "TRM",
+      "source": "cdec",
+      "name": "Terminus Dam (Lake Kaweah)",
+      "river": "Kaweah River",
+      "basin": "KAWEAH RIVER",
+      "county": "TULARE",
+      "lat": 36.415,
+      "lng": -119.002,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Reservoir release; the river below the dam may carry less after diversions. The Kaweah drains to the Tulare Lake basin."
+    },
+    {
+      "id": "SCC",
+      "source": "cdec",
+      "name": "Success Dam (Lake Success)",
+      "river": "Tule River",
+      "basin": "TULE RIVER",
+      "county": "TULARE",
+      "lat": 36.056667,
+      "lng": -118.924167,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Reservoir release; the river below the dam may carry less after diversions. The Tule drains to the Tulare Lake basin."
+    },
+    {
+      "id": "HID",
+      "source": "cdec",
+      "name": "Hidden Dam (Hensley Lake)",
+      "river": "Fresno River",
+      "basin": "FRESNO RIVER",
+      "county": "MADERA",
+      "lat": 37.109559,
+      "lng": -119.885255,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Reservoir release; the river below the dam may carry less after diversions."
+    },
+    {
+      "id": "BUC",
+      "source": "cdec",
+      "name": "Buchanan Dam (Eastman Lake)",
+      "river": "Chowchilla River",
+      "basin": "CHOWCHILLA RIVER",
+      "county": "MADERA",
+      "lat": 37.213,
+      "lng": -119.97,
+      "operator": "US Army Corps of Engineers",
+      "role": "reservoir",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 23,
+          "dur": "H",
+          "kind": "outflow"
+        }
+      ],
+      "note": "Reservoir release; the river below the dam may carry less after diversions."
+    },
+    {
+      "id": "BRA",
+      "source": "cdec",
+      "usgs": "11150500",
+      "name": "Salinas River near Bradley",
+      "river": "Salinas River",
+      "basin": "SALINAS RIVER",
+      "county": "MONTEREY",
+      "lat": 35.930244,
+      "lng": -120.86879,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UKC",
+      "source": "usgs",
+      "usgs": "11151540",
+      "name": "Salinas River near King City",
+      "river": "Salinas River",
+      "basin": "SALINAS RIVER",
+      "county": "MONTEREY",
+      "lat": 36.203706,
+      "lng": -121.142489,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "usgsOnly": true
+    },
+    {
+      "id": "USO",
+      "source": "usgs",
+      "usgs": "11151700",
+      "name": "Salinas River at Soledad",
+      "river": "Salinas River",
+      "basin": "SALINAS RIVER",
+      "county": "MONTEREY",
+      "lat": 36.411038,
+      "lng": -121.319331,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 30,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "usgsOnly": true
+    },
+    {
+      "id": "UAS",
+      "source": "usgs",
+      "usgs": "11152000",
+      "name": "Arroyo Seco near Soledad",
+      "river": "Arroyo Seco",
+      "basin": "SALINAS RIVER",
+      "county": "MONTEREY",
+      "lat": 36.280521,
+      "lng": -121.322706,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "usgsOnly": true
+    },
+    {
+      "id": "URO",
+      "source": "usgs",
+      "usgs": "11143200",
+      "name": "Carmel River at Robles del Rio",
+      "river": "Carmel River",
+      "basin": "CARMEL RIVER",
+      "county": "MONTEREY",
+      "lat": 36.474861,
+      "lng": -121.728889,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "usgsOnly": true
+    },
+    {
+      "id": "UCA",
+      "source": "usgs",
+      "usgs": "11143250",
+      "name": "Carmel River near Carmel",
+      "river": "Carmel River",
+      "basin": "CARMEL RIVER",
+      "county": "MONTEREY",
+      "lat": 36.539086,
+      "lng": -121.880458,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "usgsOnly": true
+    },
+    {
+      "id": "UWC",
+      "source": "usgs",
+      "usgs": "11156500",
+      "name": "San Benito River near Willow Creek School",
+      "river": "San Benito River",
+      "basin": "SAN BENITO RIVER",
+      "county": "SAN BENITO",
+      "lat": 36.614128,
+      "lng": -121.211361,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "usgsOnly": true
+    },
+    {
+      "id": "SBH",
+      "source": "cdec",
+      "name": "San Benito River at Hwy 156 near Hollister",
+      "river": "San Benito River",
+      "basin": "SAN BENITO RIVER",
+      "county": "SAN BENITO",
+      "lat": 36.851898,
+      "lng": -121.429939,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "No CDEC daily series; only recent hourly readings were checked (2026-12-12)."
+    },
+    {
+      "id": "CHT",
+      "source": "cdec",
+      "usgs": "11159000",
+      "name": "Pajaro River at Chittenden",
+      "river": "Pajaro River",
+      "basin": "PAJARO RIVER",
+      "county": "SANTA CRUZ",
+      "lat": 36.90023,
+      "lng": -121.597725,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
     }
   ],
   "rivers": {
@@ -2536,7 +3081,8 @@
       "joins": [
         {
           "river": "San Joaquin River",
-          "station": "VNS"
+          "station": "NEW",
+          "label": "San Joaquin River near Newman (below the Merced confluence)"
         }
       ]
     },
@@ -2700,6 +3246,63 @@
         }
       ],
       "note": "Shasta to Colusa. Vina Bridge and the tributary creeks (Clear, Cow, Battle, Cottonwood, Mill, Deer and others) are left off to stay within 9 lines; each creek has its own chart."
+    },
+    "San Joaquin River": {
+      "inflows": [
+        {
+          "river": "Salt Slough",
+          "station": "SSH",
+          "after": "FFB"
+        },
+        {
+          "river": "Mud Slough",
+          "station": "MSG",
+          "after": "FFB"
+        }
+      ],
+      "note": "Salt and Mud Sloughs join near Stevinson and Gustine, above the gauge above the Merced (SJA); exactly where is approximate [VERIFY]. The Merced joins between SJA and Newman. The Tuolumne and Stanislaus join above Vernalis. Kings River flood water may arrive through the James Bypass."
+    },
+    "Salt Slough": {
+      "joins": [
+        {
+          "river": "San Joaquin River",
+          "station": "UJA"
+        }
+      ]
+    },
+    "Mud Slough": {
+      "joins": [
+        {
+          "river": "San Joaquin River",
+          "station": "UJA"
+        }
+      ]
+    },
+    "Kings River": {
+      "joins": [
+        {
+          "river": "San Joaquin River",
+          "station": "MEN",
+          "label": "Flood water only, through the James Bypass: San Joaquin River near Mendota [VERIFY]"
+        }
+      ],
+      "note": "Most of the year the Kings is diverted for irrigation and does not reach the San Joaquin; it drains to the Tulare Lake basin."
+    },
+    "Arroyo Seco": {
+      "joins": [
+        {
+          "river": "Salinas River",
+          "station": "USO"
+        }
+      ]
+    },
+    "San Benito River": {
+      "joins": [
+        {
+          "river": "Pajaro River",
+          "station": "CHT"
+        }
+      ]
     }
   }
 }

@@ -10,7 +10,7 @@ npm run test:live        # live check of CDEC, NOAA, USGS (and the data service 
 npm run stations:check   # compare stations.json with CDEC's station pages (read-only; about a minute)
 ```
 
-On 2026-12-09: 163 unit tests and 7 browser tests pass; the live check passed for CDEC, NOAA and USGS; all 88 stations matched CDEC.
+On 2026-12-12: 190 unit tests and 7 browser tests pass; the live check passed for CDEC, NOAA and USGS; all 105 CDEC stations matched CDEC (8 USGS-only stations are skipped).
 
 `src/lib/readings.test.js` covers, using response shapes copied from the live services on 2026-12-09:
 
@@ -19,7 +19,7 @@ On 2026-12-09: 163 unit tests and 7 browser tests pass; the live check passed fo
 - `latestValue` skips trailing unavail readings; `formatValue` prints numbers and `unavail`.
 - CDEC reservoir sensors (7, 23, 76, 85) get the right kind and keep their sensor number; `-9997` becomes unavail.
 
-`src/lib/stations.test.js` checks `stations.json` (unique IDs, every field present and sane, positions inside California, known roles, sensors and duration codes, no two stations at the same place on one river) USGS-sourced stations have a site number and parameter codes; the grouping: rivers and counties north to south (checked as a rule, not a fixed list), stations downstream, each station listed exactly once, one CDEC request per duration code with USGS-sourced stations left out, the USGS site list, and the URL format.
+`src/lib/stations.test.js` checks `stations.json` (unique IDs, every field present and sane, positions inside California, known roles, sensors and duration codes, no two stations at the same place on one river) USGS-sourced stations have a site number and parameter codes (USGS-only stations also start with `U` and keep `usgsOnly`); the grouping: rivers and counties north to south (checked as a rule, not a fixed list), stations downstream, each station listed exactly once, one CDEC request per duration code with USGS-sourced stations left out, the USGS site list, and the URL format.
 
 `src/lib/waterway.test.js` covers which lines each chart shows (the Feather: Oroville, Gridley, Yuba joins, Boyd's Landing, Bear joins, Verona), the Butte path (Butte Creek → Butte Slough with two exits → Sutter Bypass → Verona, with a top-of-chart inflow), the Colusa Basin Drain and Yolo Bypass paths, weirs as link-only stations with crests, the 9-line cap and no shared colors, Colusa keeping its pinned orange while others take free slots, end labels staying 12px apart above the floor, every inflow and join pointing at a real station, source choice with and without CDEC and with the data service (service ahead of the forwarder; a missing file is no data, not an error), the date window, summaries ignoring unavail, loading with `fetch` faked (right sensor kept, placeholders dropped, one failed source not hiding the other), round axis ticks, and how lines split into drawn runs and unavail floor runs (gaps, empty start or end, daily values covering their day). `readings.test.js` also checks that daily CDEC values are dated by their own day.
 

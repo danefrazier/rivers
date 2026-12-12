@@ -6,7 +6,7 @@ A web app for river, bypass and weir flows in California, with a focus on the an
 
 ## Owner's direction (2026-12-09)
 
-- **Scope:** Northern California waterways that end up in the Delta, anadromous rivers and streams first.
+- **Scope (widened 2026-12-12 to "full north"):** California rivers with flow data from the Central Coast and San Joaquin Valley northward (Smith, Klamath, Trinity, Eel, Russian and the rest of the North Coast included), added region by region from the south. Before that (2026-12-09): Northern California waterways that end up in the Delta, anadromous rivers and streams first. Order of picking: the gauge below each dam and the gauges just above and below confluences first; mid-river gauges too if they report all year, and a gauge that has gone dark is noted instead (the Mokelumne below Camanche: no hourly reading at Camanche, `MOK`, `SMR` or `NMR` on 2026-12-12; only the PG&E North Fork gauges above Pardee report). Rivers that only feed a reservoir (the Pit above Shasta) wait. Sources beyond CDEC: USGS (Water Data API) and NOAA.
 - **Track every station by river or stream, and by county.** CDEC's "river basin" is too broad (Clear, Battle, Mill and Deer creeks are all filed under SACRAMENTO RIVER), so each station carries its own `river` field.
 - **Start with the release from the lowest dam on each river:** Shasta for the Sacramento (Shasta County), Oroville for total release to the Feather, Englebright for the Yuba, Camp Far West for the Bear, Nimbus for the American.
 
@@ -202,6 +202,16 @@ Times are Pacific for display; store epoch milliseconds. CDEC dates have no zone
 - Browser tests with CDEC and USGS faked; a live check that the real services still behave as assumed.
 - Documents kept current before every commit: README, DOCUMENTATION, TESTING (with a hands-on checklist from a user's view), SECURITY, TODO, CLAUDE.md. Then ask "Commit and push?".
 - Security notes: what each outside service sees (IP address and what is asked for), terms of use for each data source (NWS and USGS read 2026-12-09, see SECURITY.md; DWR's page refused automated reading, the owner reads it), no secrets in the repository.
+
+## South of the Delta and the Central Coast (added 2026-12-12)
+
+Checked 2026-12-12 with CDEC's station search and the USGS `latest-continuous` and `daily` collections. Added: San Joaquin River Friant (USGS 11251000), Gravelly Ford, Mendota, Fremont Ford, above the Merced (USGS 11273400), Newman; Salt and Mud Sloughs; Merced below Merced Falls and at Cressy; Kings (Pine Flat release, below Army Weir, James Bypass); Kaweah (Terminus) and Tule (Success) releases, which drain to the Tulare Lake basin; Fresno (Hidden) and Chowchilla (Buchanan) releases; Salinas (Bradley, King City, Soledad), Arroyo Seco, Carmel (Robles del Rio, near Carmel), Pajaro (Chittenden), San Benito (Willow Creek School, Hwy 156). Facts and caveats:
+
+- USGS site names settle the order on the San Joaquin: 11273400 is "above Merced R near Newman" and 11274000 is "near Newman", so the Merced joins between them. Where Salt and Mud Sloughs join is approximate **[VERIFY]**.
+- Kings River flood water reaching the San Joaquin through the James Bypass is from general knowledge, not from the data **[VERIFY]**. `AMW`, `JBP` (and `SBH`) have recent hourly readings but no CDEC daily series, so a year of coverage could not be shown.
+- Over the last year (daily values of about 365): `PNF`, `TRM`, `SCC`, `HID`, `BUC` 361 to 364; `MMF` 364, `NEW` 362, `MEN` 361, `GRF` 358, `CRS` 341, `FFB` 262; the USGS gauges 349 to 365.
+- Skipped on purpose: gauges on dry creeks (Cantua, Los Gatos, Panoche, Gabilan, all 0 cfs), and rivers that only feed a reservoir (Kaweah at Three Rivers, Mill Creek near Piedra, San Antonio near Lockwood).
+- Nacimiento and San Antonio releases (Salinas) are not tracked.
 
 ## Out of scope for now
 

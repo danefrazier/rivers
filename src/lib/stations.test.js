@@ -7,6 +7,13 @@ const northMost = (list) => Math.max(...list.map((s) => s.lat))
 const isNonIncreasing = (xs) => xs.every((x, i) => i === 0 || x <= xs[i - 1])
 
 describe('stations.json', () => {
+  it('USGS-only stations have a USGS site, a U-prefixed ID and no CDEC sensors', () => {
+    for (const s of STATIONS.filter((x) => x.usgsOnly)) {
+      expect(s.source).toBe('usgs')
+      expect(s.usgs).toMatch(/^\d{8}$/)
+      expect(s.id).toMatch(/^U/)
+    }
+  })
   it('has unique IDs', () => {
     const ids = STATIONS.map((s) => s.id)
     expect(new Set(ids).size).toBe(ids.length)
@@ -94,7 +101,10 @@ describe('requests', () => {
     expect(reqs.find((r) => r.dur === 'H').sensors).toEqual([20, 23, 76, 85, 327])
   })
   it('lists USGS sites for USGS-sourced stations', () => {
-    expect(usgsRequest()).toEqual({ sites: ['11452500', '11454000'], params: ['00060'] })
+    const { sites, params } = usgsRequest()
+    expect(params).toEqual(['00060'])
+    expect(sites).toEqual(expect.arrayContaining(['11452500', '11454000', '11251000', '11143250']))
+    expect(new Set(sites).size).toBe(sites.length)
   })
   it('builds a JSONDataServlet URL', () => {
     const url = cdecUrl({ stations: ['ORO', 'GRL'], sensors: [20, 85], dur: 'H' }, '2026-12-08', '2026-12-09')

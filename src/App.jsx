@@ -126,7 +126,7 @@ export default function App() {
       <nav className="navbar bg-primary mb-3" data-bs-theme="dark">
         <div className="container-xxl justify-content-start align-items-baseline column-gap-3">
           <h1 className="navbar-brand fs-4 fw-semibold m-0">California Rivers</h1>
-          <span className="navbar-text">Measured flows on Northern California anadromous waterways that drain to the Delta</span>
+          <span className="navbar-text">Measured flows on California rivers, growing north from the San Joaquin Valley and Central Coast</span>
         </div>
       </nav>
 

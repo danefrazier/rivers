@@ -20,6 +20,7 @@ const sensorsListed = (text) => new Set([...text.matchAll(/\|, ?[A-Z/% ]+\|(\d+)
 
 const problems = []
 for (const s of data.stations) {
+  if (s.usgsOnly) continue // USGS gauge with no CDEC page
   let text
   try {
     text = await page(s.id)
@@ -40,5 +41,5 @@ for (const s of data.stations) {
   for (const x of used) if (!listed.has(`${x.num}${x.dur}`)) problems.push(`${s.id}: sensor ${x.num} (${x.dur}) is not listed on CDEC's page`)
   await new Promise((r) => setTimeout(r, 500))
 }
-console.log(problems.length ? problems.join('\n') : `All ${data.stations.length} stations match CDEC.`)
+console.log(problems.length ? problems.join('\n') : `All ${data.stations.filter((s) => !s.usgsOnly).length} CDEC stations match (${data.stations.filter((s) => s.usgsOnly).length} USGS-only skipped).`)
 process.exitCode = problems.length ? 1 : 0
