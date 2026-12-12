@@ -34,8 +34,9 @@
 
 - [x] **Full north, second batch (2026-12-12):** 23 stations in the Bay Area, Napa, Sonoma and Marin (Russian River with Dry and Mark West Creeks, Napa, Lagunitas, San Lorenzo, Pajaro at Watsonville, Coyote, Guadalupe, Alameda, South Fork Gualala)
 - [x] **Full north, third batch (2026-12-12):** 28 stations on the North Coast: Navarro, Noyo, Eel (with Middle and South Forks, Van Duzen), Mad, Redwood Creek, Mattole, Smith, Klamath (with Shasta, Scott, Salmon, Indian), Trinity (with South Fork)
-- [ ] **Filter feature (owner, 2026-12-12):** let the owner switch the filter order: today it is county first, then waterway; add an option for waterway first, then county (pick a waterway, then narrow its level cards and chart to one of the counties it runs through). With 68 waterways in 40 or so counties the county-first list is long, and a river such as the Russian (Mendocino and Sonoma) is easier to find by name. Needs a UI toggle, tests (unit and browser), and TESTING.md and DOCUMENTATION.md updates
 - [ ] Delta channels (Georgiana and Steamboat Sloughs, Delta Cross Channel, Old and Middle Rivers, Mokelumne below Walnut Grove): tidal, so decide how to show reversing flow first
+
+- [x] **Filter feature (owner, 2026-12-12):** "Filter by" toggle: county then waterway (default), or waterway then county (county list limited to the counties the waterway runs through)
 
 ## Waiting on the owner
 

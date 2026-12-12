@@ -10,7 +10,7 @@ npm run test:live        # live check of CDEC, NOAA, USGS (and the data service 
 npm run stations:check   # compare stations.json with CDEC's station pages (read-only; about a minute)
 ```
 
-On 2026-12-12: 240 unit tests and 7 browser tests pass; the live check passed for CDEC, NOAA and USGS; the 132 CDEC stations matched CDEC when last run without throttling (32 USGS-only stations are skipped; see below if `stations:check` shows "fetch failed", which means CDEC is limiting requests, not a mismatch: wait and rerun).
+On 2026-12-12: 243 unit tests and 8 browser tests pass; the live check passed for CDEC, NOAA and USGS; the 132 CDEC stations matched CDEC when last run without throttling (32 USGS-only stations are skipped; see below if `stations:check` shows "fetch failed", which means CDEC is limiting requests, not a mismatch: wait and rerun).
 
 `src/lib/readings.test.js` covers, using response shapes copied from the live services on 2026-12-09:
 
@@ -27,7 +27,7 @@ On 2026-12-12: 240 unit tests and 7 browser tests pass; the live check passed fo
 
 `service/job/collect.test.js` checks the data job: which series it fetches (flow and level, no USGS duplicates), request grouping and chunking, merging (new wins, 32-day window), writing files and `status.json`, leaving a failed group's files alone, and finding series that need a backfill.
 
-`e2e/app.e2e.js` (real Chrome): the Feather opens with level cards, flow chart and table from the data service and NOAA; the legend hides and shows a line in the same color; a county narrows the waterway list and level cards; stations with no level gauge are listed on one line; a weir card labels and draws its crest; a late data service shows a warning; a missing service file shows unavail, not an error. Nothing may reach CDEC or the retired USGS service.
+`e2e/app.e2e.js` (real Chrome): the Feather opens with level cards, flow chart and table from the data service and NOAA; the legend hides and shows a line in the same color; a county narrows the waterway list and level cards; stations with no level gauge are listed on one line; a weir card labels and draws its crest; a late data service shows a warning; a missing service file shows unavail, not an error; the filter can go waterway first, then county (county list limited to the waterway, a waterway the county does not touch clears it). Nothing may reach CDEC or the retired USGS service.
 
 `src/lib/stage.test.js` checks level sources (Colusa and Boyd's Landing on NOAA, Oroville on CDEC elevation, valid NOAA IDs), the choice NOAA, then USGS, then the data service, then CDEC, then unavail with a reason (Putah Creek level from USGS, Camanche daily elevation), NOAA parsing (sorting, -999 as unavail, feet only, stage from the secondary value when the primary is discharge (Freeport), flood stages with unset ones left out, distance below flood stage), loading with `fetch` faked (forecast only after the last reading and only when the range reaches now, CDEC elevation, one NOAA failure not affecting other stations), and the panel scale (round ticks, flood lines only when the river is near them).
 
@@ -45,6 +45,7 @@ Run `npm run dev` and open the page.
 - [ ] Yolo Bypass: Fremont Weir (dashed, about 18 ft below its 32 ft crest), Big Notch gate, Ridge Cut and Cache Creek (dashed), Woodland, Putah Creek (dashed), Lisbon. The level section lists "No level gauge: FWB …, PTF …" instead of empty cards. Cache Creek, Putah Creek and Colusa Basin Drain charts end with the Yolo Bypass (dotted).
 - [ ] Colusa Basin Drain: Hwy 20 (flow about 350 cfs), Riggs Ranch (RD 108, level), Knights Landing gates (level), Ridge Cut (flow about 30 cfs), then Sacramento River at Knights Landing and Yolo Bypass near Woodland (both dotted). The Sacramento chart still has 9 lines.
 - [ ] County "Colusa", Sacramento River: the level section says "Colusa County" and "Showing 1 of 9 stations", with only the Colusa card (about 40.3 ft, about 22.7 ft below action stage 63 ft). The flow chart still has all 9 lines. Back to "All counties": all 9 cards.
+- [ ] "Filter by: Waterway, then county": the Waterway list shows every waterway; pick the Russian River and the County list shows only Mendocino and Sonoma; pick Sonoma and the level section says "those in Sonoma County". Pick a waterway Sonoma does not touch and the county resets. Switch back to "County, then waterway".
 - [ ] The station buttons above the level charts hide and show each one.
 - [ ] Hover a level chart: the time and value, "NWS forecast" over the shaded part.
 - [ ] Hover the flow chart: a line follows the pointer and a box lists each station's value at that time, or "unavail".

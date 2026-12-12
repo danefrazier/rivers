@@ -5,7 +5,7 @@
 | Path | What it is |
 |---|---|
 | `index.html`, `src/main.jsx` | Entry point; loads Bootstrap 5.3.9 CSS (no Bootstrap JS) |
-| `src/App.jsx` | The page: county and waterway pickers, date range, chart and table |
+| `src/App.jsx` | The page: filter-order, county and waterway pickers, date range, chart and table |
 | `src/components/StagePanels.jsx` | River level: one small chart per station, own scale, flood stage lines, NWS forecast, buttons to hide or show each |
 | `src/lib/stage.js` | Where each station's level comes from (NOAA, USGS, the data service or CDEC) and loading it |
 | `src/lib/usgs.js` | USGS Water Data API (`api.waterdata.usgs.gov`, continuous readings): URL, paging, parsing |
@@ -35,6 +35,7 @@
 `src/lib/stations.js`:
 
 - `byRiver()`: rivers north to south (by their northernmost station), stations in downstream order, plus the counties each river passes through.
+- `countiesOf(waterway)`: the counties a waterway runs through, north to south.
 - `byCounty()`: counties north to south, each with its stations grouped by river.
 - `cdecRequests()`: one request per duration code (`H` hourly, `E` event) covering every listed station and sensor.
 - `usgsRequest()`: site numbers and parameter codes for USGS-sourced stations.
@@ -44,6 +45,7 @@ To add a station: a CDEC station: look it up on `https://cdec.water.ca.gov/dynam
 
 ## The page
 
+- **Filter by** (owner, 2026-12-12): "County, then waterway" (the default) or "Waterway, then county". In the second mode the Waterway list shows every waterway north to south, and the County list shows only the counties that waterway runs through (`countiesOf()` in `stations.js`; "All counties on this waterway" first). Picking a waterway the chosen county does not touch clears the county; switching the order clears the county. Everything below about the county applies in both modes.
 - **County** (north to south) narrows the **Waterway** list to waterways with a station in that county, and **limits the river level cards to that county's stations** (owner, 2026-12-09: too many cards when drilling down), with a note saying how many of the waterway's stations are shown. The flow chart still shows the whole waterway, since flow only makes sense along a river; the county's rows are highlighted in its table.
 - **Range:** From/To dates, or Today, 3 days, 7 days, 30 days ending today (31 days at most; flows are measured, so no future dates). Today shows hours; longer ranges show days.
 - **Chart lines,** upstream to downstream (`waterwayLines()` in `waterway.js`): the waterway's own stations (solid), each tributary where it joins (dashed, from `rivers.<name>.inflows` in `stations.json`, placed after the station named in `after`, or at the top when `after` is `null`), and the station(s) where the waterway's water goes next (dotted, from `rivers.<name>.joins`, one link or a list; Butte Slough has two exits). Inflows and joins may carry their own `label`. A river-level `note` explains what is not drawn, such as ungauged sloughs.

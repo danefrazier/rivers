@@ -5,7 +5,7 @@ import StagePanels from './components/StagePanels.jsx'
 import { loadStages } from './lib/stage.js'
 import { DATA_SERVICE, fetchStatus } from './lib/dataService.js'
 import { formatDay, formatTime } from './lib/time.js'
-import { byCounty, byRiver } from './lib/stations.js'
+import { byCounty, byRiver, countiesOf } from './lib/stations.js'
 import { addDays, daysInRange, today } from './lib/time.js'
 import { assignColors, joinsOf, loadWaterway, RIVERS, waterwayLines } from './lib/waterway.js'
 
@@ -29,6 +29,8 @@ const COUNTY_LIST = byCounty()
 
 export default function App() {
   const [county, setCounty] = useState('')
+  // Which filter comes first: 'county' (county, then waterway) or 'waterway' (waterway, then county).
+  const [order, setOrder] = useState('county')
   const [river, setRiver] = useState(DEFAULT_RIVER)
   const [end, setEnd] = useState(() => today())
   const [start, setStart] = useState(() => addDays(today(), -2))
@@ -42,10 +44,16 @@ export default function App() {
     return () => controller.abort()
   }, [])
 
+  const waterwayFirst = order === 'waterway'
   const rivers = useMemo(
-    () => (county ? COUNTY_LIST.find((c) => c.county === county).rivers.map((r) => r.river) : RIVER_LIST.map((r) => r.river)),
-    [county],
+    () =>
+      county && !waterwayFirst
+        ? COUNTY_LIST.find((c) => c.county === county).rivers.map((r) => r.river)
+        : RIVER_LIST.map((r) => r.river),
+    [county, waterwayFirst],
   )
+  // Waterway first: the county list is only the counties this waterway runs through.
+  const counties = useMemo(() => (waterwayFirst ? countiesOf(river) : COUNTY_LIST.map((c) => c.county)), [waterwayFirst, river])
   const lines = useMemo(() => {
     const list = waterwayLines(river)
     const colors = assignColors(list)
@@ -110,9 +118,17 @@ export default function App() {
 
   const pickCounty = (c) => {
     setCounty(c)
-    if (!c) return
+    if (!c || waterwayFirst) return
     const list = COUNTY_LIST.find((x) => x.county === c).rivers.map((r) => r.river)
     if (!list.includes(river)) setRiver(list[0])
+  }
+  const pickRiver = (r) => {
+    setRiver(r)
+    if (waterwayFirst && county && !countiesOf(r).includes(county)) setCounty('')
+  }
+  const pickOrder = (o) => {
+    setOrder(o)
+    setCounty('')
   }
   const setRange = (n) => {
     const last = today()
@@ -120,6 +136,32 @@ export default function App() {
     setStart(addDays(last, -(n - 1)))
   }
   const info = RIVERS[river]
+
+  const countyPicker = (
+    <>
+      <label className="form-label small mb-1" htmlFor="county">County</label>
+      <select id="county" className={`form-select ${waterwayFirst ? '' : 'mb-3'}`} value={county} onChange={(e) => pickCounty(e.target.value)}>
+        <option value="">{waterwayFirst ? 'All counties on this waterway' : 'All counties'}</option>
+        {counties.map((c) => (
+          <option key={c} value={c}>
+            {titleCase(c)}
+          </option>
+        ))}
+      </select>
+    </>
+  )
+  const riverPicker = (
+    <>
+      <label className="form-label small mb-1" htmlFor="river">Waterway</label>
+      <select id="river" className={`form-select ${waterwayFirst ? 'mb-3' : ''}`} value={river} onChange={(e) => pickRiver(e.target.value)}>
+        {rivers.map((r) => (
+          <option key={r} value={r}>
+            {r}
+          </option>
+        ))}
+      </select>
+    </>
+  )
 
   return (
     <>
@@ -134,26 +176,19 @@ export default function App() {
         <div className="row g-3">
           <aside className="col-md-4 col-lg-3">
             <div className="card card-body mb-3">
-              <label className="form-label small mb-1" htmlFor="county">County</label>
-              <select id="county" className="form-select mb-3" value={county} onChange={(e) => pickCounty(e.target.value)}>
-                <option value="">All counties</option>
-                {COUNTY_LIST.map((c) => (
-                  <option key={c.county} value={c.county}>
-                    {titleCase(c.county)}
-                  </option>
-                ))}
+              <label className="form-label small mb-1" htmlFor="order">Filter by</label>
+              <select id="order" className="form-select mb-3" value={order} onChange={(e) => pickOrder(e.target.value)}>
+                <option value="county">County, then waterway</option>
+                <option value="waterway">Waterway, then county</option>
               </select>
 
-              <label className="form-label small mb-1" htmlFor="river">Waterway</label>
-              <select id="river" className="form-select" value={river} onChange={(e) => setRiver(e.target.value)}>
-                {rivers.map((r) => (
-                  <option key={r} value={r}>
-                    {r}
-                  </option>
-                ))}
-              </select>
+              {waterwayFirst ? <>{riverPicker}{countyPicker}</> : <>{countyPicker}{riverPicker}</>}
               <div className="form-text">
-                {county ? `Waterways with a station in ${titleCase(county)} County, north to south.` : 'North to south.'}
+                {waterwayFirst
+                  ? 'Waterways north to south; the county list shows only the counties the waterway runs through.'
+                  : county
+                    ? `Waterways with a station in ${titleCase(county)} County, north to south.`
+                    : 'North to south.'}
               </div>
             </div>
           </aside>

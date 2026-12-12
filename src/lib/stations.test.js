@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { byCounty, byRiver, cdecRequests, cdecUrl, ROLES, STATIONS, usgsRequest } from './stations.js'
+import { byCounty, byRiver, cdecRequests, cdecUrl, countiesOf, ROLES, STATIONS, usgsRequest } from './stations.js'
 import { COLOR_SLOTS } from './waterway.js'
 
 const KINDS = ['flow', 'stage', 'outflow', 'inflow', 'release', 'scheduled', 'spill']
@@ -88,6 +88,19 @@ describe('byCounty', () => {
   it('keeps every station exactly once', () => {
     const ids = counties.flatMap((c) => c.rivers.flatMap((r) => r.stations.map((s) => s.id)))
     expect(ids.sort()).toEqual(STATIONS.map((s) => s.id).sort())
+  })
+})
+
+describe('countiesOf', () => {
+  it('lists the counties a waterway runs through, north to south', () => {
+    expect(countiesOf('Feather River')).toEqual(['BUTTE', 'SUTTER'])
+    expect(countiesOf('Upper Sacramento River')).toEqual(['SHASTA', 'TEHAMA', 'GLENN', 'COLUSA'])
+  })
+  it('matches the counties byRiver reports, for every waterway', () => {
+    for (const r of byRiver()) expect(new Set(countiesOf(r.river))).toEqual(new Set(r.counties))
+  })
+  it('is empty for an unknown waterway', () => {
+    expect(countiesOf('No Such River')).toEqual([])
   })
 })
 

@@ -38,6 +38,17 @@ export function byRiver(stations = STATIONS) {
 }
 
 /**
+ * Counties a waterway runs through, north to south (by each county's northernmost station on that waterway).
+ * Used when the filter goes waterway first, then county.
+ */
+export function countiesOf(waterway, stations = STATIONS) {
+  const list = stations.filter((s) => waterwayOf(s) === waterway)
+  const latest = new Map()
+  for (const s of list) latest.set(s.county, Math.max(latest.get(s.county) ?? -Infinity, s.lat))
+  return [...latest].sort((a, b) => b[1] - a[1]).map(([county]) => county)
+}
+
+/**
  * Counties ordered north to south, each with its stations grouped by river.
  * Returns [{ county, rivers: [{ river, stations }] }].
  */

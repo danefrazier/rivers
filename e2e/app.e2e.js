@@ -114,6 +114,22 @@ describe('rivers', () => {
     await page.getByText(/Showing \d+ of 9 stations on this waterway: those in Colusa County/).waitFor()
   })
 
+  it('can filter waterway first, then county', async () => {
+    await page.getByLabel('Filter by', { exact: true }).selectOption('waterway')
+    await chooseWaterway('Feather River')
+    const counties = await page.getByLabel('County', { exact: true }).locator('option').allTextContents()
+    assert.deepEqual(counties, ['All counties on this waterway', 'Butte', 'Sutter'])
+    const waterways = await page.getByLabel('Waterway', { exact: true }).locator('option').allTextContents()
+    assert.ok(waterways.includes('Klamath River') && waterways.includes('Salinas River'), 'all waterways are listed')
+    await page.getByLabel('County', { exact: true }).selectOption('SUTTER')
+    await page.getByText(/Showing \d+ of \d+ stations on this waterway: those in Sutter County/).waitFor()
+    // A waterway the chosen county does not touch clears the county.
+    await chooseWaterway('Yolo Bypass')
+    assert.equal(await page.getByLabel('County', { exact: true }).inputValue(), '')
+    await page.getByLabel('Filter by', { exact: true }).selectOption('county')
+    assert.equal(await page.getByLabel('County', { exact: true }).inputValue(), '')
+  })
+
   it('lists stations with no level gauge on one line instead of empty cards', async () => {
     await chooseWaterway('Yolo Bypass')
     await page.getByText(/No level gauge: FWB Fremont Weir Big Notch/).waitFor()
