@@ -53,7 +53,11 @@ export default function App() {
     [county, waterwayFirst],
   )
   // Waterway first: the county list is only the counties this waterway runs through.
-  const counties = useMemo(() => (waterwayFirst ? countiesOf(river) : COUNTY_LIST.map((c) => c.county)), [waterwayFirst, river])
+  // The county list is alphabetical: with 40 or so counties, north to south was hard to scan.
+  const counties = useMemo(
+    () => (waterwayFirst ? countiesOf(river) : COUNTY_LIST.map((c) => c.county)).sort((a, b) => a.localeCompare(b)),
+    [waterwayFirst, river],
+  )
   const lines = useMemo(() => {
     const list = waterwayLines(river)
     const colors = assignColors(list)
