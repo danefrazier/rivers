@@ -223,6 +223,10 @@ Added (28 stations): Navarro and Noyo; Eel River (below Van Arsdale Dam, Fort Se
 
 `npm run stations:check` reports "fetch failed" and sometimes "sensor not listed" when CDEC is limiting requests (2026-12-12, after heavy querying); that is throttling, not a mismatch. Wait and rerun.
 
+## Sacramento tributaries checked (2026-12-12)
+
+Most of the Shasta, Tehama, Glenn and Butte tributaries were already in (Clear, Cow, Battle, Cottonwood, Antelope, Mill, Deer, Big Chico, Butte, Stony). Added: North Fork Battle Creek `BTX` and South Fork Battle Creek `BTB`, `BTI` (all below diversions; 350 of 365 daily values), joining Battle Creek below Coleman hatchery. Left out because the chart is at the 9-line cap: Sacramento River at Vina Bridge `VIN` (360 days; Upper Sacramento) and the Feather at the Thermalito Diversion Dam fish barrier `TFB` (251 days; Feather). Splitting the Feather into Upper and Lower reaches, as the Sacramento is, would make room **[owner to decide]**. Left out for lack of a daily record: `BTW`, `SUW` (Stony near Suwanna Ranch), `DCH` (Deer Creek at Hwy 32), and the small Chico-area creeks. USGS gauges on Cow, Cottonwood, Mill, Deer and Butte Creeks are the same places as stations already listed.
+
 ## Out of scope for now
 
 - Reclamation or levee district data: they do not appear to publish their own flows (see above).

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API); 2026-12-12 added 22 stations in the Bay Area, Napa, Sonoma and Marin; 2026-12-12 added 28 stations on the North Coast (Mendocino to Del Norte)",
+  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API); 2026-12-12 added 22 stations in the Bay Area, Napa, Sonoma and Marin; 2026-12-12 added 28 stations on the North Coast (Mendocino to Del Norte); 2026-12-12 added the Battle Creek forks",
   "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart. reach = Upper or Lower for a river split into two charts (the Sacramento); the chart name is reach + river. stage.usgs = a USGS parameter code read from the station's USGS site. positionSource = a hand correction to CDEC's position; scripts/check-stations.js skips those. usgsOnly = a USGS gauge with no CDEC page; its three-letter ID starts with U and the station checker skips it.",
   "stations": [
     {
@@ -4073,6 +4073,69 @@
           "kind": "flow"
         }
       ]
+    },
+    {
+      "id": "BTX",
+      "source": "cdec",
+      "name": "North Fork Battle Creek below the Cross Country Canal diversion",
+      "river": "North Fork Battle Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 40.452221,
+      "lng": -121.8606,
+      "operator": "Pacific Gas & Electric",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below a diversion, so it shows what is left in the creek. 350 of 365 daily values in the last year."
+    },
+    {
+      "id": "BTB",
+      "source": "cdec",
+      "name": "South Fork Battle Creek below the Coleman Canal diversion",
+      "river": "South Fork Battle Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 40.40251,
+      "lng": -121.969078,
+      "operator": "Pacific Gas & Electric",
+      "role": "river",
+      "order": 10,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below a diversion. 350 of 365 daily values in the last year."
+    },
+    {
+      "id": "BTI",
+      "source": "cdec",
+      "name": "South Fork Battle Creek below the Inskip Canal diversion",
+      "river": "South Fork Battle Creek",
+      "basin": "SACRAMENTO RIVER",
+      "county": "TEHAMA",
+      "lat": 40.395279,
+      "lng": -121.8825,
+      "operator": "Pacific Gas & Electric",
+      "role": "river",
+      "order": 20,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "Below a diversion. 350 of 365 daily values in the last year."
     }
   ],
   "rivers": {
@@ -4523,6 +4586,24 @@
           "river": "Trinity River",
           "station": "HPA",
           "label": "Trinity River at Hoopa (below the South Fork confluence)"
+        }
+      ]
+    },
+    "North Fork Battle Creek": {
+      "joins": [
+        {
+          "river": "Battle Creek",
+          "station": "BAT",
+          "label": "Battle Creek below Coleman Fish Hatchery (below the fork confluence)"
+        }
+      ]
+    },
+    "South Fork Battle Creek": {
+      "joins": [
+        {
+          "river": "Battle Creek",
+          "station": "BAT",
+          "label": "Battle Creek below Coleman Fish Hatchery (below the fork confluence)"
         }
       ]
     }
