@@ -93,7 +93,8 @@ describe('byCounty', () => {
 
 describe('countiesOf', () => {
   it('lists the counties a waterway runs through, north to south', () => {
-    expect(countiesOf('Feather River')).toEqual(['BUTTE', 'SUTTER'])
+    expect(countiesOf('Upper Feather River')).toEqual(['BUTTE'])
+    expect(countiesOf('Lower Feather River')).toEqual(['SUTTER'])
     expect(countiesOf('Upper Sacramento River')).toEqual(['SHASTA', 'TEHAMA', 'GLENN', 'COLUSA'])
   })
   it('matches the counties byRiver reports, for every waterway', () => {

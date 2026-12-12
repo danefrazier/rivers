@@ -9,7 +9,7 @@ import { byCounty, byRiver, countiesOf } from './lib/stations.js'
 import { addDays, daysInRange, today } from './lib/time.js'
 import { assignColors, joinsOf, loadWaterway, RIVERS, waterwayLines } from './lib/waterway.js'
 
-const DEFAULT_RIVER = 'Feather River'
+const DEFAULT_RIVER = 'Upper Feather River'
 const MAX_DAYS = 31
 const PRESETS = [
   ['Today', 1],

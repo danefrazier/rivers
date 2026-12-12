@@ -22,6 +22,7 @@ function fakeSeries(url) {
 }
 
 // NOAA: steady 30 ft readings for the last 30 days, a forecast, and flood stages at 40/45/50/55 ft.
+let floodStages = { action: 40, minor: 45, moderate: 50, major: 55 }
 function fakeNoaa(url) {
   if (url.endsWith('/stageflow')) {
     const observed = []
@@ -29,7 +30,7 @@ function fakeNoaa(url) {
     const forecast = [1, 12, 24].map((h) => ({ validTime: new Date(NOW + h * HOUR).toISOString(), primary: 31 }))
     return { observed: { primaryUnits: 'ft', data: observed }, forecast: { primaryUnits: 'ft', issuedTime: new Date(NOW).toISOString(), data: forecast } }
   }
-  return { flood: { categories: { action: { stage: 40 }, minor: { stage: 45 }, moderate: { stage: 50 }, major: { stage: 55 } } } }
+  return { flood: { categories: Object.fromEntries(Object.entries(floodStages).map(([k, stage]) => [k, { stage }])) } }
 }
 
 // USGS: one reading per site and parameter.
@@ -38,7 +39,7 @@ function fakeUsgs(url) {
   const features = []
   for (const site of q.get('monitoring_location_id').split(','))
     for (const code of q.get('parameter_code').split(','))
-      features.push({ properties: { monitoring_location_id: site, parameter_code: code, time: new Date(NOW - HOUR).toISOString(), value: code === '00060' ? '100' : '6.04' } })
+      features.push({ properties: { monitoring_location_id: site, parameter_code: code, time: new Date(NOW - HOUR).toISOString(), value: code === '00060' ? (site === 'USGS-11337190' ? '-120' : '100') : '6.04' } })
   return { features, links: [] }
 }
 
@@ -84,18 +85,21 @@ describe('rivers', () => {
   it('opens on the Feather with level cards, a flow chart and a table, all from the data service and NOAA', async () => {
     await page.getByRole('heading', { name: 'River level (ft)' }).waitFor()
     await page.locator('figure.chart svg').first().waitFor()
-    assert.equal(await page.getByRole('heading', { level: 2 }).first().textContent(), 'Feather River')
+    assert.equal(await page.getByRole('heading', { level: 2 }).first().textContent(), 'Upper Feather River')
     // Oroville's elevation comes from the data service (CDEC sensor 6).
     assert.match(await page.locator('.card', { hasText: 'Oroville Dam (Lake Oroville)' }).first().textContent(), /Reservoir elevation/)
-    // A NOAA gauge shows its distance below action stage.
+    // The Lower Feather: a NOAA gauge shows its distance below action stage.
+    await chooseWaterway('Lower Feather River')
+    await page.getByText(/10\.0 ft below action stage/).first().waitFor()
     assert.match(await page.locator('.card', { hasText: 'Feather River at Boyd' }).first().textContent(), /10\.0 ft below action stage \(40 ft\)/)
     const rows = await page.locator('table.flow-table tbody tr').count()
-    assert.equal(rows, 6) // ORO, GRL, MRY, FSB, BRW, VON (level-only stations are not in the flow table)
+    assert.equal(rows, 5) // GRL, MRY, FSB, BRW, VON (level-only stations are not in the flow table)
     assert.doesNotMatch(await page.locator('table.flow-table').textContent(), /unavail/)
     assert.deepEqual(errors, [])
   })
 
   it('hides and shows a line from the legend, keeping its color', async () => {
+    await chooseWaterway('Lower Feather River')
     await page.locator('figure.chart svg').first().waitFor()
     const button = legend('VON')
     const color = await button.locator('.swatch').evaluate((e) => e.style.borderColor)
@@ -116,14 +120,14 @@ describe('rivers', () => {
 
   it('can filter waterway first, then county', async () => {
     await page.getByLabel('Filter by', { exact: true }).selectOption('waterway')
-    await chooseWaterway('Feather River')
+    await chooseWaterway('Lower Feather River')
     const counties = await page.getByLabel('County', { exact: true }).locator('option').allTextContents()
-    assert.deepEqual(counties, ['All counties on this waterway', 'Butte', 'Sutter'])
+    assert.deepEqual(counties, ['All counties on this waterway', 'Sutter'])
     await page.getByLabel('Filter by', { exact: true }).selectOption('county')
     const all = (await page.getByLabel('County', { exact: true }).locator('option').allTextContents()).slice(1)
     assert.deepEqual(all, [...all].sort((a, b) => a.localeCompare(b)), 'counties are alphabetical')
     await page.getByLabel('Filter by', { exact: true }).selectOption('waterway')
-    await chooseWaterway('Feather River')
+    await chooseWaterway('Lower Feather River')
     const waterways = await page.getByLabel('Waterway', { exact: true }).locator('option').allTextContents()
     assert.ok(waterways.includes('Klamath River') && waterways.includes('Salinas River'), 'all waterways are listed')
     await page.getByLabel('County', { exact: true }).selectOption('SUTTER')
@@ -146,6 +150,39 @@ describe('rivers', () => {
     await card.waitFor()
     assert.match(await card.textContent(), /below weir crest \(spills above\) \(40 ft\)/)
     assert.equal(await card.locator('line.flood-action').count(), 1)
+  })
+
+  it('says in bold when a river is above flood stage, but not for action stage alone', async () => {
+    await chooseWaterway('Lower Feather River')
+    await page.getByText(/10\.0 ft below action stage/).first().waitFor()
+    assert.equal(await page.getByText(/ABOVE FLOOD STAGE/).count(), 0)
+    floodStages = { action: 20, minor: 25, moderate: 50, major: 55 } // readings are steady at 30 ft
+    await page.reload()
+    await chooseWaterway('Lower Feather River')
+    const note = page.getByText(/ABOVE FLOOD STAGE: 5\.0 ft over minor flood stage \(25 ft\)/).first()
+    await note.waitFor()
+    assert.equal(await note.evaluate((e) => getComputedStyle(e).fontWeight >= 600), true)
+    floodStages = { action: 20, minor: 45, moderate: 50, major: 55 } // action stage alone is not a flood
+    await page.reload()
+    await chooseWaterway('Lower Feather River')
+    await page.getByText(/ft above action stage|At or above action stage/).first().waitFor()
+    assert.equal(await page.getByText(/ABOVE FLOOD STAGE/).count(), 0)
+    floodStages = { action: 40, minor: 45, moderate: 50, major: 55 }
+  })
+
+  it('marks reversing tidal flow in red on the Delta channels', async () => {
+    await chooseWaterway('South Delta channels')
+    await page.locator('figure.chart svg').first().waitFor()
+    assert.match(await page.locator('figure.chart figcaption').textContent(), /REVERSING TIDAL FLOW/)
+    // The latest reading at Jersey Point is -120 cfs: a red dot, a negative axis, and a REVERSING label in the table.
+    await page.locator('figure.chart svg circle.dot[fill="var(--bs-danger)"]').first().waitFor()
+    assert.match(await page.locator('table.flow-table tr', { hasText: 'Jersey Point' }).textContent(), /-120[\s\S]*REVERSING/)
+    const ticks = await page.locator('figure.chart svg text').allTextContents()
+    assert.ok(ticks.some((t) => /^-\d/.test(t.trim())), `no negative tick in: ${ticks.join(' ')}`)
+    // A river that does not reverse shows none of this.
+    await chooseWaterway('Lower Feather River')
+    await page.locator('figure.chart svg').first().waitFor()
+    assert.doesNotMatch(await page.locator('figure.chart figcaption').textContent(), /REVERSING/)
   })
 
   it('warns when the data service is more than 3 hours behind', async () => {

@@ -46,6 +46,7 @@ export default function FlowTable({ lines, county }) {
                       {l.id}
                     </a>{' '}
                     {l.label}
+                    {l.station.tidal && <div className="small fw-bold text-danger">REVERSING TIDAL FLOW</div>}
                     {l.station.note && <div className="small text-body-secondary">{l.station.note}</div>}
                   </td>
                   <td>{titleCase(l.station.county)}</td>
@@ -53,7 +54,8 @@ export default function FlowTable({ lines, county }) {
                   {s ? (
                     <>
                       <td className="text-end">
-                        <strong>{fmt(s.latest.v)}</strong>
+                        <strong className={l.station.tidal && s.latest.v < 0 ? 'text-danger' : undefined}>{fmt(s.latest.v)}</strong>
+                        {l.station.tidal && s.latest.v < 0 && <div className="small text-danger fw-bold">REVERSING</div>}
                         <div className="small text-body-secondary">
                           {formatDay(s.latest.t)}, {formatTime(s.latest.t)}
                         </div>

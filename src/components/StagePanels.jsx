@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { belowFlood } from '../lib/stage.js'
+import { belowFlood, reachedFlood } from '../lib/stage.js'
 import { formatDay, formatTime } from '../lib/time.js'
 import { pieces } from './FlowChart.jsx'
 import { timeTicks, useWidth } from './chartUtil.js'
@@ -60,6 +60,8 @@ function Panel({ line, from, to, now }) {
   const y = (v) => M.top + ((hi - v) / (hi - lo)) * (HEIGHT - M.top - M.bottom)
   const latest = [...points].reverse().find((p) => p.v !== null) ?? null
   const flag = belowFlood(latest?.v, flood)
+  const reached = reachedFlood(latest?.v, flood)
+  const inFlood = reached && reached.level !== 'action' && line.station.role !== 'weir' ? reached : null
   const all = [...points, ...forecast]
 
   const onMove = (e) => {
@@ -99,6 +101,13 @@ function Panel({ line, from, to, now }) {
               ))}
             {!latest && line.error && ` · ${line.error}`}
           </div>
+          {inFlood && (
+            <div className="text-danger">
+              <strong>
+                ABOVE FLOOD STAGE: {inFlood.above.toFixed(1)} ft over {FLOOD_NAME[inFlood.level]} ({inFlood.stage} ft)
+              </strong>
+            </div>
+          )}
           {(line.station.sensors.length === 0 || line.station.role === 'weir') && line.station.note && (
             <div className={`small ${/unreliable|caution/i.test(line.station.note) ? 'text-warning-emphasis' : 'text-body-secondary'}`}>
               {/unreliable|caution/i.test(line.station.note) && '⚠ '}

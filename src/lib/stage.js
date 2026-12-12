@@ -58,6 +58,18 @@ export function belowFlood(latest, flood) {
   return null
 }
 
+/**
+ * The highest flood stage the level has reached: { level, stage, above } or null when it is under all of them.
+ * `above` is how many feet over the stage the level is. Used for the bold "above flood stage" note, which is
+ * only for flood categories (minor and up); action stage is a warning level, not a flood.
+ */
+export function reachedFlood(latest, flood) {
+  if (latest === null || latest === undefined) return null
+  let hit = null
+  for (const k of FLOOD_LEVELS) if (flood[k] !== undefined && latest >= flood[k]) hit = { level: k, stage: flood[k], above: latest - flood[k] }
+  return hit
+}
+
 async function getJson(url, signal, who) {
   let res
   try {

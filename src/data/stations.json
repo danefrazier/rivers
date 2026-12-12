@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API); 2026-12-12 added 22 stations in the Bay Area, Napa, Sonoma and Marin; 2026-12-12 added 28 stations on the North Coast (Mendocino to Del Norte); 2026-12-12 added the Battle Creek forks; 2026-12-12 added the east slope (Truckee, Little Truckee, Carson forks, East Walker)",
+  "checked": "2026-12-09; 2026-12-12 added 25 stations south of 37°N and the San Joaquin Valley (CDEC fields from the 2026-12-12 station search, USGS from the Water Data API); 2026-12-12 added 22 stations in the Bay Area, Napa, Sonoma and Marin; 2026-12-12 added 28 stations on the North Coast (Mendocino to Del Norte); 2026-12-12 added the Battle Creek forks; 2026-12-12 added the east slope (Truckee, Little Truckee, Carson forks, East Walker); 2026-12-12 Feather split into Upper (Butte) and Lower (Sutter, Yuba) and the Thermalito fish barrier added; 2026-12-12 added tidal Delta channels",
   "note": "Hand-picked starting stations. ID, name, county, position and operator copied from CDEC's station pages on the checked date. river = the river or stream the station measures (CDEC's basin is broader). order = position downstream within the river, smallest first. source = where readings are fetched (usgs stations keep their CDEC ID for linking). color = optional palette color pinned for the station on charts (blue, orange, aqua, yellow, magenta, green, violet, red, wine). stage = where the river level comes from: nws = NOAA gauge ID (preferred: browser-readable, flood stages, forecast), cdec = CDEC stage (1) or reservoir elevation (6) sensor. sensors may be empty for a level-only station: it appears in the level cards, not the flow chart. linkOnly = shown only on charts that link to it (inflow or joins), not on its own river's chart. reach = Upper or Lower for a river split into two charts (the Sacramento); the chart name is reach + river. stage.usgs = a USGS parameter code read from the station's USGS site. positionSource = a hand correction to CDEC's position; scripts/check-stations.js skips those. usgsOnly = a USGS gauge with no CDEC page; its three-letter ID starts with U and the station checker skips it.",
   "stations": [
     {
@@ -137,7 +137,8 @@
           "dur": "H",
           "kind": "elevation"
         }
-      }
+      },
+      "reach": "Upper"
     },
     {
       "id": "GRL",
@@ -166,7 +167,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "reach": "Upper"
     },
     {
       "id": "ENG",
@@ -1599,7 +1601,8 @@
           "dur": "H",
           "kind": "stage"
         }
-      }
+      },
+      "reach": "Lower"
     },
     {
       "id": "FLO",
@@ -1621,7 +1624,8 @@
           "kind": "stage"
         }
       },
-      "note": "Level only. The only gauge between Gridley and Yuba City. Readings look unreliable: on 2026-12-09 they jumped between about 49 and 62 ft within 15 minutes while Gridley held steady, then stopped (placeholders from 5 PM). Not on NOAA. Treat with caution. [VERIFY with Sutter County]"
+      "note": "Level only. The only gauge between Gridley and Yuba City. Readings look unreliable: on 2026-12-09 they jumped between about 49 and 62 ft within 15 minutes while Gridley held steady, then stopped (placeholders from 5 PM). Not on NOAA. Treat with caution. [VERIFY with Sutter County]",
+      "reach": "Lower"
     },
     {
       "id": "YWP",
@@ -1644,7 +1648,8 @@
           "kind": "stage"
         }
       },
-      "note": "Level only, above the Yuba confluence (35.98 ft on 2026-12-09)."
+      "note": "Level only, above the Yuba confluence (35.98 ft on 2026-12-09).",
+      "reach": "Lower"
     },
     {
       "id": "NIC",
@@ -1667,7 +1672,8 @@
           "kind": "stage"
         }
       },
-      "note": "Level only, below the Bear River confluence (17.54 ft on 2026-12-09)."
+      "note": "Level only, below the Bear River confluence (17.54 ft on 2026-12-09).",
+      "reach": "Lower"
     },
     {
       "id": "BDH",
@@ -2508,12 +2514,14 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "GVAC1"
+      }
     },
     {
       "id": "MEN",
       "source": "cdec",
-      "usgs": "11254000",
       "name": "San Joaquin River near Mendota",
       "river": "San Joaquin River",
       "basin": "SAN JOAQUIN RIVER",
@@ -2529,7 +2537,11 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "SJMC1"
+      },
+      "note": "USGS 11254000 (same place) stopped reporting in 2021, so this reads CDEC only."
     },
     {
       "id": "FFB",
@@ -2593,7 +2605,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Below the Merced confluence."
+      "note": "Below the Merced confluence.",
+      "stage": {
+        "nws": "NWMC1"
+      }
     },
     {
       "id": "SSH",
@@ -2738,7 +2753,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Carries Kings River flood water toward the San Joaquin [VERIFY route and when it flows]. No CDEC daily series; only recent hourly readings were checked (2026-12-12)."
+      "note": "Carries Kings River flood water toward the San Joaquin [VERIFY route and when it flows]. No CDEC daily series; only recent hourly readings were checked (2026-12-12).",
+      "stage": {
+        "nws": "JAMC1"
+      }
     },
     {
       "id": "TRM",
@@ -2780,7 +2798,10 @@
           "kind": "outflow"
         }
       ],
-      "note": "Reservoir release; the river below the dam may carry less after diversions. The Tule drains to the Tulare Lake basin."
+      "note": "Reservoir release; the river below the dam may carry less after diversions. The Tule drains to the Tulare Lake basin.",
+      "stage": {
+        "nws": "TBSC1"
+      }
     },
     {
       "id": "HID",
@@ -2843,7 +2864,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "BRDC1"
+      }
     },
     {
       "id": "UKC",
@@ -2864,7 +2888,10 @@
           "kind": "flow"
         }
       ],
-      "usgsOnly": true
+      "usgsOnly": true,
+      "stage": {
+        "nws": "KCBC1"
+      }
     },
     {
       "id": "USO",
@@ -2885,7 +2912,10 @@
           "kind": "flow"
         }
       ],
-      "usgsOnly": true
+      "usgsOnly": true,
+      "stage": {
+        "nws": "SDDC1"
+      }
     },
     {
       "id": "UAS",
@@ -2906,7 +2936,10 @@
           "kind": "flow"
         }
       ],
-      "usgsOnly": true
+      "usgsOnly": true,
+      "stage": {
+        "nws": "SOLC1"
+      }
     },
     {
       "id": "URO",
@@ -2927,7 +2960,10 @@
           "kind": "flow"
         }
       ],
-      "usgsOnly": true
+      "usgsOnly": true,
+      "stage": {
+        "nws": "RDRC1"
+      }
     },
     {
       "id": "UCA",
@@ -2948,7 +2984,10 @@
           "kind": "flow"
         }
       ],
-      "usgsOnly": true
+      "usgsOnly": true,
+      "stage": {
+        "nws": "CMEC1"
+      }
     },
     {
       "id": "UWC",
@@ -2969,7 +3008,10 @@
           "kind": "flow"
         }
       ],
-      "usgsOnly": true
+      "usgsOnly": true,
+      "stage": {
+        "nws": "PIIC1"
+      }
     },
     {
       "id": "SBH",
@@ -3011,7 +3053,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "AROC1"
+      }
     },
     {
       "id": "COY",
@@ -3032,7 +3077,10 @@
           "kind": "outflow"
         }
       ],
-      "note": "Reservoir release; the river below the dam may carry less after diversions. The dam is on the East Fork; the release meets the Russian near Calpella."
+      "note": "Reservoir release; the river below the dam may carry less after diversions. The dam is on the East Fork; the release meets the Russian near Calpella.",
+      "stage": {
+        "nws": "YDMC1"
+      }
     },
     {
       "id": "HOP",
@@ -3053,7 +3101,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "HOPC1"
+      }
     },
     {
       "id": "CLV",
@@ -3074,7 +3125,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "CDLC1"
+      }
     },
     {
       "id": "UGV",
@@ -3095,7 +3149,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "GEYC1"
+      }
     },
     {
       "id": "HEA",
@@ -3117,7 +3174,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Above the Dry Creek confluence. 297 of 365 daily values in the last year."
+      "note": "Above the Dry Creek confluence. 297 of 365 daily values in the last year.",
+      "stage": {
+        "nws": "HEAC1"
+      }
     },
     {
       "id": "HAC",
@@ -3139,7 +3199,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Below the Dry Creek and Mark West Creek confluences. The Windsor gauge (USGS 11465390) has only about half a year of data and is left out."
+      "note": "Below the Dry Creek and Mark West Creek confluences. The Windsor gauge (USGS 11465390) has only about half a year of data and is left out.",
+      "stage": {
+        "nws": "RIOC1"
+      }
     },
     {
       "id": "WRS",
@@ -3181,7 +3244,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "DRIC1"
+      }
     },
     {
       "id": "UMW",
@@ -3202,7 +3268,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "MWEC1"
+      }
     },
     {
       "id": "STH",
@@ -3224,7 +3293,10 @@
           "kind": "flow"
         }
       ],
-      "note": "289 of 365 daily values in the last year."
+      "note": "289 of 365 daily values in the last year.",
+      "stage": {
+        "nws": "SHEC1"
+      }
     },
     {
       "id": "NAP",
@@ -3246,7 +3318,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Not checked for tidal influence."
+      "note": "Not checked for tidal influence.",
+      "stage": {
+        "nws": "APCC1"
+      }
     },
     {
       "id": "ULT",
@@ -3268,7 +3343,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Below Kent Lake (Peters Dam); a salmon and steelhead stream."
+      "note": "Below Kent Lake (Peters Dam); a salmon and steelhead stream.",
+      "stage": {
+        "nws": "LTSC1"
+      }
     },
     {
       "id": "ULP",
@@ -3289,7 +3367,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "LNTC1"
+      }
     },
     {
       "id": "USB",
@@ -3310,7 +3391,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "BTEC1"
+      }
     },
     {
       "id": "USC",
@@ -3331,7 +3415,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "LRRC1"
+      }
     },
     {
       "id": "UWA",
@@ -3352,7 +3439,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "PAJC1"
+      }
     },
     {
       "id": "UCY",
@@ -3374,7 +3464,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Reservoir release (Coyote Reservoir, near San Martin)."
+      "note": "Reservoir release (Coyote Reservoir, near San Martin).",
+      "stage": {
+        "nws": "RCCC1"
+      }
     },
     {
       "id": "UCM",
@@ -3395,7 +3488,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "CMIC1"
+      }
     },
     {
       "id": "UGU",
@@ -3416,7 +3512,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "GSJC1"
+      }
     },
     {
       "id": "UAL",
@@ -3437,7 +3536,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "ACZC1"
+      }
     },
     {
       "id": "UNI",
@@ -3458,7 +3560,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "NILC1"
+      }
     },
     {
       "id": "USG",
@@ -3479,7 +3584,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "GSRC1"
+      }
     },
     {
       "id": "EVA",
@@ -3521,7 +3629,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "FTSC1"
+      }
     },
     {
       "id": "SCO",
@@ -3543,7 +3654,10 @@
           "kind": "flow"
         }
       ],
-      "note": "270 of 365 daily values in the last year. Above the Van Duzen confluence."
+      "note": "270 of 365 daily values in the last year. Above the Van Duzen confluence.",
+      "stage": {
+        "nws": "SCOC1"
+      }
     },
     {
       "id": "UDR",
@@ -3564,7 +3678,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "DOSC1"
+      }
     },
     {
       "id": "LEG",
@@ -3585,7 +3702,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "LEGC1"
+      }
     },
     {
       "id": "MRD",
@@ -3606,7 +3726,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "MRNC1"
+      }
     },
     {
       "id": "BRI",
@@ -3627,7 +3750,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "BRGC1"
+      }
     },
     {
       "id": "ARC",
@@ -3648,7 +3774,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "ARCC1"
+      }
     },
     {
       "id": "ORK",
@@ -3669,7 +3798,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "ORIC1"
+      }
     },
     {
       "id": "UME",
@@ -3690,7 +3822,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "ETTC1"
+      }
     },
     {
       "id": "UMA",
@@ -3711,7 +3846,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "MTOC1"
+      }
     },
     {
       "id": "NRN",
@@ -3732,7 +3870,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "NVRC1"
+      }
     },
     {
       "id": "UNO",
@@ -3753,7 +3894,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "FTBC1"
+      }
     },
     {
       "id": "JED",
@@ -3775,7 +3919,10 @@
           "kind": "flow"
         }
       ],
-      "note": "The Smith has no dams on its main stem."
+      "note": "The Smith has no dams on its main stem.",
+      "stage": {
+        "nws": "CREC1"
+      }
     },
     {
       "id": "UIG",
@@ -3797,7 +3944,10 @@
           "kind": "flow"
         }
       ],
-      "note": "The lowest of the Klamath dams was at Iron Gate; the gauge keeps its name."
+      "note": "The lowest of the Klamath dams was at Iron Gate; the gauge keeps its name.",
+      "stage": {
+        "nws": "IRGC1"
+      }
     },
     {
       "id": "KSV",
@@ -3818,7 +3968,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "SEIC1"
+      }
     },
     {
       "id": "OLS",
@@ -3839,7 +3992,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "ONSC1"
+      }
     },
     {
       "id": "KNK",
@@ -3861,7 +4017,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Below the Trinity confluence."
+      "note": "Below the Trinity confluence.",
+      "stage": {
+        "nws": "KLMC1"
+      }
     },
     {
       "id": "UYR",
@@ -3882,7 +4041,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "YREC1"
+      }
     },
     {
       "id": "UFJ",
@@ -3903,7 +4065,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "FTJC1"
+      }
     },
     {
       "id": "IHC",
@@ -3924,7 +4089,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "HAPC1"
+      }
     },
     {
       "id": "USM",
@@ -3945,7 +4113,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "SBRC1"
+      }
     },
     {
       "id": "CLE",
@@ -3988,7 +4159,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Below Lewiston Dam."
+      "note": "Below Lewiston Dam.",
+      "stage": {
+        "nws": "TRWC1"
+      }
     },
     {
       "id": "DGC",
@@ -4030,7 +4204,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "TRJC1"
+      }
     },
     {
       "id": "HPA",
@@ -4051,7 +4228,10 @@
           "dur": "H",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "HOOC1"
+      }
     },
     {
       "id": "UHY",
@@ -4072,7 +4252,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "HYMC1"
+      }
     },
     {
       "id": "BTX",
@@ -4157,7 +4340,10 @@
           "kind": "flow"
         }
       ],
-      "note": "The outlet of Lake Tahoe, so this is the lake release."
+      "note": "The outlet of Lake Tahoe, so this is the lake release.",
+      "stage": {
+        "nws": "TRTC1"
+      }
     },
     {
       "id": "UTK",
@@ -4178,7 +4364,10 @@
           "param": "00060",
           "kind": "flow"
         }
-      ]
+      ],
+      "stage": {
+        "nws": "TRCC1"
+      }
     },
     {
       "id": "UTM",
@@ -4243,7 +4432,10 @@
           "kind": "flow"
         }
       ],
-      "note": "Near the California-Nevada line. The Truckee drains to Pyramid Lake, not the sea."
+      "note": "Near the California-Nevada line. The Truckee drains to Pyramid Lake, not the sea.",
+      "stage": {
+        "nws": "FARC1"
+      }
     },
     {
       "id": "ULB",
@@ -4287,7 +4479,10 @@
           "kind": "flow"
         }
       ],
-      "note": "The Carson drains to the Carson Sink in Nevada."
+      "note": "The Carson drains to the Carson Sink in Nevada.",
+      "stage": {
+        "nws": "CEMC1"
+      }
     },
     {
       "id": "UWF",
@@ -4309,7 +4504,10 @@
           "kind": "flow"
         }
       ],
-      "note": "The Carson drains to the Carson Sink in Nevada."
+      "note": "The Carson drains to the Carson Sink in Nevada.",
+      "stage": {
+        "nws": "WOOC1"
+      }
     },
     {
       "id": "UEW",
@@ -4331,35 +4529,235 @@
           "kind": "flow"
         }
       ],
-      "note": "The Walker drains to Walker Lake in Nevada."
+      "note": "The Walker drains to Walker Lake in Nevada.",
+      "stage": {
+        "nws": "EWBC1"
+      }
+    },
+    {
+      "id": "TFB",
+      "source": "cdec",
+      "name": "Feather River at the Thermalito Diversion Dam fish barrier",
+      "river": "Feather River",
+      "basin": "FEATHER RIVER",
+      "county": "BUTTE",
+      "lat": 39.520428,
+      "lng": -121.547896,
+      "operator": "CA Dept of Water Resources/Operations and Maintenance",
+      "role": "river",
+      "order": 15,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "The river channel below Oroville only. Much of the release goes through the Thermalito diversion to the Afterbay complex and returns to the river at the Thermalito Afterbay outlet, so this gauge does not show the whole flow. 251 of 365 daily values in the last year.",
+      "reach": "Upper"
+    },
+    {
+      "id": "UAC",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11447890",
+      "name": "Sacramento River above the Delta Cross Channel",
+      "river": "Sacramento Delta channels",
+      "basin": "DELTA",
+      "county": "SACRAMENTO",
+      "lat": 38.257692,
+      "lng": -121.518287,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 10,
+      "tidal": true,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "DLC",
+      "source": "cdec",
+      "name": "Delta Cross Channel",
+      "river": "Sacramento Delta channels",
+      "basin": "SACRAMENTO RIVER",
+      "county": "SACRAMENTO",
+      "lat": 38.245,
+      "lng": -121.505,
+      "operator": "US Bureau of Reclamation",
+      "role": "river",
+      "order": 20,
+      "tidal": true,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ],
+      "note": "No CDEC daily series, so only recent hourly readings were checked (2026-12-12). The gates are open or closed on a schedule that protects fish."
+    },
+    {
+      "id": "UBG",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11447905",
+      "name": "Sacramento River below Georgiana Slough",
+      "river": "Sacramento Delta channels",
+      "basin": "DELTA",
+      "county": "SACRAMENTO",
+      "lat": 38.238804,
+      "lng": -121.522731,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 30,
+      "tidal": true,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UTS",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11337080",
+      "name": "Threemile Slough near Rio Vista",
+      "river": "Sacramento Delta channels",
+      "basin": "DELTA",
+      "county": "SACRAMENTO",
+      "lat": 38.103333,
+      "lng": -121.686111,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 40,
+      "tidal": true,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "GLC",
+      "source": "cdec",
+      "name": "Grant Line Canal",
+      "river": "South Delta channels",
+      "basin": "SAN JOAQUIN RIVER",
+      "county": "SAN JOAQUIN",
+      "lat": 37.8196,
+      "lng": -121.5485,
+      "operator": "USGS/DWR",
+      "role": "river",
+      "order": 10,
+      "tidal": true,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "OBI",
+      "source": "cdec",
+      "name": "Old River at Bacon Island",
+      "river": "South Delta channels",
+      "basin": "DELTA",
+      "county": "SAN JOAQUIN",
+      "lat": 37.969227,
+      "lng": -121.574174,
+      "operator": "USBR/USGS",
+      "role": "river",
+      "order": 20,
+      "tidal": true,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "MDM",
+      "source": "cdec",
+      "name": "Middle River at Middle River",
+      "river": "South Delta channels",
+      "basin": "DELTA",
+      "county": "SAN JOAQUIN",
+      "lat": 37.943,
+      "lng": -121.534,
+      "operator": "USBR/USGS",
+      "role": "river",
+      "order": 30,
+      "tidal": true,
+      "sensors": [
+        {
+          "num": 20,
+          "dur": "H",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UDS",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11313433",
+      "name": "Dutch Slough below Jersey Island Road",
+      "river": "South Delta channels",
+      "basin": "DELTA",
+      "county": "CONTRA COSTA",
+      "lat": 38.013533,
+      "lng": -121.667731,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 40,
+      "tidal": true,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "UJP",
+      "source": "usgs",
+      "usgsOnly": true,
+      "usgs": "11337190",
+      "name": "San Joaquin River at Jersey Point",
+      "river": "South Delta channels",
+      "basin": "DELTA",
+      "county": "CONTRA COSTA",
+      "lat": 38.052142,
+      "lng": -121.688843,
+      "operator": "US Geological Survey",
+      "role": "river",
+      "order": 50,
+      "tidal": true,
+      "sensors": [
+        {
+          "param": "00060",
+          "kind": "flow"
+        }
+      ],
+      "note": "Where the San Joaquin meets the tidal Delta; the biggest swings of all these channels."
     }
   ],
   "rivers": {
-    "Feather River": {
-      "inflows": [
-        {
-          "river": "Yuba River",
-          "station": "MRY",
-          "after": "YWP"
-        },
-        {
-          "river": "Bear River",
-          "station": "BRW",
-          "after": "FSB"
-        }
-      ],
-      "joins": [
-        {
-          "river": "Sacramento River",
-          "station": "VON"
-        }
-      ],
-      "note": "Verona is below the confluence, so it carries the Sacramento as well as the Feather. Honcut Creek, the Sutter Bypass, Sacramento Slough and other drains add water that is not drawn here."
-    },
     "Yuba River": {
       "joins": [
         {
-          "river": "Feather River",
+          "river": "Lower Feather River",
           "station": "FSB"
         }
       ]
@@ -4367,7 +4765,7 @@
     "Bear River": {
       "joins": [
         {
-          "river": "Feather River",
+          "river": "Lower Feather River",
           "station": "VON",
           "label": "Sacramento River at Verona (below the Feather confluence)"
         }
@@ -4545,7 +4943,7 @@
           "label": "From the Upper Sacramento: Sacramento River at Colusa"
         },
         {
-          "river": "Feather River",
+          "river": "Lower Feather River",
           "station": "FSB",
           "after": "WLK"
         },
@@ -4821,6 +5219,49 @@
           "label": "Truckee River at Boca Bridge (below the Little Truckee confluence)"
         }
       ]
+    },
+    "Upper Feather River": {
+      "joins": [
+        {
+          "river": "Lower Feather River",
+          "station": "FLO",
+          "label": "Continues as the Lower Feather: Feather River at Live Oak"
+        }
+      ],
+      "note": "Butte County: Oroville Dam to Gridley. The Thermalito Afterbay returns water to the river below the fish barrier (the Thermalito Afterbay outlet), so Gridley carries more than the fish barrier gauge."
+    },
+    "Lower Feather River": {
+      "inflows": [
+        {
+          "river": "Upper Feather River",
+          "station": "GRL",
+          "after": null,
+          "label": "From the Upper Feather: Feather River near Gridley"
+        },
+        {
+          "river": "Yuba River",
+          "station": "MRY",
+          "after": "YWP"
+        },
+        {
+          "river": "Bear River",
+          "station": "BRW",
+          "after": "FSB"
+        }
+      ],
+      "joins": [
+        {
+          "river": "Sacramento River",
+          "station": "VON"
+        }
+      ],
+      "note": "Sutter and Yuba Counties: Live Oak to Nicolaus. Verona is below the confluence, so it carries the Sacramento as well as the Feather. Honcut Creek, the Sutter Bypass, Sacramento Slough and other drains add water that is not drawn here."
+    },
+    "Sacramento Delta channels": {
+      "note": "REVERSING TIDAL FLOW: these channels are tidal, so flow runs upstream for part of each day (drawn in red below zero). They split the Sacramento between the main river, Georgiana and Steamboat Sloughs and the Delta Cross Channel. Left out because they last reported in October 2025: Georgiana, Steamboat and Sutter Sloughs, the USGS Delta Cross Channel gauge (CDEC reports it), the North Mokelumne near Walnut Grove and the Mokelumne at Andrus Island."
+    },
+    "South Delta channels": {
+      "note": "REVERSING TIDAL FLOW: these channels are tidal, so flow runs upstream for part of each day (drawn in red below zero). Left out because the USGS gauges last reported in October 2025 (Holland Cut, Old River at Quimby Island, False River) or 2005 (Grant Line Canal; CDEC reports it instead)."
     }
   }
 }

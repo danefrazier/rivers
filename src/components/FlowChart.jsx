@@ -18,6 +18,21 @@ export function niceTicks(v) {
   return ticks
 }
 
+/**
+ * Axis ticks for flow that may run below zero (reversing tidal flow): the same round steps as niceTicks, with
+ * ticks down below zero as far as the lowest reading. With nothing below zero it is niceTicks(top).
+ */
+export function axisTicks(top, bottom = 0) {
+  if (bottom >= 0) return niceTicks(top)
+  const base = niceTicks(Math.max(top, -bottom))
+  const step = base[1] - base[0]
+  const lo = -Math.ceil(-bottom / step) * step
+  const hi = top > 0 ? Math.ceil(top / step) * step : step
+  const ticks = []
+  for (let t = lo; t <= hi + step / 2; t += step) ticks.push(Math.abs(t) < step / 1e6 ? 0 : t)
+  return ticks
+}
+
 /** Longest gap between readings that is still drawn as a joined line. */
 const maxGap = (dur) => (dur === 'D' ? 2 * 24 * HOUR : 3 * HOUR)
 
@@ -104,12 +119,14 @@ export default function FlowChart({ from, to, lines: allLines }) {
     })
 
   const values = lines.flatMap((l) => l.points.filter((p) => p.v !== null).map((p) => p.v))
-  const yTicks = niceTicks(Math.max(0, ...values))
+  const yTicks = axisTicks(Math.max(0, ...values), Math.min(0, ...values))
   const max = yTicks.at(-1)
+  const min = yTicks[0]
+  const tidal = lines.some((l) => l.station?.tidal)
 
   const inner = Math.max(100, width - M.left - M.right)
   const x = (t) => M.left + ((t - from) / (to - from)) * inner
-  const y = (v) => M.top + ((max - v) / max) * (HEIGHT - M.top - M.bottom)
+  const y = (v) => M.top + ((max - v) / (max - min)) * (HEIGHT - M.top - M.bottom)
 
   const onMove = (e) => {
     const t = from + ((e.clientX - e.currentTarget.getBoundingClientRect().left - M.left) / inner) * (to - from)
@@ -126,6 +143,13 @@ export default function FlowChart({ from, to, lines: allLines }) {
       <figcaption className="mb-1">
         Flow (cubic feet per second), measured. Dashed lines are tributaries where they join; the dotted line is the
         river below the confluence. Missing readings drop to the floor, marked “unavail”.
+        {lines.some((l) => l.station?.tidal) && (
+          <>
+            {' '}
+            <strong className="text-danger">REVERSING TIDAL FLOW:</strong> these channels are tidal, so flow runs both
+            ways. Flow below zero (upstream) is drawn in red.
+          </>
+        )}
       </figcaption>
       <div className="position-relative" ref={ref}>
         <svg
@@ -137,6 +161,13 @@ export default function FlowChart({ from, to, lines: allLines }) {
           onPointerDown={onMove}
           onPointerLeave={() => setHoverT(null)}
         >
+          {tidal && (
+            <defs>
+              <clipPath id="below-zero">
+                <rect x="0" y={y(0)} width={M.left + inner + M.right} height={HEIGHT} />
+              </clipPath>
+            </defs>
+          )}
           {yTicks.map((v) => (
             <g key={v}>
               <line className={v === 0 ? 'axis' : 'grid'} x1={M.left} x2={M.left + inner} y1={y(v)} y2={y(v)} />
@@ -168,9 +199,12 @@ export default function FlowChart({ from, to, lines: allLines }) {
               })
               if (step) d += `H${x(Math.min(run.pts.at(-1).t + 24 * HOUR, to)).toFixed(1)}`
               return run.pts.length === 1 && !step ? (
-                <circle key={`${l.id}-${j}`} className="dot" fill={color} cx={x(run.pts[0].t)} cy={y(run.pts[0].v)} r="4" />
+                <circle key={`${l.id}-${j}`} className="dot" fill={l.station?.tidal && run.pts[0].v < 0 ? 'var(--bs-danger)' : color} cx={x(run.pts[0].t)} cy={y(run.pts[0].v)} r="4" />
               ) : (
-                <path key={`${l.id}-${j}`} className={`line ${l.part}`} stroke={color} d={d} />
+                <g key={`${l.id}-${j}`}>
+                  <path className={`line ${l.part}`} stroke={color} d={d} />
+                  {l.station?.tidal && <path className={`line line-reverse ${l.part}`} d={d} clipPath="url(#below-zero)" />}
+                </g>
               )
             }),
           )}
@@ -212,7 +246,11 @@ export default function FlowChart({ from, to, lines: allLines }) {
                       {l.id}
                     </td>
                     <td className="text-end">
-                      <strong>{l.point && l.point.v !== null ? fmt(l.point.v) : 'unavail'}</strong>
+                      {l.point && l.point.v !== null && l.point.v < 0 && l.station?.tidal ? (
+                        <strong className="text-danger">{fmt(l.point.v)} reversing</strong>
+                      ) : (
+                        <strong>{l.point && l.point.v !== null ? fmt(l.point.v) : 'unavail'}</strong>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -232,6 +270,7 @@ export default function FlowChart({ from, to, lines: allLines }) {
             >
               <span className={`swatch ${l.part}`} style={{ borderColor: l.color }} />
               <strong>{l.id}</strong> {l.label}
+              {l.station?.tidal && <strong className="text-danger"> REVERSING TIDAL FLOW</strong>}
               {hidden.has(l.id) && <span className="text-body-secondary"> (hidden)</span>}
             </button>
           </li>

@@ -37,6 +37,7 @@
 .axis { stroke: var(--bs-border-color); }
 .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .line.inflow { stroke-dasharray: 6 3; }
+.line-reverse { stroke: var(--bs-danger); }
 .line.joins { stroke-dasharray: 1 4; stroke-width: 3; }
 .floor { fill: none; stroke-width: 3; stroke-dasharray: 2 5; opacity: 0.8; }
 .floor-label { font-style: italic; }

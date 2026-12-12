@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { belowFlood, loadStages, parseFlood, parseStageflow, planStage } from './stage.js'
+import { belowFlood, loadStages, parseFlood, parseStageflow, planStage, reachedFlood } from './stage.js'
 import { STATIONS } from './stations.js'
 
 const byId = (id) => STATIONS.find((s) => s.id === id)
@@ -82,6 +82,14 @@ describe('parsing NOAA', () => {
   })
   it('says how far below the lowest flood stage the river is', () => {
     expect(belowFlood(40.31, { action: 63, minor: 70 })).toEqual({ level: 'action', stage: 63, below: 63 - 40.31 })
+    expect(belowFlood(40, {})).toBeNull()
+    // The highest flood stage reached; null under all of them or with no reading.
+    expect(reachedFlood(40, { action: 63, minor: 70 })).toBeNull()
+    expect(reachedFlood(65, { action: 63, minor: 70 })).toEqual({ level: 'action', stage: 63, above: 2 })
+    expect(reachedFlood(72, { action: 63, minor: 70, moderate: 75 })).toEqual({ level: 'minor', stage: 70, above: 2 })
+    expect(reachedFlood(70, { minor: 70 })).toMatchObject({ level: 'minor', above: 0 })
+    expect(reachedFlood(80, {})).toBeNull()
+    expect(reachedFlood(null, { minor: 70 })).toBeNull()
     expect(belowFlood(40, {})).toBeNull()
     expect(belowFlood(null, { action: 63 })).toBeNull()
   })

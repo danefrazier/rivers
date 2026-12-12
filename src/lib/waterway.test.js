@@ -5,11 +5,13 @@ import { assignColors, COLOR_SLOTS, loadWaterway, MAX_LINES, planSources, rangeW
 const byId = (id) => STATIONS.find((s) => s.id === id)
 
 describe('waterwayLines', () => {
-  it('draws the Feather from Oroville down, with the Yuba and Bear where they join, then Verona', () => {
-    const lines = waterwayLines('Feather River')
+  it('draws the Upper Feather from Oroville to Gridley, then on to the Lower Feather', () => {
+    expect(waterwayLines('Upper Feather River').map((l) => `${l.part}:${l.station.id}`)).toEqual(['main:ORO', 'main:TFB', 'main:GRL', 'joins:FLO'])
+  })
+  it('draws the Lower Feather with the Yuba and Bear where they join, then Verona', () => {
+    const lines = waterwayLines('Lower Feather River')
     expect(lines.map((l) => `${l.part}:${l.station.id}`)).toEqual([
-      'main:ORO',
-      'main:GRL',
+      'inflow:GRL',
       'main:FLO',
       'main:YWP',
       'inflow:MRY',
@@ -184,12 +186,22 @@ describe('loadWaterway', () => {
 })
 
 describe('chart helpers', async () => {
-  const { niceTicks, pieces } = await import('../components/FlowChart.jsx')
+  const { axisTicks, niceTicks, pieces } = await import('../components/FlowChart.jsx')
   it('makes round axis ticks from zero', () => {
     expect(niceTicks(10000)).toEqual([0, 2500, 5000, 7500, 10000])
     expect(niceTicks(9128)).toEqual([0, 2500, 5000, 7500, 10000])
     expect(niceTicks(1378)).toEqual([0, 500, 1000, 1500])
     expect(niceTicks(0)).toEqual([0, 25, 50, 75, 100])
+  })
+  it('extends the axis below zero for reversing flow, and is unchanged otherwise', () => {
+    expect(axisTicks(9128, 0)).toEqual(niceTicks(9128))
+    expect(axisTicks(9128)).toEqual(niceTicks(9128))
+    expect(axisTicks(10000, -2000)).toEqual([-2500, 0, 2500, 5000, 7500, 10000])
+    expect(axisTicks(0, -400)).toEqual([-400, -300, -200, -100, 0, 100])
+    const t = axisTicks(3000, -29000)
+    expect(t[0]).toBeLessThanOrEqual(-29000)
+    expect(t.at(-1)).toBeGreaterThanOrEqual(3000)
+    expect(t).toContain(0)
   })
   it('splits a series into lines and unavail floor runs, breaking at long gaps', () => {
     const h = 3600000
