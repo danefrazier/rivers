@@ -15,7 +15,7 @@
 | `src/components/chartUtil.js` | Chart width and time ticks (from tides) |
 | `src/lib/time.js` | Pacific dates and formatting (from tides) |
 | `src/lib/waterway.js` | Which stations a waterway's chart shows, and loading their readings |
-| `src/styles.css` | Chart styles and the series palette |
+| `src/styles.css` | Chart styles, the series palette and `.bg-greenline` (the title bar's Greenline Apps green, `#1f7a4d`, same as greenlineapps.com) |
 | `src/data/stations.json` | Hand-picked stations, checked on CDEC (date in its `checked` field) |
 | `src/lib/stations.js` | Grouping by waterway (`waterwayOf`: river, or Upper/Lower reach) and county; CDEC request helpers |
 | `src/lib/readings.js` | Parses CDEC answers (Pacific Standard Time all year) into the reading shape |

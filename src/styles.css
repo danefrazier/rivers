@@ -18,6 +18,8 @@
 :root[data-bs-theme='light'] { color-scheme: light; }
 
 .navbar .navbar-text { padding: 0; }
+/* Greenline Apps brand green for the title bar (same as greenlineapps.com). White text on it is 5.6:1. */
+.bg-greenline { background-color: #1f7a4d; }
 
 @media (min-width: 768px) {
   aside { position: sticky; top: 12px; align-self: flex-start; }
